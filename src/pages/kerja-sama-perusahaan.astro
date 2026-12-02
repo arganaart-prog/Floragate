@@ -7,13 +7,13 @@ import { withBase } from '../utils/paths';
 
 const title = 'Kerja Sama Perusahaan & Pengadaan Bunga B2B | Floragate Malang';
 const description =
-  'Floragate terbuka untuk kerja sama pengadaan bunga bagi perusahaan, instansi, hotel, rumah sakit, perkantoran, dan organisasi di Malang dengan dukungan quotation, invoice, kuitansi, surat jalan, dan BAST.';
+  'Floragate terbuka untuk kerja sama pengadaan bunga dan pemesanan pre-order jumlah besar maupun kecil bagi perusahaan, instansi, hotel, rumah sakit, perkantoran, dan organisasi di Malang dengan dukungan invoice, kuitansi, dan informasi NIB.';
 
 const waContactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Halo Tim Floragate, kami ingin berdiskusi mengenai kerja sama pengadaan bunga untuk perusahaan/instansi kami.'
 )}`;
 const waConsultUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Halo Floragate, saya ingin berkonsultasi mengenai kebutuhan pengadaan bunga dan permintaan penawaran harga (quotation).'
+  'Halo Floragate, saya ingin berkonsultasi mengenai kebutuhan pengadaan bunga atau pre-order untuk acara kami.'
 )}`;
 const waDiscussUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Halo Floragate, kami tertarik mendiskusikan kerja sama pengadaan bunga untuk kebutuhan perusahaan/organisasi kami.'
@@ -41,31 +41,31 @@ const cooperationTypes = [
     body: 'Pengadaan rangkaian bunga segar secara terjadwal untuk area resepsionis, ruang rapat, hotel, maupun perkantoran.',
   },
   {
-    title: 'Pemesanan Bunga dalam Jumlah Banyak',
-    body: 'Koordinasi pemesanan sekaligus untuk beberapa unit rangkaian atau pengiriman ke beberapa titik di area layanan.',
+    title: 'Pemesanan Pre-Order Jumlah Besar & Kecil',
+    body: 'Sangat terbuka untuk melayani pemesanan pre-order baik dalam jumlah kecil maupun jumlah banyak sesuai jadwal acara perusahaan Anda.',
   },
 ];
 
 const serviceAdvantages = [
   {
-    title: 'Terbuka untuk Kerja Sama Perusahaan',
-    body: 'Siap melayani kebutuhan pengadaan bunga bagi perusahaan, instansi, hotel, rumah sakit, perkantoran, maupun organisasi.',
+    title: 'Terbuka untuk Pre-Order Besar & Kecil',
+    body: 'Siap melayani kebutuhan pengadaan bunga maupun pemesanan pre-order dalam jumlah kecil hingga besar bagi perusahaan, instansi, hotel, rumah sakit, perkantoran, dan organisasi.',
   },
   {
     title: 'Pemesanan & Konsultasi via WhatsApp',
     body: 'Komunikasi langsung dengan admin melalui WhatsApp resmi Floragate untuk koordinasi detail ucapan, jadwal, dan lokasi.',
   },
   {
-    title: 'Penawaran Harga Sesuai Kebutuhan',
-    body: 'Estimasi dan penawaran harga disusun menyesuaikan spesifikasi produk, jumlah pesanan, serta area pengantaran.',
+    title: 'Rincian Harga Sesuai Kebutuhan',
+    body: 'Perhitungan biaya disampaikan secara transparan menyesuaikan spesifikasi produk, jumlah pesanan, serta area pengantaran.',
   },
   {
     title: 'Dokumentasi Produk Sebelum Pengiriman',
     body: 'Foto hasil jadi rangkaian dikirimkan terlebih dahulu untuk pengecekan tulisan dan kerapian sebelum diberangkatkan.',
   },
   {
-    title: 'Invoice & Kuitansi Tersedia',
-    body: 'Dokumen tagihan (invoice) dan bukti pembayaran (kuitansi) diterbitkan sesuai kebutuhan administrasi transaksi.',
+    title: 'Invoice & Kuitansi (Soft File / Fisik)',
+    body: 'Invoice dan kuitansi tersedia dalam bentuk soft file (dikirim ke email pelanggan atau WhatsApp) maupun dokumen fisik.',
   },
   {
     title: 'Pengiriman di Area Layanan Floragate',
@@ -76,33 +76,18 @@ const serviceAdvantages = [
 const adminDocuments = [
   {
     num: '01',
-    title: 'Surat Penawaran Harga (Quotation)',
-    body: 'Rincian penawaran harga resmi sebelum pemesanan diproses untuk keperluan persetujuan internal perusahaan.',
-  },
-  {
-    num: '02',
     title: 'Invoice / Faktur Penjualan',
     body: TRANSACTION_DOCUMENTS[0].description,
   },
   {
-    num: '03',
+    num: '02',
     title: 'Kuitansi Pembayaran',
     body: TRANSACTION_DOCUMENTS[1].description,
   },
   {
-    num: '04',
-    title: 'Surat Jalan / Bukti Pengiriman',
-    body: TRANSACTION_DOCUMENTS[2].description,
-  },
-  {
-    num: '05',
-    title: 'Berita Acara Serah Terima (BAST)',
-    body: TRANSACTION_DOCUMENTS[3].description,
-  },
-  {
-    num: '06',
+    num: '03',
     title: 'Informasi NIB Usaha',
-    body: 'Data Nomor Induk Berusaha (NIB) sebagai identitas legalitas usaha untuk kelengkapan administrasi vendor.',
+    body: `Nomor Induk Berusaha (${BUSINESS_LEGALITY.nib}) tercantum pada invoice dan kuitansi sebagai identitas legalitas usaha.`,
   },
 ];
 ---
@@ -236,12 +221,15 @@ const adminDocuments = [
         ))}
       </div>
 
-      <div class="mt-8 rounded-xl border border-secondary/40 bg-white p-5 sm:p-6 text-sm leading-relaxed text-slate-700 space-y-2">
+      <div class="mt-8 rounded-xl border border-secondary/40 bg-white p-5 sm:p-6 text-sm leading-relaxed text-slate-700 space-y-2.5">
+        <p>
+          <strong class="text-primary-dark">Soft File via Email &amp; Pengiriman Dokumen Fisik:</strong> Pelanggan yang membutuhkan invoice atau kuitansi dalam bentuk <em>soft file</em> akan dimintai alamat email untuk pengiriman dokumen digital. Apabila menghendaki pengiriman invoice dan/atau kuitansi cetak secara fisik, biaya pengiriman dokumen tersebut ditanggung oleh pembeli di luar harga produk dan ongkir produk, serta dapat dicantumkan langsung di dalam invoice maupun kuitansi.
+        </p>
         <p>
           <strong class="text-primary-dark">Penggunaan Purchase Order (PO):</strong> Purchase Order (PO) dapat digunakan dan dicantumkan pada dokumen transaksi apabila diterbitkan oleh perusahaan pelanggan.
         </p>
         <p class="text-xs text-slate-500">
-          Catatan: Invoice merupakan dokumen tagihan pembayaran setelah detail pesanan dikonfirmasi, sedangkan kuitansi merupakan bukti penerimaan pembayaran setelah dana diterima dan diverifikasi. Floragate berstatus usaha mikro dengan NIB dan tidak menerbitkan Faktur Pajak.
+          Catatan: Saat ini Floragate belum menyediakan surat penawaran harga terpisah (quotation), surat jalan, maupun BAST. Invoice merupakan dokumen tagihan pembayaran setelah detail pesanan dikonfirmasi, sedangkan kuitansi merupakan bukti penerimaan pembayaran setelah dana diterima dan diverifikasi. Floragate berstatus usaha mikro dengan NIB dan tidak menerbitkan Faktur Pajak.
         </p>
       </div>
     </div>

@@ -22,22 +22,12 @@ export const TRANSACTION_DOCUMENTS = [
   {
     name: "Invoice",
     description:
-      "Dokumen tagihan pembayaran yang diterbitkan Floragate setelah detail pesanan dikonfirmasi.",
+      "Dokumen tagihan pembayaran yang diterbitkan Floragate setelah detail pesanan dikonfirmasi. Tersedia dalam bentuk soft file (dikirim melalui email/WhatsApp) maupun cetak fisik.",
   },
   {
     name: "Kuitansi",
     description:
-      "Bukti penerimaan pembayaran yang diterbitkan setelah pembayaran diterima dan diverifikasi.",
-  },
-  {
-    name: "Surat Jalan",
-    description:
-      "Dokumen pendukung pengiriman apabila diperlukan.",
-  },
-  {
-    name: "BAST (Berita Acara Serah Terima)",
-    description:
-      "Dokumen serah terima barang apabila diperlukan oleh pelanggan perusahaan.",
+      "Bukti penerimaan pembayaran yang diterbitkan setelah pembayaran diterima dan diverifikasi. Tersedia dalam bentuk soft file (dikirim melalui email/WhatsApp) maupun cetak fisik.",
   },
 ] as const;
 
