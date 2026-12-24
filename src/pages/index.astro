@@ -49,12 +49,16 @@ const categories = [
 const phoneLabel = '0815-8842-097';
 const productCountPerCategory = 4;
 
-const catalog = categories.map((category) => ({
-  ...category,
-  products: PRODUCTS
+const catalog = categories.map((category) => {
+  const categoryProducts = PRODUCTS
     .filter((product) => product.categorySlug === category.slug)
-    .slice(0, productCountPerCategory)
-}));
+    .slice(0, productCountPerCategory);
+  return {
+    ...category,
+    image: categoryProducts[0]?.image || category.image,
+    products: categoryProducts,
+  };
+});
 
 const schema = {
   '@context': 'https://schema.org',
@@ -162,16 +166,22 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
             </div>
 
             <div class="hero-card-box">
-              <p class="box-title">Pilih Kategori Cepat</p>
+              <p class="box-title">Pilih Kategori</p>
               <div class="category-grid" aria-label="Pilih kategori produk">
                 {catalog.map((category, index) => (
                   <a class="category-tile" href={`#${category.id}`}>
                     <div class="category-thumb">
-                      <img src={category.image} alt={category.name} width="400" height="300" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                      <img src={category.image} alt={category.name} width="400" height="400" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
                     </div>
-                    <span>{category.name}</span>
+                    <span>{category.name.replace('Bunga Papan ', '')}</span>
                   </a>
                 ))}
+                <a class="category-tile category-tile-all" href="#katalog">
+                  <div class="category-thumb category-thumb-all">
+                    <span>20+</span>
+                  </div>
+                  <span>Semua Produk</span>
+                </a>
               </div>
             </div>
           </div>
@@ -589,7 +599,7 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
   .category-tile:hover { border-color: var(--green); }
   .category-thumb {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     background: #e9efeb;
   }
@@ -598,6 +608,20 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
+  }
+  .category-thumb-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+    color: #fff;
+  }
+  .category-thumb-all span {
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    padding: 0;
   }
   .category-tile span {
     flex: 1;
@@ -908,51 +932,76 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
   a:focus-visible, summary:focus-visible { outline: 3px solid #f4c95d; outline-offset: 3px; }
 
   @media (max-width: 960px) {
-    .hero-banner { grid-template-columns: 1fr; }
-    .category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .steps-inner { grid-template-columns: 1fr; gap: 10px; }
+    .hero-banner { grid-template-columns: 1fr; gap: 18px; }
+    .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 600px) {
-    html { scroll-padding-top: 125px; }
-    .top-promo { font-size: .74rem; padding: 6px 10px; }
-    .header-main { padding: 8px 12px; gap: 8px; }
+    html { scroll-padding-top: 112px; }
+    .top-promo { font-size: .72rem; padding: 5px 8px; }
+    .header-main { padding: 7px 12px; gap: 8px; }
     .brand { gap: 8px; }
-    .brand img { width: 44px; height: 44px; }
-    .brand-copy strong { font-size: .94rem; }
-    .brand-copy span { font-size: .76rem; }
+    .brand img { width: 38px; height: 38px; padding: 2px; }
+    .brand-copy strong { font-size: .88rem; }
+    .brand-copy span { font-size: .72rem; margin-top: 1px; }
     .header-phone { display: none; }
-    .header-whatsapp { min-height: 40px; padding: 8px 12px; font-size: .82rem; }
-    .main-nav { justify-content: flex-start; gap: 6px; padding: 6px 12px; }
-    .main-nav a { padding: 5px 10px; font-size: .84rem; }
-    .hero-inner { padding: 20px 14px 24px; }
-    h1 { font-size: 1.55rem; }
-    .hero-lead { font-size: .94rem; }
-    .hero-points { font-size: .9rem; }
-    .hero-buttons { flex-direction: column; }
-    .btn-primary, .btn-secondary { width: 100%; }
-    .hero-card-box { padding: 12px; }
-    .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .category-tile:last-child { grid-column: 1 / -1; width: calc(50% - 4px); justify-self: center; }
-    .category-tile span { font-size: .82rem; padding: 7px 6px; }
-    .steps-bar { padding: 16px 14px; }
-    .catalog-section { padding: 28px 12px 34px; }
-    .category-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
-    .product-grid { gap: 10px; }
-    .product-badge { left: 7px; top: 7px; padding: 3px 7px; font-size: .68rem; }
-    .product-info { padding: 10px; }
-    .product-cat-label { font-size: .66rem; }
-    .product-info h3 { font-size: .86rem; }
-    .product-price { font-size: 1.02rem; }
-    .product-meta { font-size: .7rem; margin-bottom: 9px; }
-    .order-button { min-height: 40px; font-size: .82rem; padding: 7px 8px; }
-    .product-detail summary { min-height: 36px; font-size: .8rem; }
-    .seo-articles { padding: 30px 14px 36px; }
-    .article-grid { grid-template-columns: 1fr; gap: 14px; }
-    .footer-grid { grid-template-columns: 1fr; gap: 18px; padding: 30px 16px 24px; }
-    .floating-whatsapp { right: 10px; bottom: 10px; min-height: 46px; padding: 8px 13px; font-size: .84rem; }
+    .header-whatsapp { min-height: 36px; padding: 6px 11px; font-size: .8rem; }
+    .main-nav { justify-content: flex-start; gap: 6px; padding: 5px 10px; }
+    .main-nav a { padding: 4px 9px; font-size: .8rem; }
+
+    .hero-inner { padding: 16px 12px 18px; }
+    .hero-tag { font-size: .68rem; padding: 4px 10px; }
+    h1 { margin: 8px 0 8px; font-size: 1.4rem; line-height: 1.2; }
+    .hero-lead { font-size: .88rem; margin-bottom: 10px; }
+    .hero-points { gap: 4px; font-size: .84rem; margin-bottom: 14px; }
+    .hero-buttons { gap: 8px; }
+    .btn-primary { width: 100%; min-height: 44px; font-size: .92rem; padding: 10px 14px; }
+    .btn-secondary { display: none; }
+
+    .hero-card-box { padding: 10px; border-radius: 10px; }
+    .box-title { font-size: .76rem; margin-bottom: 8px; }
+    .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .category-tile span { font-size: .74rem; padding: 6px 4px; }
+    .category-thumb-all span { font-size: 1.05rem; }
+
+    .steps-bar { padding: 12px; }
+    .steps-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .step-item { flex-direction: column; text-align: center; padding: 8px 6px; gap: 5px; }
+    .step-num { width: 26px; height: 26px; flex: 0 0 26px; font-size: .8rem; }
+    .step-item strong { font-size: .74rem; line-height: 1.2; }
+    .step-item p { display: none; }
+
+    .catalog-section { padding: 22px 10px 30px; }
+    .section-heading { margin-bottom: 14px; }
+    .section-heading h2 { font-size: 1.3rem; }
+    .section-heading > p:last-child { font-size: .84rem; }
+    .product-section { padding: 18px 0 12px; scroll-margin-top: 112px; }
+    .category-heading { align-items: flex-start; flex-direction: column; gap: 4px; margin-bottom: 12px; padding-bottom: 8px; }
+    .category-heading h2 { font-size: 1.18rem; }
+    .category-heading p { font-size: .84rem; }
+    .starting-price { font-size: .8rem; padding: 4px 9px; }
+
+    .product-grid { gap: 8px; }
+    .product-card { border-radius: 8px; }
+    .product-badge { left: 6px; top: 6px; padding: 2px 6px; font-size: .64rem; }
+    .product-info { padding: 9px; }
+    .product-cat-label { font-size: .64rem; }
+    .product-info h3 { font-size: .84rem; line-height: 1.32; min-height: 2.64em; }
+    .product-price { font-size: .98rem; margin: 5px 0; }
+    .product-meta { font-size: .66rem; margin-bottom: 8px; gap: 4px; }
+    .order-button { min-height: 38px; font-size: .8rem; padding: 6px 8px; }
+    .product-detail summary { min-height: 34px; font-size: .76rem; }
+
+    .seo-articles { padding: 26px 12px 32px; }
+    .seo-heading h2 { font-size: 1.28rem; }
+    .article-grid { grid-template-columns: 1fr; gap: 12px; }
+    .article-grid p { font-size: .88rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 16px; padding: 26px 14px 20px; }
+    .site-footer { padding-bottom: 64px; }
+    .floating-whatsapp { right: 10px; bottom: 10px; min-height: 44px; padding: 7px 12px; font-size: .8rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
