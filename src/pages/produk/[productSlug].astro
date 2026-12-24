@@ -16,6 +16,8 @@ const productName = product.name.replace(' Malang', '');
 const mainImage = getShowcaseImage(product);
 const product2Image = getProduct2Path(product);
 const phoneLabel = '0815-8842-097';
+const isArch = product.categorySlug === 'standing-flower-malang' || product.categorySlug === 'tanbulampot-malang';
+const isBoard = product.categorySlug.startsWith('bunga-papan-');
 
 const relatedProducts = PRODUCTS.filter(
   (p) => p.categorySlug === product.categorySlug && p.id !== product.id
@@ -158,6 +160,29 @@ const description = `Pesan ${product.name} harga ${product.priceLabel}. ${produc
           <div class="desc-box">
             <h2>Deskripsi &amp; Ketentuan Produk</h2>
             <p>{product.description}</p>
+            <p>
+              <strong>{productName}</strong> dari <a href="/" class="seo-link">Toko Bunga Murah Malang</a> (Part of Floragate) tersedia untuk pemesanan online 24 jam dengan layanan pengiriman cepat ke seluruh wilayah Kota Malang, Kabupaten Malang, dan Kota Batu.
+            </p>
+            {isBoard ? (
+              <p>
+                Rangkaian papan ucapan ini dibuat menggunakan bunga potong segar pilihan (seperti aster, krisan, mawar lokal Batu, dan daun ruskus) serta hasil cetak ucapan yang jelas terbaca. Tersedia pilihan ukuran standar <strong>2 m &times; 1,25 m</strong>, ukuran besar <strong>2 m &times; 1,5 m &ndash; 2,5 m &times; 1,5 m</strong>, hingga papan gandeng <strong>4 m &times; 1,5 m</strong> sesuai kebutuhan acara.
+              </p>
+            ) : product.categorySlug === 'standing-flower-malang' ? (
+              <p>
+                Rangkaian <strong>{productName}</strong> memiliki tinggi sekitar <strong>1,6 m &ndash; 1,8 m</strong> dengan penyangga besi kokoh dan floral foam basah sehingga bunga segar (mawar, lili Casablanca, krisan, dan baby rose) tetap awet sepanjang acara indoor maupun di rumah duka.
+              </p>
+            ) : product.categorySlug === 'tanbulampot-malang' ? (
+              <p>
+                <strong>{productName}</strong> merupakan tanaman buah hidup dalam pot setinggi sekitar <strong>1,2 m &ndash; 1,8 m</strong> yang dilengkapi pita hias dan papan ucapan. Cocok sebagai hadiah ucapan ramah lingkungan karena dapat terus tumbuh dan dirawat dalam jangka panjang.
+              </p>
+            ) : (
+              <p>
+                Dirangkai langsung pada hari pengiriman menggunakan bunga segar pilihan dengan perpaduan warna yang dapat disesuaikan ucapan dan kebutuhan penerima.
+              </p>
+            )}
+            <p>
+              Gratis ongkos kirim untuk seluruh area Kota Malang, termasuk laporan foto hasil jadi sebelum dikirim dan foto saat sudah tiba di lokasi acara.
+            </p>
           </div>
 
           <div class="cta-box">
@@ -207,7 +232,7 @@ const description = `Pesan ${product.name} harga ${product.priceLabel}. ${produc
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <p><strong>Toko Bunga Murah Malang</strong> &mdash; Part of Floragate</p>
+        <p><strong>Toko Bunga Murah Malang</strong> &mdash; Part of <a href="https://floragate.id" target="_blank" rel="noopener noreferrer">floragate.id</a></p>
         <p>WhatsApp / Telepon: <a href={`https://wa.me/${WHATSAPP_NUMBER}`}>{phoneLabel}</a> &bull; Buka 24 Jam</p>
       </div>
     </footer>
@@ -437,14 +462,21 @@ const description = `Pesan ${product.name} harga ${product.priceLabel}. ${produc
 
   .desc-box { margin-bottom: 20px; }
   .desc-box h2 {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-size: 1rem;
     color: var(--forest);
   }
   .desc-box p {
-    margin: 0;
-    font-size: .94rem;
+    margin: 0 0 10px;
+    font-size: .92rem;
+    line-height: 1.65;
     color: #323c36;
+  }
+  .seo-link {
+    color: #146c43;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .cta-box {

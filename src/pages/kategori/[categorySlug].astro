@@ -216,6 +216,7 @@ const customCategorySchema = {
                     <a href={productUrl}>{productName}</a>
                   </h2>
                   <p class="product-price">{product.priceLabel}</p>
+                  <p class="product-store-meta">Kota Malang &bull; Gratis Ongkir</p>
                   <div class="product-actions">
                     <a class="detail-link-btn" href={productUrl}>Detail</a>
                     <a
@@ -234,26 +235,15 @@ const customCategorySchema = {
         </div>
       </section>
 
-      <!-- BANNER JAMINAN PELAYANAN (QUOTE BOTANICAL ELEGAN, BUKAN KOMPETITOR) -->
+      <!-- BANNER JAMINAN PELAYANAN (FOTO ASLI HALUS) -->
       <section class="guarantee-banner" aria-label="Jaminan pelayanan">
-        <div class="guarantee-accent guarantee-accent-left" aria-hidden="true">
-          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 122C36 86 68 56 118 32" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
-            <path d="M40 94C22 80 24 58 42 46C58 56 60 78 40 94Z" fill="#B7E4C7" stroke="#2D6A4F" stroke-width="2"/>
-            <path d="M74 68C96 68 112 52 114 32C94 30 76 46 74 68Z" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="2"/>
-            <circle cx="116" cy="28" r="10" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-          </svg>
+        <div class="guarantee-photo guarantee-photo-left" aria-hidden="true">
+          <img src="/images/kategori/congratulations.webp" alt="" width="180" height="180" loading="lazy" decoding="async" />
         </div>
-        <div class="guarantee-accent guarantee-accent-right" aria-hidden="true">
-          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M122 122C104 86 72 56 22 32" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
-            <path d="M100 94C118 80 116 58 98 46C82 56 80 78 100 94Z" fill="#B7E4C7" stroke="#2D6A4F" stroke-width="2"/>
-            <path d="M66 68C44 68 28 52 26 32C46 30 64 46 66 68Z" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="2"/>
-            <circle cx="24" cy="28" r="10" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-          </svg>
+        <div class="guarantee-photo guarantee-photo-right" aria-hidden="true">
+          <img src="/images/kategori/tanbulampot.webp" alt="" width="180" height="180" loading="lazy" decoding="async" />
         </div>
         <div class="guarantee-inner">
-          <span class="guarantee-kicker">JAMINAN PELAYANAN FLORAGATE</span>
           <p class="guarantee-quote">
             &ldquo;Ketepatan Waktu, Kualitas Hasil Rangkaian, &amp; Harga Terjangkau Merupakan Jaminan Pelayanan Kami Bagi Anda Semua&rdquo;
           </p>
@@ -512,22 +502,22 @@ const customCategorySchema = {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid #dde3df;
-    border-radius: 8px;
+    border: 1px solid #dfe4e1;
+    border-radius: 6px;
     background: #fff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
     transition: border-color .15s ease, box-shadow .15s ease;
   }
   .product-card:hover {
     border-color: #9ab3a3;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
   }
   .product-media {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    background: #f2f4f3;
+    background: #f5f6f5;
     border-bottom: 1px solid #edf0ee;
   }
   .product-image {
@@ -538,30 +528,29 @@ const customCategorySchema = {
     object-position: center 20%;
   }
 
-  /* KHUSUS STANDING FLOWER & TABULAMPOT: ARCH LENGKUNG */
+  /* KHUSUS STANDING FLOWER & TABULAMPOT: CARD TETAP KOTAK TOKO ONLINE, BINGKAI FOTO ARCH LENGKUNG */
   .product-card.is-arch {
     padding-top: 10px;
-    border-radius: 160px 160px 10px 10px;
   }
   .product-card.is-arch .product-media {
     width: calc(100% - 20px);
     margin: 0 auto;
     aspect-ratio: 4 / 5;
-    border-radius: 150px 150px 8px 8px;
-    border: 1px solid #e3e9e5;
+    border-radius: 140px 140px 4px 4px;
+    border: 1px solid #e3e8e5;
   }
 
   .product-info {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 12px 13px 13px;
+    padding: 11px 12px 12px;
   }
   .product-info h2 {
     margin: 0;
     color: #212529;
-    font-size: .94rem;
-    font-weight: 700;
+    font-size: .9rem;
+    font-weight: 600;
     line-height: 1.38;
     min-height: 2.76em;
     display: -webkit-box;
@@ -572,80 +561,79 @@ const customCategorySchema = {
   .product-info h2 a { text-decoration: none; }
   .product-info h2 a:hover { color: var(--forest); text-decoration: underline; }
   .product-price {
-    margin: 7px 0 12px;
+    margin: 6px 0 3px;
     color: #c81e1e;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     font-weight: 800;
+  }
+  .product-store-meta {
+    margin: 0 0 10px;
+    font-size: .74rem;
+    color: #647068;
   }
   .product-actions {
     margin-top: auto;
     display: grid;
     grid-template-columns: .72fr 1.28fr;
-    gap: 8px;
+    gap: 7px;
   }
   .detail-link-btn {
-    min-height: 38px;
+    min-height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 6px 8px;
-    border-radius: 6px;
-    background: var(--forest);
-    color: #fff;
-    font-size: .84rem;
+    border: 1px solid var(--forest);
+    border-radius: 5px;
+    background: #fff;
+    color: var(--forest);
+    font-size: .82rem;
     font-weight: 700;
     text-decoration: none;
   }
-  .detail-link-btn:hover { background: var(--green); }
+  .detail-link-btn:hover { background: #f1f6f3; }
   .order-button {
-    min-height: 38px;
+    min-height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 10px;
-    border-radius: 6px;
+    padding: 6px 10px;
+    border-radius: 5px;
     background: var(--whatsapp);
     color: #0b2215;
-    font-size: .84rem;
+    font-size: .82rem;
     font-weight: 800;
     text-decoration: none;
   }
   .order-button:hover { background: var(--whatsapp-hover); }
 
-  /* GUARANTEE BANNER (QUOTE BOTANICAL ELEGAN, BUKAN KOMPETITOR) */
+  /* GUARANTEE BANNER (FOTO ASLI HALUS) */
   .guarantee-banner {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #f3f7f0 0%, #fcf8ec 50%, #eef5ef 100%);
-    border-top: 2px solid #d5e2d8;
-    border-bottom: 2px solid #d5e2d8;
-    padding: 44px 20px;
+    background: linear-gradient(135deg, #f4f7f1 0%, #fcf9ee 50%, #eef5f0 100%);
+    border-top: 1px solid #d5e2d8;
+    border-bottom: 1px solid #d5e2d8;
+    padding: 46px 20px;
     text-align: center;
   }
-  .guarantee-accent {
+  .guarantee-photo {
     position: absolute;
     top: 50%;
-    width: 128px;
-    height: 128px;
+    width: 148px;
+    height: 148px;
     transform: translateY(-50%);
-    opacity: .85;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 16px rgba(27, 67, 50, .12);
+    opacity: .9;
     pointer-events: none;
   }
-  .guarantee-accent-left { left: 16px; }
-  .guarantee-accent-right { right: 16px; }
-  .guarantee-accent svg { width: 100%; height: 100%; display: block; }
-  .guarantee-inner { position: relative; z-index: 1; max-width: 820px; margin: auto; }
-  .guarantee-kicker {
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 3px 11px;
-    border-radius: 999px;
-    background: #e1efe5;
-    color: var(--forest);
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .05em;
-  }
+  .guarantee-photo-left { left: 24px; transform: translateY(-50%) rotate(-3deg); }
+  .guarantee-photo-right { right: 24px; transform: translateY(-50%) rotate(3deg); }
+  .guarantee-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .guarantee-inner { position: relative; z-index: 1; max-width: 760px; margin: auto; }
   .guarantee-quote {
     margin: 0;
     font-family: Georgia, 'Times New Roman', serif;
@@ -763,8 +751,10 @@ const customCategorySchema = {
   .floating-whatsapp:hover { background: var(--whatsapp-hover); }
   .floating-whatsapp svg { width: 28px; height: 28px; fill: currentColor; display: block; }
 
+  @media (max-width: 1120px) {
+    .guarantee-photo { display: none; }
+  }
   @media (max-width: 960px) {
-    .guarantee-accent { display: none; }
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -780,13 +770,14 @@ const customCategorySchema = {
     .main-nav a { padding: 4px 9px; font-size: .8rem; }
     .category-page-section { padding: 20px 10px 30px; }
     .product-grid { gap: 8px; }
-    .product-card.is-arch { padding-top: 7px; border-radius: 120px 120px 8px 8px; }
-    .product-card.is-arch .product-media { width: calc(100% - 14px); border-radius: 110px 110px 6px 6px; }
-    .product-info { padding: 9px; }
-    .product-info h2 { font-size: .84rem; }
-    .product-price { font-size: .98rem; margin: 5px 0 8px; }
-    .product-actions { grid-template-columns: 1fr; gap: 6px; }
-    .detail-link-btn, .order-button { min-height: 36px; font-size: .78rem; }
+    .product-card.is-arch { padding-top: 7px; }
+    .product-card.is-arch .product-media { width: calc(100% - 14px); border-radius: 100px 100px 4px 4px; }
+    .product-info { padding: 8px 9px 10px; }
+    .product-info h2 { font-size: .82rem; }
+    .product-price { font-size: .96rem; margin: 4px 0 2px; }
+    .product-store-meta { font-size: .68rem; margin-bottom: 8px; }
+    .product-actions { grid-template-columns: 1fr; gap: 5px; }
+    .detail-link-btn, .order-button { min-height: 34px; font-size: .76rem; }
     .guarantee-banner { padding: 28px 14px; }
     .seo-articles { padding: 26px 12px 32px; }
     .article-grid { grid-template-columns: 1fr; gap: 16px; }
