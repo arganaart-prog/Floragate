@@ -1,759 +1,711 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
+import storeLogo from '../../../Hijau Tua di Latar Putih Untuk Header  Website.webp';
 import { CATEGORIES, PRODUCTS } from '../../data/products';
 import { WHATSAPP_NUMBER, SITE_DOMAIN } from '../../data/constants';
-import { withBase } from '../../utils/paths';
-import { isBungaPapanCategory } from '../../utils/productHelpers';
+import { getShowcaseImage } from '../../utils/showcaseImage';
 
 export async function getStaticPaths() {
-  return CATEGORIES.map(category => {
-    const filteredProducts = PRODUCTS.filter(p => p.categorySlug === category.slug);
+  return CATEGORIES.map((category) => {
+    const filteredProducts = PRODUCTS.filter((p) => p.categorySlug === category.slug).map((p) => ({
+      ...p,
+      showcaseImage: getShowcaseImage(p),
+    }));
     return {
       params: { categorySlug: category.slug },
-      props: { category, products: filteredProducts }
+      props: { category, products: filteredProducts },
     };
   });
 }
 
 const { category, products } = Astro.props;
-const isTanbulampot = category.slug === 'tanbulampot-malang';
-const isHandBouquet = category.slug === 'hand-bouquet-malang';
-const isDukaCita = category.slug === 'bunga-papan-duka-cita-malang';
-const isBungaPapan = isBungaPapanCategory(category.slug);
+const phoneLabel = '0815-8842-097';
 
-const fastOrderText = encodeURIComponent(
-  isDukaCita
-    ? `Halo Floragate, saya butuh kirim Bunga Papan Duka Cita cepat hari ini di Malang. Mohon info pilihan yang bisa segera dirangkai & dikirim.`
-    : `Halo Floragate, saya butuh kirim ${category.name} cepat hari ini di Malang. Mohon info rekomendasi yang bisa segera diproses.`
-);
+const navCategories = [
+  { slug: 'bunga-papan-wedding-malang', shortName: 'Wedding' },
+  { slug: 'bunga-papan-duka-cita-malang', shortName: 'Duka Cita' },
+  { slug: 'bunga-papan-congratulations-malang', shortName: 'Congratulations' },
+  { slug: 'standing-flower-malang', shortName: 'Standing Flower' },
+  { slug: 'tanbulampot-malang', shortName: 'Tabulampot' },
+];
 
-const categoryBannerImage = category.bannerImage || (products.length > 0 ? products[0].image : category.image);
+const seoCopyBySlug: Record<string, { leftTitle: string; leftHtml: string[]; rightTitle: string; rightHtml: string[] }> = {
+  'bunga-papan-wedding-malang': {
+    leftTitle: 'Bunga Papan Wedding Malang',
+    leftHtml: [
+      'Sampaikan rasa bahagia dan doa restu kepada kedua mempelai dengan <a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">bunga papan ucapan pernikahan</a> dari <a href="/" class="seo-kw-link">Toko Bunga Murah Malang</a> (Part of Floragate).',
+      'Setiap <a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">bunga papan wedding Malang</a> dirangkai menggunakan bunga segar pilihan dengan perpaduan warna cerah, lembut, dan elegan agar tampil menonjol di gedung resepsi maupun lokasi acara keluarga.',
+    ],
+    rightTitle: 'Jual Bunga Papan Pernikahan Online 24 Jam',
+    rightHtml: [
+      'Kami menyediakan pilihan <a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">papan bunga wedding murah Malang</a> mulai Rp 400.000-an dengan tulisan ucapan yang dapat disesuaikan nama pengirim pribadi, instansi, maupun perusahaan.',
+      'Pemesanan mudah melalui WhatsApp, gratis ongkir area Kota Malang, dan foto hasil jadi dikirim terlebih dahulu sebelum kurir berangkat ke lokasi resepsi.',
+    ],
+  },
+  'bunga-papan-duka-cita-malang': {
+    leftTitle: 'Bunga Papan Duka Cita Malang 24 Jam',
+    leftHtml: [
+      'Ungkapkan simpati dan belasungkawa yang tulus dengan <a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">bunga papan duka cita Malang</a> yang dirangkai rapi dengan nuansa warna teduh serta tata huruf yang jelas terbaca.',
+      'Layanan <a href="/" class="seo-kw-link">karangan bunga Malang 24 jam</a> siap memproses pengiriman cepat ke rumah duka, rumah sakit, maupun rumah tinggal keluarga di Kota Malang, Kabupaten Malang, dan Kota Batu.',
+    ],
+    rightTitle: 'Pesan Papan Bunga Turut Berduka Cita Cepat',
+    rightHtml: [
+      'Tersedia berbagai ukuran <a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">karangan bunga duka cita Malang</a> mulai harga Rp 400.000-an. Admin 24 jam membantu pengecekan ejaan nama almarhum/almarhumah dan pengirim.',
+      'Sebelum pengiriman, foto papan jadi akan dikirimkan melalui WhatsApp sebagai bukti kesiapan dan ketepatan pesanan Anda.',
+    ],
+  },
+  'bunga-papan-congratulations-malang': {
+    leftTitle: 'Bunga Papan Congratulations & Grand Opening Malang',
+    leftHtml: [
+      'Rayakan pembukaan kantor baru, grand opening toko, pelantikan jabatan, maupun kelulusan dengan <a href="/kategori/bunga-papan-congratulations-malang/" class="seo-kw-link">bunga papan congratulations Malang</a>.',
+      'Rangkaian <a href="/kategori/bunga-papan-congratulations-malang/" class="seo-kw-link">bunga papan selamat &amp; sukses Malang</a> dikerjakan dengan warna cerah dan printing tajam agar nama perusahaan atau pengirim terlihat profesional di acara resmi.',
+    ],
+    rightTitle: 'Pesan Papan Bunga Ucapan Selamat Online',
+    rightHtml: [
+      'Mulai dari Rp 450.000, Anda dapat memesan <a href="/" class="seo-kw-link">papan bunga murah Malang</a> dengan gratis ongkos kirim untuk wilayah Kota Malang.',
+      'Tersedia pula opsi <a href="/kategori/standing-flower-malang/" class="seo-kw-link">standing flower Malang</a> dan <a href="/kategori/tanbulampot-malang/" class="seo-kw-link">tabulampot pohon ucapan</a> sebagai pelengkap ucapan selamat.',
+    ],
+  },
+  'standing-flower-malang': {
+    leftTitle: 'Standing Flower Malang untuk Acara & Rumah Duka',
+    leftHtml: [
+      '<a href="/kategori/standing-flower-malang/" class="seo-kw-link">Standing flower Malang</a> menjadi pilihan elegan untuk diletakkan di area indoor resepsi pernikahan, lobi hotel, ruang peresmian kantor, maupun di dalam rumah duka.',
+      'Setiap <a href="/kategori/standing-flower-malang/" class="seo-kw-link">rangkaian standing flower</a> disusun menggunakan bunga potong segar seperti mawar, lili, dan krisan dengan rangka berdiri yang kokoh.',
+    ],
+    rightTitle: 'Pesan Standing Flower Online Gratis Ongkir',
+    rightHtml: [
+      'Pesan <a href="/kategori/standing-flower-malang/" class="seo-kw-link">standing flower Malang 24 jam</a> di <a href="/" class="seo-kw-link">Toko Bunga Murah Malang</a> cukup melalui WhatsApp tanpa harus keluar rumah.',
+      'Foto rangkaian selesai dikirim terlebih dahulu sebelum pengantaran ke lokasi acara di Kota Malang, Kabupaten Malang, dan Kota Batu.',
+    ],
+  },
+  'tanbulampot-malang': {
+    leftTitle: 'Tabulampot Pohon Ucapan Malang',
+    leftHtml: [
+      '<a href="/kategori/tanbulampot-malang/" class="seo-kw-link">Tabulampot Malang</a> atau pohon ucapan tanaman buah dalam pot adalah alternatif karangan bunga modern yang ramah lingkungan dan dapat terus dirawat dalam jangka panjang.',
+      'Cocok untuk ucapan grand opening, peresmian kantor, rumah baru, hingga kado spesial karena <a href="/kategori/tanbulampot-malang/" class="seo-kw-link">pohon ucapan tabulampot</a> tetap hidup dan dapat berbuah.',
+    ],
+    rightTitle: 'Jual Pohon Ucapan Tanaman Hidup di Malang',
+    rightHtml: [
+      'Setiap <a href="/kategori/tanbulampot-malang/" class="seo-kw-link">karangan bibit tanaman Malang</a> dilengkapi pita ucapan rapi dan kartu ucapan khusus atas nama pengirim.',
+      'Pesan langsung di <a href="/" class="seo-kw-link">Toko Bunga Murah Malang</a> untuk pengiriman cepat ke seluruh Malang Raya dan Batu.',
+    ],
+  },
+};
 
-// Pick two showcase images for duka cita hero (first two distinct products)
-const heroShowcaseImages = isDukaCita && products.length >= 2
-  ? [products[0].image, products[1].image]
-  : [categoryBannerImage];
+const seoContent = seoCopyBySlug[category.slug] || {
+  leftTitle: category.name,
+  leftHtml: [
+    `${category.description} Tersedia di <a href="/" class="seo-kw-link">Toko Bunga Murah Malang</a> (Part of Floragate) dengan layanan pemesanan 24 jam.`,
+  ],
+  rightTitle: `Pesan ${category.name} Online`,
+  rightHtml: [
+    `Hubungi admin WhatsApp kami di <strong>${phoneLabel}</strong> untuk pemesanan cepat dan gratis ongkos kirim di wilayah Kota Malang.`,
+  ],
+};
 
-// Structured Schema untuk Kategori & FAQ
 const categoryUrl = `${SITE_DOMAIN}/kategori/${category.slug}/`;
 const customCategorySchema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": category.seoTitle,
-  "description": category.seoDescription,
-  "url": categoryUrl,
-  "mainEntity": {
-    "@type": "ItemList",
-    "itemListElement": products.map((prod, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "url": `${SITE_DOMAIN}/produk/${prod.slug}/`,
-      "name": prod.name
-    }))
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${category.name} | Toko Bunga Murah Malang`,
+  description: category.seoDescription,
+  url: categoryUrl,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: products.map((prod, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${SITE_DOMAIN}/produk/${prod.slug}/`,
+      name: prod.name,
+    })),
   },
-  ...(isTanbulampot ? {
-    "hasPart": {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Apa itu bunga ucapan tanaman dan pohon ucapan (tanbulampot)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Bunga ucapan tanaman atau pohon ucapan adalah kreasi ucapan selamat & sukses menggunakan tanaman hidup dan bibit pohon buah dalam pot (tanbulampot) yang dirangkai estetis lengkap dengan pita satin mewah serta kartu ucapan kustom sebagai alternatif karangan bunga konvensional yang ramah lingkungan."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Mengapa memilih ucapan bibit pohon & buah dibanding karangan bunga biasa?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ucapan bibit pohon & buah tidak mudah layu karena tanaman tetap hidup, dapat dirawat, tumbuh subur, dan menghasilkan buah. Hal ini menjadikannya simbol keberkahan dan doa pertumbuhan bisnis yang berkesan untuk jangka panjang."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah bisa custom karangan bibit tanaman untuk grand opening di Malang?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ya, Floragate menyediakan custom karangan bibit tanaman dan bunga ucapan tanaman hidup dengan pilihan jenis bibit buah (jeruk nagami, tin, dsb.), ukuran pot keramik eksklusif, serta ucapan kustom untuk pengiriman ke seluruh Malang Raya dan Kota Batu."
-          }
-        }
-      ]
-    }
-  } : {}),
-  ...(isDukaCita ? {
-    "hasPart": {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Berapa harga bunga papan duka cita di Malang?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Harga bunga papan duka cita di Floragate Malang mulai dari Rp 400.000 hingga Rp 1.500.000, tergantung ukuran papan dan jenis rangkaian bunga yang dipilih. Semua harga sudah termasuk papan, rangkaian bunga segar, tata huruf rapi, dan pengiriman gratis ke area Kota Malang."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Berapa lama pengerjaan bunga papan duka cita?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pengerjaan bunga papan duka cita di Floragate membutuhkan waktu sekitar 3 jam sejak pesanan dikonfirmasi. Cocok untuk kebutuhan mendesak karena kami memahami momen duka cita sering datang tanpa perencanaan."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah bisa pesan bunga papan duka cita mendadak hari ini di Malang?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Bisa. Floragate menerima pesanan dadakan bunga papan duka cita dengan pengerjaan cepat 3 jam. Hubungi kami via WhatsApp, konfirmasi desain dan ucapan, lalu bunga papan akan disiapkan dan dikirim hari itu juga ke seluruh Kota Malang."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apa saja warna bunga yang cocok untuk papan duka cita?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Warna bunga yang umum digunakan untuk papan duka cita adalah putih, kuning gading, ungu tua, dan merah marun. Warna-warna teduh ini menyimbolkan rasa hormat, belasungkawa, dan penghormatan terakhir kepada almarhum/almarhumah."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apakah ada layanan gratis ongkir untuk bunga papan duka cita di Malang?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ya, Floragate memberikan gratis ongkir pengiriman bunga papan duka cita ke seluruh area Kota Malang. Untuk pengiriman ke Kabupaten Malang dan Kota Batu, silakan konsultasikan biaya kirim melalui WhatsApp."
-          }
-        }
-      ]
-    }
-  } : {})
 };
 ---
 
-<Layout
-  title={category.seoTitle}
-  description={category.seoDescription}
-  keywords={category.seoKeywords}
-  schema={customCategorySchema}
->
-  {/* Preload hero images — direct children of Layout so Astro injects into <slot name="head" /> */}
-  {isDukaCita && (
-    <link
-      slot="head"
-      rel="preload"
-      as="image"
-      type="image/webp"
-      href={withBase('/images/banner/kategori/spanduk-bunga-duka-cita-floragate-mobile.webp')}
-      media="(max-width: 1023px)"
-      fetchpriority="high"
-    />
-  )}
-  {isDukaCita && (
-    <link
-      slot="head"
-      rel="preload"
-      as="image"
-      type="image/webp"
-      href={withBase('/images/banner/kategori/spanduk-bunga-duka-cita-floragate.webp')}
-      media="(min-width: 1024px)"
-      fetchpriority="high"
-    />
-  )}
-  {!isDukaCita && products.length > 0 && (
-    <link
-      slot="head"
-      rel="preload"
-      as="image"
-      type="image/webp"
-      href={withBase(categoryBannerImage)}
-      fetchpriority="high"
-    />
-  )}
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    
-    <!-- Breadcrumb -->
-    <Breadcrumb 
-      items={[
-        { label: 'Katalog', href: '/katalog/' },
-        { label: category.name }
-      ]} 
-    />
-
-    {/* ═══════════════════════════════════════════════════
-        HERO BANNER — Duka Cita (dark solemn theme)
-        vs. default (light card) for other categories
-    ═══════════════════════════════════════════════════ */}
-
-    {isDukaCita ? (
-      <section class="mt-4 mb-10 rounded-2xl overflow-hidden" aria-label="Banner Bunga Papan Duka Cita Malang">
-
-        {/* ── MOBILE LAYOUT ── */}
-        <div class="lg:hidden">
-          <div class="rounded-2xl overflow-hidden border border-soft-cream/60 shadow-sm bg-white">
-            {/* Banner image — clickable */}
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${fastOrderText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block"
-              aria-label="Pesan Bunga Papan Duka Cita via WhatsApp"
-            >
-              <img
-                src={withBase('/images/banner/kategori/spanduk-bunga-duka-cita-floragate-mobile.webp')}
-                alt="Bunga Papan Duka Cita Malang 24 Jam - Floragate Florist"
-                class="w-full h-auto block"
-                loading="eager"
-                decoding="sync"
-                fetchpriority="high"
-                width="750"
-                height="422"
-              />
-            </a>
-
-            {/* Info section below banner */}
-            <div class="px-4 pt-4 pb-5">
-              <h1 class="font-serif text-lg font-bold text-primary-dark leading-snug mb-3">
-                Bunga Papan Duka Cita Malang <span class="text-secondary">24 Jam</span>
-              </h1>
-
-              {/* Trust indicators — compact row */}
-              <div class="flex items-center gap-3 mb-4 text-[11px] text-slate-500 font-medium">
-                <span class="inline-flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                  3 Jam Selesai
-                </span>
-                <span class="w-px h-3 bg-soft-cream"></span>
-                <span class="inline-flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                  Difoto Dulu
-                </span>
-                <span class="w-px h-3 bg-soft-cream"></span>
-                <span class="inline-flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
-                  Gratis Ongkir
-                </span>
-              </div>
-
-              {/* CTA + price */}
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${fastOrderText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl text-sm font-bold shadow-md transition-all cursor-pointer"
-              >
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.588 2.02 14.12 1.022 11.5 1.022c-5.438 0-9.863 4.372-9.867 9.802-.001 1.73.473 3.42 1.37 4.947l-.994 3.63 3.734-.967c1.554.84 3.123 1.282 4.304 1.282zm11.304-6.858c-.31-.155-1.838-.895-2.122-.997-.284-.102-.49-.153-.696.155-.205.308-.796.997-.975 1.199-.179.203-.359.227-.669.073-.31-.155-1.31-.476-2.494-1.516-.922-.811-1.545-1.812-1.725-2.12-.179-.31-.018-.478.137-.631.14-.139.31-.359.464-.539.155-.179.206-.308.31-.513.102-.206.051-.385-.026-.539-.077-.154-.696-1.649-.953-2.263-.25-.596-.503-.515-.69-.525l-.59-.01c-.206 0-.54.077-.822.385-.282.308-1.079 1.052-1.079 2.565 0 1.513 1.103 2.977 1.257 3.182.155.206 2.17 3.267 5.257 4.569.735.31 1.307.495 1.753.634.739.231 1.412.197 1.944.119.593-.087 1.838-.739 2.095-1.453.258-.713.258-1.325.18-1.453-.077-.128-.283-.205-.593-.36z" />
-                </svg>
-                Pesan Sekarang via WhatsApp
-              </a>
-              <p class="text-[11px] text-slate-400 mt-2 text-center">Mulai <span class="font-bold text-primary-dark">Rp 400.000</span> · Bunga segar · Pengiriman Kota Malang</p>
-            </div>
-          </div>
-        </div>
-
-        {/* ── DESKTOP LAYOUT: banner image with side info panel ── */}
-        <div class="hidden lg:grid lg:grid-cols-12 lg:gap-0 rounded-2xl overflow-hidden border border-soft-cream/60 shadow-sm bg-white">
-          {/* Banner image — takes 8 columns */}
-          <div class="lg:col-span-8">
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${fastOrderText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block h-full"
-              aria-label="Pesan Bunga Papan Duka Cita via WhatsApp"
-            >
-              <img
-                src={withBase('/images/banner/kategori/spanduk-bunga-duka-cita-floragate.webp')}
-                alt="Bunga Papan Duka Cita Malang 24 Jam - Floragate Florist"
-                class="w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-                width="1080"
-                height="608"
-              />
-            </a>
-          </div>
-
-          {/* Info panel — 4 columns, cream background */}
-          <div class="lg:col-span-4 flex flex-col justify-center px-7 py-8 bg-accent-bg">
-            <span class="text-secondary-dark text-[11px] font-bold uppercase tracking-[0.15em] mb-3">Floragate · Malang</span>
-
-            <h1 class="font-serif text-2xl xl:text-3xl font-bold text-primary-dark leading-snug mb-4">
-              Bunga Papan<br /> Duka Cita Malang <span class="text-secondary">24 Jam</span>
-            </h1>
-
-            <ul class="space-y-2.5 mb-6 text-[13px] text-slate-600">
-              <li class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                Selesai 3 jam, kirim hari ini
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                Difoto sebelum dikirim
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
-                Gratis ongkir Kota Malang
-              </li>
-            </ul>
-
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${fastOrderText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl text-sm font-bold shadow-md transition-all cursor-pointer"
-            >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.588 2.02 14.12 1.022 11.5 1.022c-5.438 0-9.863 4.372-9.867 9.802-.001 1.73.473 3.42 1.37 4.947l-.994 3.63 3.734-.967c1.554.84 3.123 1.282 4.304 1.282zm11.304-6.858c-.31-.155-1.838-.895-2.122-.997-.284-.102-.49-.153-.696.155-.205.308-.796.997-.975 1.199-.179.203-.359.227-.669.073-.31-.155-1.31-.476-2.494-1.516-.922-.811-1.545-1.812-1.725-2.12-.179-.31-.018-.478.137-.631.14-.139.31-.359.464-.539.155-.179.206-.308.31-.513.102-.206.051-.385-.026-.539-.077-.154-.696-1.649-.953-2.263-.25-.596-.503-.515-.69-.525l-.59-.01c-.206 0-.54.077-.822.385-.282.308-1.079 1.052-1.079 2.565 0 1.513 1.103 2.977 1.257 3.182.155.206 2.17 3.267 5.257 4.569.735.31 1.307.495 1.753.634.739.231 1.412.197 1.944.119.593-.087 1.838-.739 2.095-1.453.258-.713.258-1.325.18-1.453-.077-.128-.283-.205-.593-.36z" />
-              </svg>
-              Pesan Sekarang
-            </a>
-
-            <p class="text-xs text-slate-500 mt-3 text-center">Mulai <span class="font-bold text-primary-dark">Rp 400.000</span></p>
-          </div>
-        </div>
-
-      </section>
-    ) : (
-      <section class="mt-4 mb-12 bg-white rounded-3xl border border-soft-cream/90 shadow-sm p-6 sm:p-8 lg:p-10 relative overflow-hidden" aria-label={`Banner Kategori ${category.name}`}>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-7 flex flex-col justify-center">
-            <span class="text-xs font-bold text-secondary-dark uppercase tracking-widest block mb-2.5">
-              {isTanbulampot ? 'KATEGORI EKSKLUSIF · ECO-FRIENDLY' : 'BUNGA PAPAN · FLORAGATE MALANG'}
-            </span>
-            
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-4">
-              {`${category.name} di Malang`}
-            </h1>
-
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5 max-w-xl">
-              {category.description}
-            </p>
-
-            <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 mb-6 font-medium">
-              <span>Khusus Pengiriman ke area</span>
-              <span class="font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-md">Kota Malang &amp; Sekitarnya</span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${fastOrderText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer group"
-              >
-                <svg class="w-4 h-4 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.588 2.02 14.12 1.022 11.5 1.022c-5.438 0-9.863 4.372-9.867 9.802-.001 1.73.473 3.42 1.37 4.947l-.994 3.63 3.734-.967c1.554.84 3.123 1.282 4.304 1.282zm11.304-6.858c-.31-.155-1.838-.895-2.122-.997-.284-.102-.49-.153-.696.155-.205.308-.796.997-.975 1.199-.179.203-.359.227-.669.073-.31-.155-1.31-.476-2.494-1.516-.922-.811-1.545-1.812-1.725-2.12-.179-.31-.018-.478.137-.631.14-.139.31-.359.464-.539.155-.179.206-.308.31-.513.102-.206.051-.385-.026-.539-.077-.154-.696-1.649-.953-2.263-.25-.596-.503-.515-.69-.525l-.59-.01c-.206 0-.54.077-.822.385-.282.308-1.079 1.052-1.079 2.565 0 1.513 1.103 2.977 1.257 3.182.155.206 2.17 3.267 5.257 4.569.735.31 1.307.495 1.753.634.739.231 1.412.197 1.944.119.593-.087 1.838-.739 2.095-1.453.258-.713.258-1.325.18-1.453-.077-.128-.283-.205-.593-.36z" />
-                </svg>
-                <span>Pesan via WhatsApp</span>
-              </a>
-
-              <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 bg-clean-ivory px-3.5 py-3 rounded-xl border border-soft-cream">
-                <span class="text-base">🚚</span>
-                <span>Bisa Kirim Cepat (3 Jam Selesai)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-[16/12] bg-slate-100 shadow-sm border border-soft-cream/80 group">
-              <img
-                src={withBase(categoryBannerImage)}
-                alt={`${category.name} di Malang - Floragate Florist`}
-                class="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-500"
-                loading="eager"
-                fetchpriority="high"
-                width="800"
-                height="600"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    )}
-
-    {/* ── Catalog Section Header ── */}
-    <div class="flex items-center gap-4 pb-5 mb-8 border-b border-soft-cream">
-      <div class="w-1 h-8 rounded-full bg-secondary"></div>
-      <div>
-        <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-800">
-          Pilihan Model &amp; Desain {category.name}
-        </h2>
-        <p class="text-xs text-slate-500 mt-0.5">
-          Rangkaian bunga segar &bull; Pengerjaan 3 jam selesai &bull; Foto sebelum kirim
-        </p>
-      </div>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={category.seoDescription} />
+    <meta name="theme-color" content="#1B4332" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={categoryUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{category.name} | Toko Bunga Murah Malang</title>
+    <script type="application/ld+json" set:html={JSON.stringify(customCategorySchema)} />
+  </head>
+  <body>
+    <div class="top-promo">
+      GRATIS ONGKIR Kota Malang &bull; Buka 24 Jam &bull; Foto Hasil Dikirim Sebelum Diantar
     </div>
 
-    <!-- Products Grid -->
-    {products.length > 0 ? (
-      <>
-        <div class={`grid ${isBungaPapan ? 'grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8' : isHandBouquet ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8'}`} id="category-products-grid">
-          {products.map((product, index) => (
-            <div class="category-product-item">
-              <ProductCard
-                product={product}
-                priority={index === 0 && !isDukaCita}
-                eager={index === 0 && isDukaCita}
-                twoColMobile={isBungaPapan}
-                aspect={isHandBouquet ? 'aspect-[4/5]' : undefined}
-              />
-            </div>
-          ))}
-        </div>
-
-        <!-- Pagination Controls -->
-        {products.length > 9 && (
-          <div id="cat-pagination-wrapper" class="mt-12 flex flex-col items-center gap-3">
-            <nav id="cat-pagination-nav" class="flex flex-wrap justify-center items-center gap-2" aria-label="Navigasi Halaman Produk Kategori">
-              <!-- Injected by script -->
-            </nav>
-            <p id="cat-pagination-info" class="text-xs text-slate-500 font-medium"></p>
-          </div>
-        )}
-      </>
-    ) : (
-      <div class="text-center py-20 bg-white rounded-lg border border-soft-cream/60 space-y-4">
-        <svg width="64" height="64" class="h-16 w-16 text-slate-300 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-        <h3 class="font-serif font-bold text-lg text-slate-700">Belum Ada Produk</h3>
-        <p class="text-sm text-slate-500 max-w-sm mx-auto">Katalog produk pada kategori ini sedang diperbarui. Hubungi admin via WhatsApp untuk menanyakan stok dan pilihan model yang tersedia.</p>
-        <a 
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=Halo%20Floragate,%20saya%20ingin%20tanya%20mengenai%20katalog%20bunga%20papan%20atau%20standing%20flower%20lainnya.`} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="inline-flex justify-center px-5 py-2.5 bg-primary text-white font-semibold text-xs rounded-md"
-        >
-          Tanya Admin via WhatsApp
+    <header class="site-header">
+      <div class="header-main">
+        <a class="brand" href="/">
+          <img src={storeLogo.src} alt="Logo Toko Bunga Murah Malang" width="48" height="48" />
+          <span class="brand-copy">
+            <strong>Toko Bunga Murah Malang</strong>
+            <span>Part of <b>Floragate</b></span>
+          </span>
         </a>
+
+        <div class="header-actions">
+          <a class="header-phone" href={`tel:+${WHATSAPP_NUMBER}`}>{phoneLabel}</a>
+          <a
+            class="header-whatsapp"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin pesan ${category.name}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat WhatsApp
+          </a>
+        </div>
       </div>
-    )}
 
-    <!-- Dedicated SEO Rich Content Section for Tanbulampot -->
-    {isTanbulampot && (
-      <section class="mt-20 pt-16 border-t border-soft-cream/80">
-        <div class="max-w-4xl mx-auto">
-          <div class="text-center mb-12">
-            <span class="text-secondary font-semibold text-xs tracking-widest uppercase block mb-2">Tren Hadiah Ramah Lingkungan</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800">
-              Mengenal Bunga Ucapan Tanaman &amp; Pohon Ucapan (Tanbulampot)
-            </h2>
-            <p class="text-slate-500 text-sm mt-3 leading-relaxed">
-              Tanaman buah produktif dan tanaman hias dalam pot sebagai pilihan ucapan selamat yang tahan lama dan dapat terus dirawat.
-            </p>
-          </div>
+      <nav class="main-nav" aria-label="Navigasi kategori">
+        <a href="/">Home</a>
+        {navCategories.map((nav) => (
+          <a href={`/kategori/${nav.slug}/`} class={nav.slug === category.slug ? 'is-active' : ''}>
+            {nav.shortName}
+          </a>
+        ))}
+      </nav>
+    </header>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div class="p-6 rounded-2xl bg-white border border-soft-cream/70 shadow-xs">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
-                🌱
-              </div>
-              <h3 class="font-serif font-bold text-slate-800 text-base mb-2">Bunga Ucapan Tanaman Hidup</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Tanaman hidup dalam pot dapat dipajang dan dirawat dalam jangka panjang di kantor maupun rumah penerima sebagai kenang-kenangan yang tetap bertumbuh.
-              </p>
-            </div>
+    <main>
+      <!-- CATEGORY HEADER & PRODUCT GRID -->
+      <section class="category-page-section">
+        <div class="category-header">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <strong aria-current="page">{category.name}</strong>
+          </nav>
+          <h1>{category.name}</h1>
+          <p>{category.description}</p>
+        </div>
 
-            <div class="p-6 rounded-2xl bg-white border border-soft-cream/70 shadow-xs">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
-                🍊
-              </div>
-              <h3 class="font-serif font-bold text-slate-800 text-base mb-2">Ucapan Bibit Pohon &amp; Buah</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Bibit tanaman buah dalam pot, seperti jeruk nagami atau jeruk kimkit yang sudah berbuah, melambangkan pertumbuhan usaha dan rezeki yang terus berbuah.
-              </p>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-white border border-soft-cream/70 shadow-xs">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
-                🎀
-              </div>
-              <h3 class="font-serif font-bold text-slate-800 text-base mb-2">Karangan Bibit Tanaman Rapi</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Setiap tanaman ditata rapi dalam pot keramik dengan hiasan pita satin dan kartu ucapan kustom, siap dikirim ke lokasi acara di Malang Raya.
-              </p>
-            </div>
-          </div>
-
-          <!-- Editorial Paragraphs for Search Engines & Visitors -->
-          <div class="prose prose-slate max-w-none text-xs sm:text-sm leading-relaxed text-slate-600 space-y-4 bg-accent-bg/40 p-8 rounded-2xl border border-soft-cream/70">
-            <h3 class="font-serif text-lg font-bold text-slate-800">
-              Pilihan Pohon Ucapan &amp; Bibit Tanaman di Malang
-            </h3>
-            <p>
-              Untuk Anda yang mencari alternatif selain bunga potong, Floragate menyediakan <strong>bunga ucapan tanaman</strong> dan <strong>pohon ucapan</strong> buah dalam pot (tanbulampot). Tanaman hidup lebih tahan lama, ramah lingkungan, dan dapat dirawat oleh penerima setelah acara selesai.
-            </p>
-            <p>
-              Setiap <strong>karangan bibit tanaman</strong> dipilih dari tanaman yang sehat dan siap pajang. Dilengkapi kartu ucapan eksklusif berisi nama pengirim dan pesan selamat, paket <strong>karangan bunga tanaman</strong> ini cocok untuk ucapan peresmian toko baru, pembukaan kantor cabang, serah terima jabatan, hingga kado kelulusan di Kota Malang, Kabupaten Malang, dan Kota Batu.
-            </p>
-          </div>
-
-          <!-- FAQ Accordion / Cards -->
-          <div class="mt-12 space-y-4">
-            <h3 class="font-serif text-xl font-bold text-slate-800 mb-6 text-center">
-              Pertanyaan Umum Seputar Pohon Ucapan &amp; Tanbulampot
-            </h3>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Apakah jenis bibit pohon dan buah bisa dipilih sesuai permintaan?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Bisa. Anda dapat berkonsultasi via WhatsApp untuk memilih jenis bibit yang siap kirim, seperti pohon jeruk hias, tin, jambu, atau tanaman hias daun tropis.
-              </p>
-            </div>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Berapa lama proses persiapan karangan bibit tanaman hidup?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Penataan pot, pemasangan pita hias, dan cetak kartu ucapan membutuhkan waktu sekitar 1 hari kerja agar kondisi tanaman benar-benar prima sebelum diberangkatkan.
-              </p>
-            </div>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Apakah pengiriman pohon ucapan aman sampai lokasi tujuan?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Pengantaran dilakukan langsung oleh kurir internal Floragate dengan penanganan khusus agar pot tidak retak, media tanam tetap rapi, dan ranting buah terlindungi selama perjalanan.
-              </p>
-            </div>
-          </div>
-
-          <!-- Call to Action Banner -->
-          <div class="mt-10 text-center p-8 rounded-2xl bg-primary text-white shadow-md">
-            <h3 class="font-serif text-xl font-bold mb-2">Ingin Pesan Pohon Ucapan Bibit Buah?</h3>
-            <p class="text-xs text-slate-200 max-w-md mx-auto mb-6">
-              Konsultasikan jenis bibit buah, pilihan pot, dan format ucapan langsung dengan admin Floragate via WhatsApp.
-            </p>
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=Halo%20Floragate,%20saya%20tertarik%20dengan%20kategori%20Bunga%20Ucapan%20Tanaman%20/%20Pohon%20Ucapan%20Tanbulampot.%20Mohon%20info%20katalog%20dan%20harganya.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center px-6 py-3 rounded-full bg-secondary text-primary-dark font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors duration-200 shadow-sm"
-            >
-              Konsultasi Pohon Ucapan via WhatsApp
-            </a>
-          </div>
-
+        <div class="product-grid">
+          {products.map((product) => {
+            const message = `Halo Toko Bunga Murah Malang (Part of Floragate), saya mau pesan ${product.name} - ${product.priceLabel}`;
+            const productName = product.name.replace(' Malang', '');
+            const productUrl = `/produk/${product.slug}/`;
+            return (
+              <article class="product-card">
+                <a class="product-media" href={productUrl} aria-label={`Lihat detail ${productName}`}>
+                  <img
+                    class="product-image"
+                    src={product.showcaseImage}
+                    alt={productName}
+                    width={product.imageWidth}
+                    height={product.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="product-badge">Siap Kirim</span>
+                </a>
+                <div class="product-info">
+                  <h2 title={productName}>
+                    <a href={productUrl}>{productName}</a>
+                  </h2>
+                  <p class="product-price">{product.priceLabel}</p>
+                  <p class="product-meta">
+                    <span class="meta-pill">Gratis Ongkir Kota</span>
+                    <span class="meta-time">&#9201; {product.processingTime}</span>
+                  </p>
+                  <div class="product-actions">
+                    <a class="detail-link-btn" href={productUrl}>Detail</a>
+                    <a
+                      class="order-button"
+                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Pesan Via WA
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
-    )}
 
-    {/* Dedicated SEO Rich Content Section for Bunga Papan Duka Cita */}
-    {isDukaCita && (
-      <section class="mt-20 pt-16 border-t border-soft-cream/80">
-        <div class="max-w-4xl mx-auto">
-          <div class="text-center mb-12">
-            <span class="text-secondary font-semibold text-xs tracking-widest uppercase block mb-2">Ungkapan Belasungkawa</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800">
-              Pesan Bunga Papan Duka Cita Malang 24 Jam — Cepat &amp; Berkualitas
-            </h2>
-            <p class="text-slate-500 text-sm mt-3 leading-relaxed">
-              Karangan bunga papan duka cita dengan rangkaian bunga segar, tata huruf rapi, dan pengiriman cepat di seluruh Kota Malang.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div class="p-6 rounded-2xl bg-white border border-soft-cream/70 shadow-xs">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
-                ⏱️
-              </div>
-              <h3 class="font-serif font-bold text-slate-800 text-base mb-2">Pengerjaan Cepat 3 Jam</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Momen duka cita sering datang tanpa persiapan. Floragate siap mengerjakan bunga papan duka cita dalam 3 jam, termasuk penataan huruf dan rangkaian bunga segar.
-              </p>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-white border border-soft-cream/70 shadow-xs">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
-                📸
-              </div>
-              <h3 class="font-serif font-bold text-slate-800 text-base mb-2">Difoto Sebelum Dikirim</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Setiap bunga papan duka cita akan difoto terlebih dahulu dan dikirim ke pemesan sebagai bukti kualitas sebelum diantar ke lokasi rumah duka.
-              </p>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-white border border-soft-cream/70 shadow-xs">
-              <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
-                🚚
-              </div>
-              <h3 class="font-serif font-bold text-slate-800 text-base mb-2">Gratis Ongkir Malang Kota</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Pengiriman bunga papan duka cita gratis ke seluruh area Kota Malang. Untuk Kabupaten Malang dan Kota Batu, hubungi admin untuk info ongkir.
-              </p>
-            </div>
-          </div>
-
-          {/* Editorial Paragraphs for Search Engines & Visitors */}
-          <div class="prose prose-slate max-w-none text-xs sm:text-sm leading-relaxed text-slate-600 space-y-4 bg-accent-bg/40 p-8 rounded-2xl border border-soft-cream/70">
-            <h3 class="font-serif text-lg font-bold text-slate-800">
-              Jual Bunga Papan Duka Cita Malang 24 Jam — Floragate Florist
-            </h3>
-            <p>
-              Floragate menyediakan <strong>bunga papan duka cita Malang</strong> dengan layanan 24 jam dan harga mulai dari Rp 400.000. Setiap <strong>karangan bunga duka cita</strong> dikerjakan oleh perangkai bunga berpengalaman menggunakan bunga segar berkualitas seperti krisan putih, mawar, lili, dan anyelir dengan kombinasi dedaunan hijau yang memberikan kesan teduh dan penuh penghormatan.
-            </p>
-            <p>
-              Sebagai <strong>toko bunga papan duka cita Malang 24 jam</strong> yang terpercaya, Floragate menerima pesanan dadakan kapan saja dengan pengerjaan cepat 3 jam. Kami memahami bahwa momen belasungkawa sering datang tanpa diduga — cukup kirim pesan via WhatsApp kapan pun, pilih desain, konfirmasi ucapan, dan <strong>bunga papan turut berduka cita</strong> akan segera dikirimkan ke rumah duka, masjid, gereja, atau lokasi pemakaman di Kota Malang.
-            </p>
-            <p>
-              Semua <strong>karangan bunga belasungkawa Malang</strong> dari Floragate dilengkapi dengan papan kayu berkualitas, tata huruf yang rapi dan terbaca jelas, serta pengiriman gratis ke seluruh Kota Malang. Untuk area Kabupaten Malang dan Kota Batu, kami juga melayani dengan biaya kirim yang terjangkau.
-            </p>
-          </div>
-
-          {/* FAQ Section */}
-          <div class="mt-12 space-y-4">
-            <h3 class="font-serif text-xl font-bold text-slate-800 mb-6 text-center">
-              Pertanyaan Umum Seputar Bunga Papan Duka Cita Malang
-            </h3>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Berapa harga bunga papan duka cita di Malang?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Harga bunga papan duka cita di Floragate Malang mulai dari Rp 400.000 hingga Rp 1.500.000, tergantung ukuran papan dan jenis rangkaian bunga yang dipilih. Semua harga sudah termasuk papan, rangkaian bunga segar, tata huruf rapi, dan pengiriman gratis ke area Kota Malang.
-              </p>
-            </div>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Berapa lama pengerjaan bunga papan duka cita?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Pengerjaan bunga papan duka cita di Floragate membutuhkan waktu sekitar 3 jam sejak pesanan dikonfirmasi. Cocok untuk kebutuhan mendesak karena kami memahami momen duka cita sering datang tanpa perencanaan.
-              </p>
-            </div>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Apakah bisa pesan bunga papan duka cita mendadak hari ini di Malang?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Bisa. Floragate menerima pesanan dadakan bunga papan duka cita dengan pengerjaan cepat 3 jam. Hubungi kami via WhatsApp, konfirmasi desain dan ucapan, lalu bunga papan akan disiapkan dan dikirim hari itu juga ke seluruh Kota Malang.
-              </p>
-            </div>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Apa saja warna bunga yang cocok untuk papan duka cita?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Warna bunga yang umum digunakan untuk papan duka cita adalah putih, kuning gading, ungu tua, dan merah marun. Warna-warna teduh ini menyimbolkan rasa hormat, belasungkawa, dan penghormatan terakhir kepada almarhum/almarhumah.
-              </p>
-            </div>
-
-            <div class="p-5 rounded-xl bg-white border border-soft-cream/80">
-              <h4 class="font-bold text-sm text-slate-800 mb-1">
-                Apakah ada layanan gratis ongkir untuk bunga papan duka cita di Malang?
-              </h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                Ya, Floragate memberikan gratis ongkir pengiriman bunga papan duka cita ke seluruh area Kota Malang. Untuk pengiriman ke Kabupaten Malang dan Kota Batu, silakan konsultasikan biaya kirim melalui WhatsApp.
-              </p>
-            </div>
-          </div>
-
-          {/* Call to Action Banner */}
-          <div class="mt-10 text-center p-8 rounded-2xl bg-primary text-white shadow-md">
-            <h3 class="font-serif text-xl font-bold mb-2">Butuh Bunga Papan Duka Cita Hari Ini?</h3>
-            <p class="text-xs text-slate-200 max-w-md mx-auto mb-6">
-              Hubungi Floragate sekarang via WhatsApp. Pengerjaan cepat 3 jam, difoto sebelum dikirim, gratis ongkir Malang Kota.
-            </p>
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=Halo%20Floragate,%20saya%20ingin%20pesan%20bunga%20papan%20duka%20cita.%20Mohon%20info%20desain%20dan%20harganya.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center px-6 py-3 rounded-full bg-secondary text-primary-dark font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors duration-200 shadow-sm"
-            >
-              Pesan Bunga Papan Duka Cita via WhatsApp
-            </a>
-          </div>
-
+      <!-- GUARANTEE BANNER -->
+      <section class="guarantee-banner" aria-label="Jaminan pelayanan">
+        <div class="guarantee-flower guarantee-flower-left" aria-hidden="true">
+          <img src="/images/kategori/congratulations.webp" alt="" width="220" height="220" loading="lazy" decoding="async" />
+        </div>
+        <div class="guarantee-flower guarantee-flower-right" aria-hidden="true">
+          <img src="/images/kategori/tanbulampot.webp" alt="" width="220" height="220" loading="lazy" decoding="async" />
+        </div>
+        <div class="guarantee-inner">
+          <p class="guarantee-quote">
+            &ldquo;Ketepatan Waktu, Kualitas Hasil Rangkaian, &amp; Harga Terjangkau Merupakan Jaminan Pelayanan Kami Bagi Anda Semua&rdquo;
+          </p>
         </div>
       </section>
-    )}
 
-  </div>
-</Layout>
+      <!-- CATEGORY-SPECIFIC SEO TEXT WITH BLUE KEYWORD LINKS -->
+      <section class="seo-articles" aria-label={`Informasi ${category.name}`}>
+        <div class="article-grid">
+          <article>
+            <h2>{seoContent.leftTitle}</h2>
+            {seoContent.leftHtml.map((para) => (
+              <p set:html={para} />
+            ))}
+          </article>
+          <article>
+            <h2>{seoContent.rightTitle}</h2>
+            {seoContent.rightHtml.map((para) => (
+              <p set:html={para} />
+            ))}
+          </article>
+        </div>
+      </section>
+    </main>
 
-<script>
-  function initCategoryPagination() {
-    const items = document.querySelectorAll('.category-product-item');
-    const nav = document.getElementById('cat-pagination-nav');
-    const info = document.getElementById('cat-pagination-info');
-    if (!items.length || !nav || !info) return;
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section>
+          <a class="footer-brand" href="/">
+            <img src={storeLogo.src} alt="Logo Toko Bunga Murah Malang" width="56" height="56" loading="lazy" decoding="async" />
+            <span><strong>Toko Bunga Murah Malang</strong><small>Part of Floragate</small></span>
+          </a>
+          <p>Toko bunga online 24 jam di Malang Raya yang melayani pemesanan karangan bunga papan, standing flower, dan tabulampot dengan pengiriman cepat.</p>
+          <a class="floragate-link" href="https://floragate.web.id" target="_blank" rel="noopener noreferrer">Kunjungi floragate.web.id &rarr;</a>
+        </section>
 
-    const isMobile = window.innerWidth < 640;
-    const ITEMS_PER_PAGE = isMobile ? 8 : 9;
-    const totalItems = items.length;
-    if (totalItems <= ITEMS_PER_PAGE) return;
+        <section>
+          <h2>Metode Pembayaran</h2>
+          <p>Transfer Bank (BCA, Mandiri, BNI, BRI) dan QRIS.</p>
+          <p>Admin mengonfirmasi total tagihan serta rekening resmi melalui WhatsApp sebelum pesanan diproses.</p>
+        </section>
 
-    const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
-    let currentPage = 1;
+        <section>
+          <h2>Jam &amp; Area Pengiriman</h2>
+          <p><strong>Buka 24 Jam Setiap Hari</strong></p>
+          <p>Gratis ongkir Kota Malang. Melayani Kabupaten Malang dan Kota Batu dengan ongkir menyesuaikan tujuan.</p>
+        </section>
 
-    function render() {
-      const start = (currentPage - 1) * ITEMS_PER_PAGE;
-      const end = start + ITEMS_PER_PAGE;
+        <section>
+          <h2>Hubungi Kami</h2>
+          <p>WhatsApp &amp; Telepon Langsung:</p>
+          <a class="footer-phone" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{phoneLabel}</a>
+          <p><a class="footer-phone" href={`tel:+${WHATSAPP_NUMBER}`}>Telepon {phoneLabel}</a></p>
+        </section>
+      </div>
+      <div class="copyright">&copy; 2026 Toko Bunga Murah Malang &mdash; Part of Floragate</div>
+    </footer>
 
-      items.forEach((item, idx) => {
-        if (item instanceof HTMLElement) {
-          if (idx >= start && idx < end) {
-            item.classList.remove('hidden');
-          } else {
-            item.classList.add('hidden');
-          }
-        }
-      });
+    <a
+      class="floating-whatsapp"
+      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo Toko Bunga Murah Malang (Part of Floragate), saya mau beli / tanya ${category.name}.`)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat WhatsApp Toko Bunga Murah Malang"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 0 1 2.1 12a10 10 0 0 1 17.1-7.1 10 10 0 0 1-7.1 17.1Zm5.5-7.5c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5s-.7-1.6-1-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
+      <span>Saya mau beli / tanya Produk ini</span>
+    </a>
+  </body>
+</html>
 
-      const startIdx = start + 1;
-      const endIdx = Math.min(end, totalItems);
-      info.textContent = `Menampilkan ${startIdx}-${endIdx} dari ${totalItems} produk`;
+<style>
+  :root {
+    --forest: #1B4332;
+    --forest-deep: #133124;
+    --green: #2D6A4F;
+    --whatsapp: #25D366;
+    --whatsapp-hover: #1ec35b;
+    --ink: #1A1F1C;
+    --muted: #4B5563;
+    --pale: #F3F6F4;
+    --border: #D5DFD9;
+    --link-blue: #0369a1;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-width: 320px; background: #fff; }
+  a { color: inherit; }
 
-      let html = '';
-      html += `<button type="button" class="cat-page-btn px-3.5 h-10 flex items-center justify-center rounded-lg border border-soft-cream/80 bg-white text-slate-700 font-semibold text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-xs" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''} aria-label="Halaman sebelumnya">
-        <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg> Sebelumnya
-      </button>`;
+  .top-promo {
+    background: var(--forest-deep);
+    color: #e9f5ee;
+    text-align: center;
+    padding: 6px 12px;
+    font-size: .8rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--forest);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .14);
+  }
+  .header-main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 9px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand, .footer-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img, .footer-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+    padding: 3px;
+  }
+  .brand-copy { display: grid; line-height: 1.2; }
+  .brand-copy strong { font-size: 1.05rem; }
+  .brand-copy span { margin-top: 2px; font-size: .8rem; color: #dbe9e1; }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .header-phone {
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 7px;
+    font-size: .86rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+  }
+  .header-whatsapp {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 7px;
+    background: var(--whatsapp);
+    color: #0d2417;
+    font-weight: 800;
+    font-size: .88rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .header-whatsapp:hover { background: var(--whatsapp-hover); }
 
-      for (let p = 1; p <= totalPages; p++) {
-        const isActive = p === currentPage;
-        html += `<button type="button" class="cat-page-btn min-w-[40px] h-10 px-3 flex items-center justify-center rounded-lg border text-xs font-bold transition-colors cursor-pointer shadow-xs ${isActive ? 'border-primary bg-primary text-white' : 'border-soft-cream/80 bg-white text-slate-700 hover:border-primary hover:text-primary'}" data-page="${p}" aria-current="${isActive ? 'page' : 'false'}" aria-label="Halaman ${p}">
-          ${p}
-        </button>`;
-      }
-
-      html += `<button type="button" class="cat-page-btn px-3.5 h-10 flex items-center justify-center rounded-lg border border-soft-cream/80 bg-white text-slate-700 font-semibold text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-xs" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Halaman berikutnya">
-        Berikutnya <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-      </button>`;
-
-      nav.innerHTML = html;
-
-      nav.querySelectorAll('.cat-page-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetPage = parseInt((btn as HTMLElement).getAttribute('data-page') || '1', 10);
-          if (targetPage && targetPage !== currentPage && targetPage >= 1 && targetPage <= totalPages) {
-            currentPage = targetPage;
-            render();
-            const grid = document.getElementById('category-products-grid');
-            if (grid) {
-              const offset = grid.getBoundingClientRect().top + window.scrollY - 100;
-              window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
-            }
-          }
-        });
-      });
-    }
-
-    render();
+  .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: #143727;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a {
+    flex: 0 0 auto;
+    padding: 5px 12px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .main-nav a:hover, .main-nav a.is-active {
+    background: rgba(255, 255, 255, .18);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  initCategoryPagination();
-  document.addEventListener('astro:page-load', initCategoryPagination);
-</script>
+  .category-page-section {
+    background: var(--pale);
+    padding: 28px 20px 44px;
+  }
+  .category-header, .product-grid {
+    max-width: 1180px;
+    margin: auto;
+  }
+  .category-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .82rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .breadcrumb a { color: var(--forest); font-weight: 700; text-decoration: none; }
+  .category-header h1 {
+    margin: 0 0 8px;
+    color: var(--forest);
+    font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  }
+  .category-header p {
+    margin: 0 auto;
+    max-width: 700px;
+    color: var(--muted);
+    font-size: .96rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    transition: box-shadow .15s ease, transform .15s ease;
+  }
+  .product-card:hover {
+    border-color: #9bb7a6;
+    box-shadow: 0 6px 18px rgba(27, 67, 50, .1);
+    transform: translateY(-2px);
+  }
+  .product-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #edf1ee;
+    border-bottom: 1px solid #e7ece9;
+  }
+  .product-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform .25s ease;
+  }
+  .product-card:hover .product-image { transform: scale(1.03); }
+  .product-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(27, 67, 50, .92);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+  }
+  .product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 13px 14px 14px;
+  }
+  .product-info h2 {
+    margin: 0;
+    color: #1a221d;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.38;
+    min-height: 2.76em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-info h2 a { text-decoration: none; }
+  .product-info h2 a:hover { color: var(--forest); text-decoration: underline; }
+  .product-price {
+    margin: 7px 0 6px;
+    color: #b91c1c;
+    font-size: 1.12rem;
+    font-weight: 800;
+  }
+  .product-meta {
+    margin: 0 0 11px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: .74rem;
+    color: #435249;
+  }
+  .meta-pill {
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #e8f5ee;
+    color: #155737;
+    font-weight: 700;
+  }
+  .meta-time { color: #526058; font-weight: 600; }
+  .product-actions {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: .72fr 1.28fr;
+    gap: 8px;
+  }
+  .detail-link-btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--forest);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .detail-link-btn:hover { background: var(--green); }
+  .order-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--whatsapp);
+    color: #0b2215;
+    font-size: .85rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .order-button:hover { background: var(--whatsapp-hover); }
+
+  /* GUARANTEE BANNER */
+  .guarantee-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fbf7df 0%, #f3f7e8 100%);
+    border-top: 1px solid #e4e2c9;
+    border-bottom: 1px solid #e4e2c9;
+    padding: 46px 20px;
+    text-align: center;
+  }
+  .guarantee-flower {
+    position: absolute;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    transform: translateY(-50%);
+    border-radius: 999px;
+    overflow: hidden;
+    opacity: .24;
+    pointer-events: none;
+  }
+  .guarantee-flower-left { left: -24px; }
+  .guarantee-flower-right { right: -24px; }
+  .guarantee-flower img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .guarantee-inner { position: relative; z-index: 1; max-width: 820px; margin: auto; }
+  .guarantee-quote {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    line-height: 1.5;
+    color: var(--forest);
+    font-weight: 700;
+  }
+
+  /* SEO ARTICLES */
+  .seo-articles { padding: 44px 20px 52px; background: #fff; }
+  .article-grid {
+    max-width: 1180px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .article-grid h2 { margin: 0 0 10px; color: var(--forest); font-size: 1.18rem; }
+  .article-grid p { margin: 0 0 11px; color: #333c36; font-size: .92rem; line-height: 1.65; }
+  .seo-kw-link { color: var(--link-blue); font-weight: 700; text-decoration: none; }
+  .seo-kw-link:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  .site-footer { background: var(--forest); color: #fff; padding-bottom: 70px; }
+  .footer-grid {
+    max-width: 1180px;
+    margin: auto;
+    padding: 36px 20px 26px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr .85fr;
+    gap: 24px;
+  }
+  .footer-grid h2 { margin: 0 0 10px; color: #fff; font-size: 1.06rem; }
+  .footer-grid p { margin: 6px 0; color: #edf3ef; font-size: .9rem; }
+  .footer-brand { margin-bottom: 10px; }
+  .footer-brand span { display: grid; line-height: 1.3; }
+  .footer-brand strong { font-size: 1rem; }
+  .footer-brand small { margin-top: 2px; color: #dce7e0; font-size: .82rem; }
+  .floragate-link, .footer-phone { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+  .copyright {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .2);
+    color: #edf3ef;
+    font-size: .86rem;
+    text-align: center;
+  }
+
+  .floating-whatsapp {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 40;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: var(--whatsapp);
+    color: #0b2215;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    font-weight: 800;
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .floating-whatsapp svg { width: 20px; height: 20px; fill: currentColor; flex: 0 0 auto; }
+
+  @media (max-width: 960px) {
+    .guarantee-flower { display: none; }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .top-promo { font-size: .72rem; padding: 5px 8px; }
+    .header-main { padding: 7px 12px; gap: 8px; }
+    .brand img { width: 38px; height: 38px; }
+    .brand-copy strong { font-size: .88rem; }
+    .brand-copy span { font-size: .72rem; }
+    .header-phone { display: none; }
+    .header-whatsapp { min-height: 36px; padding: 6px 11px; font-size: .8rem; }
+    .main-nav { justify-content: flex-start; gap: 6px; padding: 5px 10px; }
+    .main-nav a { padding: 4px 9px; font-size: .8rem; }
+    .category-page-section { padding: 20px 10px 30px; }
+    .product-grid { gap: 8px; }
+    .product-info { padding: 9px; }
+    .product-info h2 { font-size: .84rem; }
+    .product-price { font-size: .98rem; }
+    .product-actions { grid-template-columns: 1fr; gap: 6px; }
+    .detail-link-btn, .order-button { min-height: 36px; font-size: .78rem; }
+    .guarantee-banner { padding: 28px 14px; }
+    .seo-articles { padding: 26px 12px 32px; }
+    .article-grid { grid-template-columns: 1fr; gap: 16px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 16px; padding: 26px 14px 20px; }
+    .site-footer { padding-bottom: 64px; }
+    .floating-whatsapp { right: 10px; bottom: 10px; min-height: 44px; padding: 7px 12px; font-size: .8rem; }
+  }
+</style>
