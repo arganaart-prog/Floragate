@@ -215,15 +215,27 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
               </div>
             </div>
 
-            <div class="cat-row-bottom" aria-label="Kategori lanjutan">
-              {catalog.slice(3, 5).map((category) => (
-                <a class="category-tile" href={`/kategori/${category.slug}/`}>
-                  <div class="category-thumb">
-                    <img src={category.image} alt={category.name} width="400" height="400" loading="lazy" decoding="async" />
-                  </div>
-                  <span>{category.shortName}</span>
-                </a>
-              ))}
+            <div class="cat-bottom-wrap">
+              <div class="cat-side-badge cat-side-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 11h-4V7h2v4h2Z"/></svg>
+                <span>Buka<br/>24 Jam</span>
+              </div>
+
+              <div class="cat-row-bottom" aria-label="Kategori lanjutan">
+                {catalog.slice(3, 5).map((category) => (
+                  <a class="category-tile" href={`/kategori/${category.slug}/`}>
+                    <div class="category-thumb">
+                      <img src={category.image} alt={category.name} width="400" height="400" loading="lazy" decoding="async" />
+                    </div>
+                    <span>{category.shortName}</span>
+                  </a>
+                ))}
+              </div>
+
+              <div class="cat-side-badge cat-side-right" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3a1 1 0 0 0-1 1v11h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-2-3ZM7 17.5A1.5 1.5 0 1 1 8.5 16 1.5 1.5 0 0 1 7 17.5Zm10 0a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5ZM17 11V9.5h2.2l1.1 1.5H17Z"/></svg>
+                <span>Gratis<br/>Ongkir</span>
+              </div>
             </div>
           </div>
         </div>
@@ -724,7 +736,9 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
   .cat-row-bottom-desktop {
     display: contents;
   }
-  .cat-row-bottom {
+  .cat-row-bottom,
+  .cat-bottom-wrap,
+  .cat-side-badge {
     display: none;
   }
   .category-grid {
@@ -1199,6 +1213,34 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     .cat-row-bottom-desktop {
       display: none;
     }
+    .cat-bottom-wrap {
+      display: block;
+      position: relative;
+    }
+    .cat-side-badge {
+      position: absolute;
+      top: 8px;
+      bottom: 4px;
+      width: calc((100% - (((100% - 36px) / 3) * 2 + 28px)) / 2 - 6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 3px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid #cfe0d5;
+      color: var(--forest);
+      text-align: center;
+      font-size: .64rem;
+      font-weight: 800;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+    .cat-side-left { left: 0; }
+    .cat-side-right { right: 0; }
+    .cat-side-badge svg { width: 18px; height: 18px; fill: var(--green); flex: 0 0 auto; }
     .cat-row-bottom {
       position: relative;
       z-index: 2;
