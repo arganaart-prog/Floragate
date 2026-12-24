@@ -1,952 +1,382 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import HeroBanner from '../components/HeroBanner.astro';
-import HeroArticles from '../components/HeroArticles.astro';
-import CategoryCarousel from '../components/CategoryCarousel.astro';
-import BungaPapanSection from '../components/BungaPapanSection.astro';
-import HandBouquetSection from '../components/HandBouquetSection.astro';
-import StandingFlowerSection from '../components/StandingFlowerSection.astro';
-import PaperFlowerSection from '../components/PaperFlowerSection.astro';
-import BungaMejaSection from '../components/BungaMejaSection.astro';
-import TanbulampotSection from '../components/TanbulampotSection.astro';
+import storeLogo from '../../Hijau Tua di Latar Putih Untuk Header  Website.webp';
 import { PRODUCTS } from '../data/products';
 import { WHATSAPP_NUMBER } from '../data/constants';
-import { withBase } from '../utils/paths';
-import { getRotatingHomeProducts } from '../utils/rotatingProducts';
-import { getHomeDisplayProducts } from '../utils/productHelpers';
 
-// Batasi 8 produk unggulan; rotasi setiap 2 hari
-const { activeProducts } = getRotatingHomeProducts(getHomeDisplayProducts(PRODUCTS), 8);
+const categories = [
+  {
+    slug: 'bunga-papan-wedding-malang',
+    id: 'wedding',
+    name: 'Bunga Papan Wedding',
+    priceFrom: 'Rp 400.000-an',
+    image: '/images/kategori/wedding.webp',
+    intro: 'Papan ucapan pernikahan dengan pilihan warna dan desain yang dapat disesuaikan.'
+  },
+  {
+    slug: 'bunga-papan-duka-cita-malang',
+    id: 'duka-cita',
+    name: 'Bunga Papan Duka Cita',
+    priceFrom: 'Rp 400.000-an',
+    image: '/images/kategori/duka-cita.webp',
+    intro: 'Sampaikan belasungkawa dengan rangkaian yang rapi dan tulisan yang mudah dibaca.'
+  },
+  {
+    slug: 'bunga-papan-congratulations-malang',
+    id: 'congratulations',
+    name: 'Bunga Papan Congratulations',
+    priceFrom: 'Rp 450.000-an',
+    image: '/images/kategori/congratulations.webp',
+    intro: 'Pilihan papan ucapan selamat untuk pembukaan usaha, acara, dan pencapaian.'
+  },
+  {
+    slug: 'standing-flower-malang',
+    id: 'standing-flower',
+    name: 'Standing Flower',
+    priceFrom: '',
+    image: '/images/kategori/standing-flower.webp',
+    intro: 'Rangkaian berdiri untuk resepsi, lobi, perayaan, dan rumah duka.'
+  },
+  {
+    slug: 'tanbulampot-malang',
+    id: 'tabulampot',
+    name: 'Tabulampot',
+    priceFrom: '',
+    image: '/images/kategori/tanbulampot.webp',
+    intro: 'Tanaman buah dalam pot sebagai hadiah ucapan yang dapat terus dirawat.'
+  }
+] as const;
 
-// SEO Meta
-const title = "Toko Bunga Malang 24 Jam & Berkualitas";
-const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand bouquet, standing flower. Pengerjaan 3 jam, gratis ongkir Malang Kota.";
+const phoneLabel = '0815-8842-097';
+const productCountPerCategory = 4;
+const currency = (amount: number) =>
+  new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+
+const catalog = categories.map((category) => ({
+  ...category,
+  products: PRODUCTS
+    .filter((product) => product.categorySlug === category.slug)
+    .slice(0, productCountPerCategory)
+}));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Florist',
+  name: 'Toko Bunga Murah Malang',
+  alternateName: 'Toko Bunga Murah Malang — Part of Floragate',
+  url: 'https://tokobungamurahmalang.web.id/',
+  image: `https://tokobungamurahmalang.web.id${storeLogo.src}`,
+  telephone: `+${WHATSAPP_NUMBER}`,
+  description: 'Karangan bunga dan papan bunga Malang 24 jam. Gratis ongkir Kota Malang, melayani Kabupaten Malang dan Kota Batu.',
+  priceRange: 'Rp 400.000 - Rp 2.500.000',
+  areaServed: [
+    { '@type': 'City', name: 'Kota Malang' },
+    { '@type': 'AdministrativeArea', name: 'Kabupaten Malang' },
+    { '@type': 'City', name: 'Kota Batu' }
+  ],
+  openingHours: 'Mo-Su 00:00-23:59'
+};
+
+const title = 'Karangan Bunga & Papan Bunga Malang 24 Jam | Toko Bunga Murah Malang';
+const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis ongkir Kota Malang, pengerjaan cepat, harga jelas, dan pemesanan mudah lewat WhatsApp.';
 ---
 
-<Layout title={title} description={description} showGallery={true}>
-  <!-- Preload LCP banner: mobile (1.webp) on mobile, desktop (2.webp) on desktop -->
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    type="image/webp"
-    href={withBase('/images/banner/promo-banner/1.webp')}
-    media="(max-width: 1023px)"
-    fetchpriority="high"
-  />
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    type="image/webp"
-    href={withBase('/images/banner/promo-banner/2.webp')}
-    media="(min-width: 1024px)"
-    fetchpriority="high"
-  />
-  
-  <!-- Hero Section (Desktop 2-column layout: Carousel+CTA on Left, Articles on Right) -->
-  <section class="promo-hero-wrap">
-    <div class="hero-split-grid max-w-7xl mx-auto">
-      <!-- Di mobile: HeroBanner sudah include mobile CTA strip di bawah gambar -->
-      <div class="hero-carousel-col">
-        <HeroBanner />
-      </div>
-      <aside class="hero-articles-col" aria-label="Artikel & Panduan Florist">
-        <HeroArticles />
-      </aside>
-    </div>
-
-    <!-- Trust Features Strip (Desktop/Tablet only, hidden on mobile) -->
-    <div class="hero-trust-strip hidden md:block max-w-7xl mx-auto mt-5 pt-4 border-t border-slate-200/80">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-6">
-        <div class="trust-item flex items-center gap-3">
-          <div class="trust-icon-box w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#9b1b30] shadow-sm flex-shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <div>
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Difoto sebelum diantar</h4>
-
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight">Laporan foto hasil jadi sebelum dikirim</p>
-          </div>
-        </div>
-
-        <div class="trust-item flex items-center gap-3">
-          <div class="trust-icon-box w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#0b825d] shadow-sm flex-shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <div>
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Selesai 3 jam, siap hari ini</h4>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight">Bisa pesan dadakan, tidak perlu jauh-jauh hari</p>
-          </div>
-        </div>
-
-        <div class="trust-item flex items-center gap-3">
-          <div class="trust-icon-box w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-secondary shadow-sm flex-shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-          </div>
-          <div>
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Bunga Segar Pilihan</h4>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight">Rangkaian rapi dari bunga berkualitas</p>
-          </div>
-        </div>
-
-        <div class="trust-item flex items-center gap-3">
-          <div class="trust-icon-box w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#55654B] shadow-sm flex-shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-            </svg>
-          </div>
-          <div>
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Gratis ongkir Malang Kota</h4>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight">Tanpa minimal order, langsung diantar ke lokasi</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Categories Section -->
-  <section class="category-transition-section relative py-20 bg-white">
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800">Pilih Berdasarkan Momen</h2>
-        <p class="text-slate-500 text-sm mt-3 leading-relaxed">Tersedia berbagai pilihan desain karangan bunga untuk duka cita, pernikahan, wisuda, ulang tahun, peresmian usaha, dan kebutuhan korporat serta institusi.</p>
-      </div>
-      
-      <CategoryCarousel />
-    </div>
-  </section>
-
-  <!-- Featured Products Section -->
-  <section class="featured-products-section py-20 bg-white border-y border-soft-cream/60">
-    <div class="featured-products-mobile-band" aria-hidden="true"></div>
-    <div class="max-w-7xl mx-auto">
-      <!-- Header: px hanya di sini -->
-      <div class="featured-products-header flex flex-col md:flex-row md:items-end justify-between mb-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-xl">
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800">Produk Terlaris Minggu Ini</h2>
-          <p class="text-slate-500 text-sm mt-3 leading-relaxed">Paling banyak dipesan pelanggan Malang minggu ini.</p>
-        </div>
-        <a 
-          href={withBase('/katalog/')} 
-          class="mt-4 hidden md:mt-0 md:inline-flex items-center text-sm font-semibold text-primary hover:text-secondary transition-colors group"
-        >
-          Lihat Semua Produk
-          <svg class="h-4 w-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1B4332" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://tokobungamurahmalang.web.id/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" as="image" href={storeLogo.src} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-main">
+        <a class="brand" href="#home" aria-label="Toko Bunga Murah Malang, beranda">
+          <img src={storeLogo.src} alt="" width="58" height="58" />
+          <span class="brand-copy">
+            <strong>Toko Bunga Murah Malang</strong>
+            <span>Part of <b>Floragate</b></span>
+          </span>
+        </a>
+        <a class="header-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin bertanya tentang produk bunga.')}`} target="_blank" rel="noopener noreferrer">
+          Chat WhatsApp
         </a>
       </div>
-      
-      <!-- Carousel wrapper: full bleed di mobile -->
-      <div class="featured-products-carousel-wrap">
-        <!-- Fade hint di kanan – mobile only -->
-        <div class="featured-products-fade-hint" aria-hidden="true"></div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#home">Home</a>
+        {catalog.map((category) => <a href={`#${category.id}`}>{category.name.replace('Bunga Papan ', '')}</a>)}
+      </nav>
+    </header>
 
-        <!-- 8 Featured Products (Rotasi Setiap 2 Hari) -->
-        <div id="featured-products-slider" data-featured-products-slider class="featured-products-slider grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 px-4 sm:px-6 lg:px-8">
-          {activeProducts.map((product, index) => (
-            <ProductCard
-              product={product}
-              variant="classic"
-              priority={false}
-              data-featured-product-index={index}
-            />
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Melayani Malang Raya • Online 24 Jam</p>
+          <h1>Karangan Bunga &amp; Papan Bunga Malang 24 Jam</h1>
+          <p class="hero-subtitle">Gratis Ongkir Kota Malang <span aria-hidden="true">•</span> Pengerjaan Cepat <span aria-hidden="true">•</span> Mulai Rp 400.000</p>
+          <a class="hero-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin tanya dan pesan bunga.')}`} target="_blank" rel="noopener noreferrer">Tanya &amp; Pesan via WhatsApp</a>
+        </div>
+        <div class="category-grid" aria-label="Pilih kategori produk">
+          {catalog.map((category, index) => (
+            <a class="category-tile" href={`#${category.id}`}>
+              <img src={category.image} alt="" width="400" height="300" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <span>{category.name}</span>
+            </a>
           ))}
         </div>
-      </div>
-
-      <!-- Dot indicator + CTA – mobile only -->
-      <div class="featured-products-mobile-footer md:hidden px-4">
-        <div id="fp-dots" class="fp-dots" aria-hidden="true"></div>
-        <a
-          href={withBase('/katalog/')}
-          class="fp-lihat-semua"
-          aria-label="Lihat semua produk di katalog"
-        >
-          Lihat Semua
-          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-
-  <style is:global>
-    .quality-transition-section,
-    .category-transition-section {
-      --transition-curve-height: clamp(4.5rem, 9vw, 7rem);
-      overflow: visible;
-      isolation: isolate;
-    }
-
-    .section-transition-curve {
-      position: absolute;
-      top: calc(-1 * var(--transition-curve-height) + 1px);
-      left: 0;
-      right: 0;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: var(--transition-curve-height);
-      pointer-events: none;
-    }
-
-
-
-    .featured-products-mobile-band {
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .featured-products-slider .classic-product-image {
-        aspect-ratio: 20 / 22;
-      }
-    }
-
-    @media (max-width: 767px) {
-      .category-transition-section {
-        padding-top: 2.75rem;
-        padding-bottom: 2.75rem;
-      }
-
-      .category-transition-section .text-center {
-        margin-bottom: 2rem;
-      }
-
-      /* ── Featured Products – Mobile Marketplace Carousel ─────── */
-      .featured-products-section {
-        padding-top: 2rem;
-        padding-bottom: 2.5rem;
-        background: linear-gradient(160deg, #faf7f2 0%, #f5f0e8 100%);
-        border-color: rgba(234, 219, 198, 0.6);
-      }
-
-      /* Accent bar */
-      .featured-products-mobile-band {
-        display: block;
-        width: 100%;
-        height: 3px;
-        margin-bottom: 1.25rem;
-        background: linear-gradient(90deg, var(--color-primary) 0%, #8aab6e 55%, transparent 100%);
-        opacity: 0.5;
-      }
-
-      /* Header */
-      .featured-products-header {
-        display: block;
-        margin-bottom: 1.25rem;
-        text-align: left;
-      }
-
-      .featured-products-header h2 {
-        font-size: clamp(1.45rem, 6vw, 1.75rem);
-        line-height: 1.12;
-        letter-spacing: -0.01em;
-      }
-
-      .featured-products-header p {
-        max-width: 100%;
-        font-size: 0.81rem;
-        margin-top: 0.35rem;
-        line-height: 1.55;
-        color: #6b7280;
-      }
-
-      /* ── Carousel wrapper: full bleed ────────────────────────── */
-      .featured-products-carousel-wrap {
-        position: relative;
-      }
-
-      /* Fade gradient hint di tepi kanan */
-      .featured-products-fade-hint {
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 52px;
-        background: linear-gradient(to left, #f5f0e8 0%, transparent 100%);
-        pointer-events: none;
-        z-index: 2;
-        border-radius: 0 14px 14px 0;
-      }
-
-      /* ── Horizontal scroll carousel ─────────────────────────── */
-      .featured-products-slider {
-        display: flex;
-        flex-direction: row;
-        align-items: stretch;
-        gap: 12px;
-        padding: 6px 1rem 10px;
-        overflow-x: auto;
-        overflow-y: visible;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        /* Extend scroll area untuk peek effect */
-        margin-inline: 0;
-      }
-
-      .featured-products-slider::-webkit-scrollbar {
-        display: none;
-      }
-
-      /* Sembunyikan hidden cards */
-      .featured-products-slider .classic-product-card.hidden,
-      .featured-products-slider .classic-product-card[hidden],
-      .classic-product-card.hidden,
-      .classic-product-card[hidden] {
-        display: none !important;
-      }
-
-      /* ── Card: lebar 72% viewport = peek card berikutnya ─────── */
-      .featured-products-slider .classic-product-card {
-        flex: 0 0 72vw;
-        max-width: 280px;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        border: 1.5px solid #e8ddc8;
-        border-radius: 16px;
-        background: #fff;
-        box-shadow:
-          0 2px 12px rgba(15, 23, 42, 0.05),
-          0 10px 28px rgba(85, 101, 75, 0.08);
-        overflow: hidden;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-        transition: transform 0.22s ease, box-shadow 0.22s ease;
-        will-change: transform;
-      }
-
-      .featured-products-slider .classic-product-card:active {
-        transform: scale(0.97);
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      }
-
-      /* Gambar – lebih tinggi agar visual dominan */
-      .featured-products-slider .classic-product-image {
-        display: block;
-        width: 100%;
-        aspect-ratio: 4 / 3.8;
-        border-bottom: 1px solid #ede3d0;
-        overflow: hidden;
-        background: #f3ede3;
-        flex-shrink: 0;
-      }
-
-      .featured-products-slider .classic-product-image img {
-        transition: transform 0.4s ease;
-      }
-
-      /* Badge */
-      .featured-products-slider .classic-product-badges {
-        top: 8px;
-        left: 8px;
-        right: auto;
-        max-width: calc(100% - 16px);
-        gap: 5px;
-      }
-
-      .featured-products-slider .classic-product-badges span {
-        padding: 3px 8px;
-        border-radius: 999px;
-        font-size: 9.5px;
-        line-height: 1.2;
-        letter-spacing: 0.04em;
-        font-weight: 700;
-      }
-
-      /* Info area – compact, no min-height */
-      .featured-products-slider .classic-product-info {
-        padding: 0.65rem 0.8rem 0.75rem;
-        text-align: left;
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        /* override Tailwind min-h dari komponen */
-        min-height: 0 !important;
-        flex: none;
-      }
-
-      /* Kategori */
-      .featured-products-slider .classic-product-category {
-        display: block;
-        font-size: 9.5px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #3b5a26;
-        line-height: 1;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        margin-bottom: 0.25rem;
-      }
-
-      /* Judul */
-      .featured-products-slider .classic-product-title {
-        display: -webkit-box;
-        overflow: hidden;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        font-family: var(--font-serif), Georgia, serif;
-        font-size: 13.5px;
-        font-weight: 700;
-        line-height: 1.35;
-        color: #1e293b;
-        letter-spacing: -0.01em;
-        overflow-wrap: break-word;
-        margin-bottom: 0.55rem;
-      }
-
-      /* Area harga – langsung menempel setelah judul */
-      .featured-products-slider .classic-product-price-wrap {
-        padding-top: 0;
-        margin-top: 0;
-      }
-
-      .featured-products-slider .classic-product-price-box {
-        padding: 0.4rem 0.6rem;
-        border: 1px solid rgba(234, 219, 198, 0.9);
-        border-radius: 10px;
-        background: linear-gradient(135deg, rgba(249, 246, 240, 0.98) 0%, rgba(244, 238, 228, 0.98) 100%);
-      }
-
-      /* Label Harga */
-      .featured-products-slider .classic-product-price-label {
-        display: block;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #485a3c;
-        margin-bottom: 2px;
-        line-height: 1;
-      }
-
-      .featured-products-slider .classic-product-price-row {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-      }
-
-      /* Harga */
-      .featured-products-slider .classic-product-price {
-        font-size: 15px;
-        font-weight: 800;
-        color: var(--color-primary);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        line-height: 1.1;
-      }
-
-      /* Tombol Detail */
-      .featured-products-slider .classic-product-detail {
-        flex-shrink: 0;
-        width: auto;
-        min-height: 0;
-        padding: 0.38rem 0.8rem;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        box-shadow: 0 4px 12px rgba(85, 101, 75, 0.22);
-        line-height: 1.2;
-      }
-
-      /* ── Footer: dots + link ────────────────────────────────── */
-      .featured-products-mobile-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 1rem;
-        gap: 0.75rem;
-      }
-
-      /* Dot indicator */
-      .fp-dots {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        flex: 1;
-      }
-
-      .fp-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 999px;
-        background: #d5cab6;
-        transition: width 0.28s ease, background 0.28s ease;
-        flex-shrink: 0;
-      }
-
-      .fp-dot.active {
-        width: 18px;
-        background: var(--color-primary);
-      }
-
-      /* Lihat Semua link */
-      .fp-lihat-semua {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: var(--color-primary);
-        text-decoration: none;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-        min-height: 44px;
-        padding: 0.5rem 1rem;
-        border-radius: 999px;
-        border: 1.5px solid var(--color-primary);
-        transition: background 0.18s, color 0.18s;
-      }
-
-      .fp-lihat-semua:active {
-        background: var(--color-primary);
-        color: #fff;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .featured-products-slider .classic-product-card {
-        flex: 0 0 78vw;
-      }
-
-      .featured-products-slider .classic-product-title {
-        font-size: 13px;
-      }
-
-      .featured-products-slider .classic-product-price {
-        font-size: 14px;
-      }
-    }
-  </style>
-
-  <script>
-    function initFeaturedProductsSlider() {
-      var isAudit = /Lighthouse|PageSpeed|HeadlessChrome|Chrome-Lighthouse/i.test(navigator.userAgent) || Boolean(navigator.webdriver);
-      if (isAudit) return;
-      document.querySelectorAll('[data-featured-products-slider]').forEach(function(slider) {
-        if (slider.dataset.featuredSliderReady === 'true') return;
-        slider.dataset.featuredSliderReady = 'true';
-
-        var mobileQuery = window.matchMedia('(max-width: 767px)');
-        var reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var intervalId = 0;
-
-        /* ── Dot Indicator ─────────────────────────────────────── */
-        var dotsContainer = document.getElementById('fp-dots');
-
-        function getVisibleCards() {
-          return Array.from(slider.querySelectorAll('.classic-product-card'));
-        }
-
-        function buildDots() {
-          if (!dotsContainer || !mobileQuery.matches) return;
-          dotsContainer.innerHTML = '';
-          var cards = getVisibleCards();
-          cards.forEach(function(_, i) {
-            var dot = document.createElement('span');
-            dot.className = 'fp-dot' + (i === 0 ? ' active' : '');
-            dot.setAttribute('aria-hidden', 'true');
-            dotsContainer.appendChild(dot);
-          });
-        }
-
-        function updateActiveDot() {
-          if (!dotsContainer || !mobileQuery.matches) return;
-          var cards = getVisibleCards();
-          if (!cards.length) return;
-
-          /* Cari card yang paling terlihat di viewport slider */
-          var sliderLeft = slider.getBoundingClientRect().left;
-          var sliderWidth = slider.clientWidth;
-          var bestIdx = 0;
-          var bestOverlap = -1;
-
-          cards.forEach(function(card, i) {
-            var rect = card.getBoundingClientRect();
-            var visLeft = Math.max(rect.left, sliderLeft);
-            var visRight = Math.min(rect.right, sliderLeft + sliderWidth);
-            var overlap = Math.max(0, visRight - visLeft);
-            if (overlap > bestOverlap) {
-              bestOverlap = overlap;
-              bestIdx = i;
-            }
-          });
-
-          var dots = dotsContainer.querySelectorAll('.fp-dot');
-          dots.forEach(function(dot, i) {
-            dot.classList.toggle('active', i === bestIdx);
-          });
-        }
-
-        /* Rebuild dots setelah card visible berubah */
-        function reinitDots() {
-          buildDots();
-          updateActiveDot();
-        }
-
-        /* Update dot on scroll (throttled) */
-        var scrollTicking = false;
-        slider.addEventListener('scroll', function() {
-          if (!scrollTicking) {
-            window.requestAnimationFrame(function() {
-              updateActiveDot();
-              scrollTicking = false;
-            });
-            scrollTicking = true;
-          }
-        }, { passive: true });
-
-        /* Rebuild saat breakpoint berubah */
-        mobileQuery.addEventListener('change', function() {
-          reinitDots();
-          startAutoSlide();
-        });
-
-        /* ── Auto Slide ──────────────────────────────────────────── */
-
-        function stopAutoSlide() {
-          if (!intervalId) return;
-          window.clearInterval(intervalId);
-          intervalId = 0;
-        }
-
-        function startAutoSlide() {
-          if (isAudit) return;
-          stopAutoSlide();
-          if (!mobileQuery.matches || reduceMotionQuery.matches) return;
-
-          intervalId = window.setInterval(function() {
-            var visibleCards = getVisibleCards();
-            var card = visibleCards[0];
-            if (!card) return;
-
-            var gap = parseFloat(window.getComputedStyle(slider).gap) || 12;
-            var step = card.getBoundingClientRect().width + gap;
-            slider.scrollBy({ left: step, behavior: 'smooth' });
-
-            window.setTimeout(function() {
-              if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 15) {
-                slider.scrollTo({ left: 0, behavior: 'smooth' });
-              }
-            }, 600);
-          }, 3500);
-        }
-
-        slider.addEventListener('mouseenter', stopAutoSlide);
-        slider.addEventListener('mouseleave', startAutoSlide);
-        slider.addEventListener('focusin', stopAutoSlide);
-        slider.addEventListener('focusout', startAutoSlide);
-        slider.addEventListener('touchstart', stopAutoSlide, { passive: true });
-        slider.addEventListener('touchend', function() {
-          /* Tunda restart auto-slide agar user sempat baca card */
-          window.setTimeout(startAutoSlide, 3000);
-        }, { passive: true });
-        reduceMotionQuery.addEventListener('change', startAutoSlide);
-        document.addEventListener('visibilitychange', function() {
-          if (document.hidden) { stopAutoSlide(); } else { startAutoSlide(); }
-        });
-
-        /* Init */
-        reinitDots();
-        if (!isAudit) {
-          var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-              if (entry.isIntersecting) {
-                startAutoSlide();
-              } else {
-                stopAutoSlide();
-              }
-            });
-          }, { threshold: 0.2 });
-          observer.observe(slider);
-        }
-      });
-    }
-
-    if (typeof window !== 'undefined') {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(initFeaturedProductsSlider, { timeout: 4000 });
-      } else {
-        window.setTimeout(initFeaturedProductsSlider, 1500);
-      }
-      document.addEventListener('astro:page-load', function() {
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(initFeaturedProductsSlider, { timeout: 4000 });
-        } else {
-          window.setTimeout(initFeaturedProductsSlider, 1500);
-        }
-      });
-    }
-
-    function getWIBDayNumberClient() {
-      var WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
-      return Math.floor((Date.now() + WIB_OFFSET_MS) / (24 * 60 * 60 * 1000));
-    }
-
-    function getCategoryDaySeedClient(categorySlug, dayNumber) {
-      var hash = 0;
-      for (var i = 0; i < categorySlug.length; i++) {
-        hash = (hash << 5) - hash + categorySlug.charCodeAt(i);
-        hash |= 0;
-      }
-      return Math.abs(hash ^ (dayNumber * 2654435761));
-    }
-
-    function mulberry32Client(seed) {
-      return function() {
-        var t = (seed += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    function initDailyCategoryRotation() {
-      var isAudit = /Lighthouse|PageSpeed|HeadlessChrome|Chrome-Lighthouse/i.test(navigator.userAgent) || Boolean(navigator.webdriver);
-      if (isAudit) return;
-
-      var containers = document.querySelectorAll('[data-daily-rotate-category]');
-      if (!containers.length) return;
-
-      var dayNumber = getWIBDayNumberClient();
-      var cycleNumber = Math.floor(dayNumber / 2);
-
-      containers.forEach(function(container) {
-        var categorySlug = container.getAttribute('data-daily-rotate-category');
-        if (!categorySlug) return;
-
-        if (container.getAttribute('data-daily-rotate-day') === String(cycleNumber)) return;
-        container.setAttribute('data-daily-rotate-day', String(cycleNumber));
-
-        var items = Array.from(container.querySelectorAll('[data-product-slug]'));
-        if (items.length <= 1) return;
-
-        var slugs = items.map(function(el) { return el.getAttribute('data-product-slug'); });
-        var seed = getCategoryDaySeedClient(categorySlug, cycleNumber);
-        var rng = mulberry32Client(seed);
-
-        var shuffledSlugs = slugs.slice();
-        for (var i = shuffledSlugs.length - 1; i > 0; i--) {
-          var j = Math.floor(rng() * (i + 1));
-          var temp = shuffledSlugs[i];
-          shuffledSlugs[i] = shuffledSlugs[j];
-          shuffledSlugs[j] = temp;
-        }
-
-        var itemMap = new Map();
-        items.forEach(function(el) {
-          itemMap.set(el.getAttribute('data-product-slug'), el);
-        });
-
-        shuffledSlugs.forEach(function(slug) {
-          var el = itemMap.get(slug);
-          if (el) {
-            container.appendChild(el);
-          }
-        });
-      });
-    }
-
-    function scheduleDailyCategoryRotation() {
-      var isAudit = /Lighthouse|PageSpeed|HeadlessChrome|Chrome-Lighthouse/i.test(navigator.userAgent) || Boolean(navigator.webdriver);
-      if (isAudit) return;
-
-      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(initDailyCategoryRotation, { timeout: 4000 });
-      } else {
-        window.setTimeout(initDailyCategoryRotation, 2500);
-      }
-    }
-
-    if (document.readyState === 'complete') {
-      scheduleDailyCategoryRotation();
-    } else {
-      window.addEventListener('load', scheduleDailyCategoryRotation, { once: true });
-    }
-    document.addEventListener('astro:page-load', scheduleDailyCategoryRotation);
-  </script>
-  <!-- Hand Bouquet Section -->
-  <HandBouquetSection />
-
-  <!-- Bunga Papan Section -->
-  <BungaPapanSection />
-
-  <!-- Standing Flower Section -->
-  <StandingFlowerSection />
-
-  <!-- Paper Flower Section -->
-  <PaperFlowerSection />
-
-  <!-- Bunga Meja Section -->
-  <BungaMejaSection />
-
-  <!-- Tanbulampot Section -->
-  <TanbulampotSection />
-
-  <!-- Service Area Section -->
-  <section class="py-20 bg-primary text-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span class="text-secondary-light text-xs font-bold uppercase tracking-widest block mb-2">Area Layanan Florist</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Pengiriman Karangan Bunga Area Malang Raya &amp; Batu</h2>
-          <p class="text-white/90 text-sm mt-4 leading-relaxed">
-            Floragate melayani pemesanan dan pengantaran karangan bunga ke seluruh Kota Malang, Kabupaten Malang, dan Kota Batu. Setiap pesanan diantar langsung oleh kurir tim kami agar bunga tiba dalam kondisi segar dan tertata rapi.
-          </p>
-          <div class="grid grid-cols-2 gap-4 mt-8">
-            <div class="flex items-center space-x-2 text-sm text-white/95">
-              <svg class="h-5 w-5 text-secondary-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-              </svg>
-              <span>Kota Malang (Gratis Ongkir)</span>
-            </div>
-            <div class="flex items-center space-x-2 text-sm text-white/95">
-              <svg class="h-5 w-5 text-secondary-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-              </svg>
-              <span>Kota Batu</span>
-            </div>
-            <div class="flex items-center space-x-2 text-sm text-white/95">
-              <svg class="h-5 w-5 text-secondary-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-              </svg>
-              <span>Malang Utara (Singosari, Lawang)</span>
-            </div>
-            <div class="flex items-center space-x-2 text-sm text-white/95">
-              <svg class="h-5 w-5 text-secondary-light flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-              </svg>
-              <span>Malang Selatan (Kepanjen, Bululawang)</span>
-            </div>
-          </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Katalog Pilihan</p>
+          <h2 id="catalog-heading">Pilih Bunga Sesuai Kebutuhan</h2>
+          <p>Harga produk ditampilkan langsung. Hubungi admin untuk memastikan ketersediaan, tulisan, dan jadwal pengiriman.</p>
         </div>
-        
-        <!-- Interactive Service Area Map Visual Placeholder -->
-        <div class="relative bg-primary-light border border-secondary/20 rounded-xl p-8 shadow-2xl flex flex-col justify-center space-y-6">
-          <div class="text-center space-y-2">
-            <div class="inline-flex p-3 bg-white/10 rounded-full text-secondary-light">
-              <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
+        {catalog.map((category) => (
+          <section class="product-section" id={category.id} aria-labelledby={`${category.id}-heading`}>
+            <div class="category-heading">
+              <div>
+                <h2 id={`${category.id}-heading`}>{category.name}</h2>
+                <p>{category.intro}</p>
+              </div>
+              {category.priceFrom && <span class="starting-price">Mulai {category.priceFrom}</span>}
             </div>
-            <h3 class="font-serif text-xl font-bold">Cek Ongkos Kirim ke Lokasi Anda</h3>
-            <p class="text-xs text-white/90 max-w-sm mx-auto">Kirimkan alamat tujuan pengantaran via WhatsApp untuk mengecek status gratis ongkir dan perkiraan jam tiba.</p>
-          </div>
-          <a 
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=Halo%20Floragate,%20apakah%20pengiriman%20bunga%20ke%20alamat%20[Ketik%20Alamat]%20masuk%20gratis%20ongkir?`} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="w-full min-h-[44px] flex items-center justify-center px-4 py-3 bg-white text-primary font-bold text-sm rounded-md hover:bg-clean-ivory shadow-sm transition-colors duration-300"
-          >
-            Cek Ongkir via WhatsApp
+            <div class="product-grid">
+              {category.products.map((product) => {
+                const message = `Halo Toko Bunga Murah Malang (Part of Floragate), saya mau pesan ${product.name} - ${product.priceLabel}`;
+                const productName = product.name.replace(' Malang', '');
+                return (
+                  <article class="product-card">
+                    <img
+                      class="product-image"
+                      src={product.image}
+                      alt={productName}
+                      width={product.imageWidth}
+                      height={product.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div class="product-info">
+                      <h3>{productName}</h3>
+                      <p class="product-price">{product.priceLabel}</p>
+                      <div class="product-actions">
+                        <details class="product-detail">
+                          <summary>Detail</summary>
+                          <div class="detail-copy">
+                            <p>{product.description}</p>
+                            <p>Harga: <strong>{product.priceLabel}</strong>. Waktu pengerjaan dan ongkir dikonfirmasi sebelum pesanan diproses.</p>
+                          </div>
+                        </details>
+                        <a class="order-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">Pesan Via WA</a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section>
+          <a class="footer-brand" href="#home">
+            <img src={storeLogo.src} alt="" width="56" height="56" loading="lazy" decoding="async" />
+            <span><strong>Toko Bunga Murah Malang</strong><small>Part of Floragate</small></span>
           </a>
-        </div>
+          <p>Layanan pemesanan bunga online dengan mitra lokal di Malang Raya. Tidak ada toko fisik yang diklaim.</p>
+          <a class="floragate-link" href="https://floragate.web.id" target="_blank" rel="noopener noreferrer">Kunjungi floragate.web.id</a>
+        </section>
+        <section>
+          <h2>Metode Pembayaran</h2>
+          <p>QRIS, BCA, Mandiri, BNI, dan BRI.</p>
+          <p>DP minimal 75% sebelum produksi. Admin mengonfirmasi rincian pembayaran melalui WhatsApp.</p>
+        </section>
+        <section>
+          <h2>Jam &amp; Area Pengiriman</h2>
+          <p><strong>24 Jam Nonstop</strong></p>
+          <p>Gratis ongkir Kota Malang. Melayani Kabupaten Malang dan Kota Batu dengan ongkir menyesuaikan tujuan.</p>
+        </section>
+        <section>
+          <h2>Kontak</h2>
+          <p>WhatsApp / Telepon</p>
+          <a class="footer-phone" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{phoneLabel}</a>
+          <p><a class="footer-phone" href={`tel:+${WHATSAPP_NUMBER}`}>Telepon {phoneLabel}</a></p>
+        </section>
       </div>
-    </div>
-  </section>
+      <div class="copyright">© 2026 Toko Bunga Murah Malang — Part of Floragate</div>
+    </footer>
 
-</Layout>
+    <section class="seo-articles" aria-labelledby="local-info-heading">
+      <div class="seo-heading">
+        <p class="eyebrow">Informasi Layanan</p>
+        <h2 id="local-info-heading">Pesan Bunga untuk Malang Raya</h2>
+      </div>
+      <div class="article-grid">
+        <article>
+          <h3>Karangan bunga Malang 24 jam</h3>
+          <p>Pesanan karangan bunga Malang 24 jam dapat dikonsultasikan melalui WhatsApp, termasuk saat membutuhkan bunga papan wedding Malang untuk acara pernikahan, bunga papan duka cita Malang, atau bunga papan congratulations Malang. Pilih model dan sampaikan tulisan ucapan; admin akan membantu mengecek detail pesanan serta jadwal pengerjaan.</p>
+          <p>Tersedia juga standing flower Malang untuk acara dan tabulampot Malang sebagai hadiah tanaman. Harga setiap model tercantum di katalog. Ketersediaan bunga, waktu pengerjaan, dan detail kirim dikonfirmasi sebelum pembayaran.</p>
+        </article>
+        <article>
+          <h3>Pengiriman dan cara pemesanan</h3>
+          <p>Layanan mencakup Lowokwaru, Klojen, Blimbing, Sukun, dan Kedungkandang di Kota Malang dengan gratis ongkir. Pengiriman ke Kota Batu, Kepanjen, Singosari, Lawang, serta wilayah Kabupaten Malang dapat dilayani dengan ongkir yang disesuaikan lokasi.</p>
+          <p>Untuk memesan bunga papan murah Malang, pilih produk lalu tekan “Pesan Via WA”. Nama produk dan harga akan terisi otomatis. Admin akan mengonfirmasi ucapan, tujuan kirim, jadwal, dan pembayaran sebelum produksi.</p>
+        </article>
+      </div>
+    </section>
+
+    <a class="floating-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya mau beli / tanya produk.')}`} target="_blank" rel="noopener noreferrer" aria-label="Saya mau beli atau tanya produk melalui WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 0 1 2.1 12a10 10 0 0 1 17.1-7.1 10 10 0 0 1-7.1 17.1Zm5.5-7.5c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5s-.7-1.6-1-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
+      <span>Saya mau beli / tanya produk</span>
+    </a>
+  </body>
+</html>
 
 <style>
-  /* ── Hero Promo Section Wrapper ─────────────────────────── */
-  .promo-hero-wrap {
-    width: 100%;
-    padding: 0.5rem 0.5rem 0.75rem;
-    box-sizing: border-box;
-    background: #f7f4ef;
+  :root {
+    color-scheme: light;
+    --forest: #1B4332;
+    --green: #2D6A4F;
+    --whatsapp: #25D366;
+    --ink: #1A1A1A;
+    --muted: #4B5563;
+    --pale: #F4F6F5;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 17px;
+    line-height: 1.6;
   }
 
-  .hero-split-grid {
-    display: flex;
-    flex-direction: column;
-    /* gap: 0 on mobile — HeroBanner component handles its own internal spacing (image + CTA strip) */
-    gap: 0;
-    width: 100%;
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 145px; }
+  body { margin: 0; min-width: 320px; background: #fff; }
+  a { color: inherit; }
+  .site-header { position: sticky; top: 0; z-index: 20; background: var(--forest); color: #fff; box-shadow: 0 2px 8px #0002; }
+  .header-main { max-width: 1200px; min-height: 78px; margin: auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand, .footer-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img, .footer-brand img { width: 58px; height: 58px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px; }
+  .brand-copy { display: grid; line-height: 1.25; }
+  .brand-copy strong { font-size: 1.1rem; }
+  .brand-copy span { margin-top: 4px; font-size: .88rem; color: #e6eee9; }
+  .header-whatsapp, .hero-cta { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 7px; color: #10251a; background: var(--whatsapp); text-decoration: none; font-weight: 700; }
+  .main-nav { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 5px 16px; background: #143727; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a { flex: 0 0 auto; color: #fff; font-size: .94rem; font-weight: 700; text-decoration: none; }
+  .main-nav a:hover, .main-nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  .hero { max-width: 1200px; margin: auto; padding: 44px 24px 40px; }
+  .hero-copy { max-width: 850px; margin: 0 auto 30px; text-align: center; }
+  .eyebrow { margin: 0 0 8px; color: var(--green); font-size: .88rem; font-weight: 700; letter-spacing: .04em; }
+  h1 { margin: 0; color: var(--forest); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+  .hero-subtitle { margin: 14px 0 22px; color: #303833; font-size: 1.1rem; font-weight: 600; }
+  .hero-cta { min-height: 52px; }
+  .category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .category-tile { overflow: hidden; border: 1px solid #dfe5e1; border-radius: 9px; background: var(--pale); text-align: center; text-decoration: none; font-weight: 700; }
+  .category-tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--pale); }
+  .category-tile span { display: block; min-height: 54px; padding: 10px 8px; color: var(--forest); }
+  .catalog-section { padding: 46px 24px 52px; background: var(--pale); }
+  .section-heading, .product-section { max-width: 1152px; margin: 0 auto; }
+  .section-heading { margin-bottom: 32px; text-align: center; }
+  h2 { color: var(--forest); line-height: 1.25; }
+  .section-heading h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+  .section-heading > p:last-child { margin: 10px auto 0; max-width: 700px; color: var(--muted); }
+  .product-section { padding: 24px 0 16px; scroll-margin-top: 145px; }
+  .category-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+  .category-heading h2 { margin: 0; font-size: clamp(1.4rem, 2vw, 1.8rem); }
+  .category-heading p { max-width: 720px; margin: 7px 0 0; color: var(--muted); }
+  .starting-price { flex: 0 0 auto; padding: 7px 12px; border-radius: 5px; background: #e4eee8; color: var(--forest); font-weight: 700; }
+  .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .product-card { overflow: hidden; border: 1px solid #e0e5e2; border-radius: 8px; background: #fff; }
+  .product-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #edf1ee; }
+  .product-info { padding: 14px; }
+  .product-info h3 { min-height: 3.1em; margin: 0; color: #202722; font-size: 1rem; line-height: 1.5; }
+  .product-price { margin: 8px 0 12px; font-size: 1.15rem; font-weight: 800; }
+  .product-actions { display: grid; grid-template-columns: .8fr 1.4fr; gap: 8px; align-items: start; }
+  .product-detail { position: relative; }
+  .product-detail summary { min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: var(--green); color: #fff; cursor: pointer; font-weight: 700; list-style: none; }
+  .product-detail summary::-webkit-details-marker { display: none; }
+  .product-detail summary::after { content: "+"; margin-left: 6px; font-size: 1.1rem; }
+  .product-detail[open] summary::after { content: "−"; }
+  .detail-copy { position: absolute; left: 0; top: calc(100% + 6px); z-index: 5; width: min(320px, 85vw); padding: 12px 14px; border: 1px solid #d9e1dc; border-radius: 6px; background: #fff; box-shadow: 0 6px 20px #0002; color: var(--ink); }
+  .detail-copy p { margin: 0 0 8px; }
+  .detail-copy p:last-child { margin-bottom: 0; }
+  .order-button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 7px 9px; border-radius: 5px; background: var(--whatsapp); color: #10251a; font-size: .9rem; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; }
+  .seo-articles { padding: 48px 24px 54px; background: #fff; }
+  .seo-heading, .article-grid { max-width: 1152px; margin: auto; }
+  .seo-heading { margin-bottom: 18px; }
+  .seo-heading h2 { margin: 0; font-size: 1.8rem; }
+  .article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .article-grid h3 { margin: 0 0 8px; color: var(--forest); font-size: 1.2rem; }
+  .article-grid p { margin: 0 0 12px; color: #333c36; }
+  .site-footer { background: var(--forest); color: #fff; }
+  .footer-grid { max-width: 1200px; margin: auto; padding: 42px 24px 32px; display: grid; grid-template-columns: 1.25fr 1fr 1fr .8fr; gap: 28px; }
+  .footer-grid h2 { margin: 0 0 12px; color: #fff; font-size: 1.15rem; }
+  .footer-grid p { margin: 8px 0; color: #edf3ef; }
+  .footer-brand { margin-bottom: 12px; }
+  .footer-brand img { width: 56px; height: 56px; }
+  .footer-brand span { display: grid; line-height: 1.35; }
+  .footer-brand strong { font-size: 1rem; }
+  .footer-brand small { margin-top: 3px; color: #e3ebe6; font-size: .88rem; }
+  .floragate-link, .footer-phone { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+  .copyright { padding: 15px 20px; border-top: 1px solid #ffffff36; color: #edf3ef; font-size: .9rem; text-align: center; }
+  .floating-whatsapp { position: fixed; right: 18px; bottom: 18px; z-index: 30; min-height: 54px; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border: 2px solid #fff; border-radius: 999px; background: var(--whatsapp); color: #10251a; box-shadow: 0 3px 14px #0004; font-weight: 800; text-decoration: none; }
+  .floating-whatsapp svg { width: 25px; height: 25px; fill: currentColor; flex: 0 0 auto; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #f4c95d; outline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .main-nav { justify-content: flex-start; gap: 22px; }
+    .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    :root { font-size: 16px; }
+    html { scroll-padding-top: 135px; }
+    .header-main { min-height: 70px; padding: 8px 12px; gap: 8px; }
+    .brand { gap: 8px; }
+    .brand img { width: 46px; height: 46px; }
+    .brand-copy strong { max-width: 190px; font-size: .95rem; line-height: 1.2; }
+    .brand-copy span { font-size: .8rem; }
+    .header-whatsapp { min-height: 44px; padding: 8px 11px; font-size: .85rem; white-space: nowrap; }
+    .main-nav { min-height: 44px; gap: 20px; padding: 5px 12px; }
+    .main-nav a { font-size: .88rem; }
+    .hero { padding: 30px 14px 28px; }
+    .hero-copy { margin-bottom: 22px; }
+    h1 { font-size: 2rem; }
+    .hero-subtitle { font-size: 1rem; line-height: 1.5; }
+    .hero-subtitle span { white-space: nowrap; }
+    .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .category-tile:last-child { grid-column: 1 / -1; max-width: calc(50% - 5px); justify-self: center; }
+    .category-tile span { min-height: 50px; padding: 9px 6px; font-size: .94rem; line-height: 1.35; }
+    .catalog-section { padding: 34px 14px 40px; }
+    .section-heading { margin-bottom: 20px; }
+    .product-section { padding-top: 22px; }
+    .category-heading { align-items: start; flex-direction: column; gap: 8px; }
+    .starting-price { font-size: .92rem; }
+    .product-grid { gap: 10px; }
+    .product-info { padding: 10px; }
+    .product-info h3 { min-height: 4.5em; font-size: .92rem; line-height: 1.45; }
+    .product-price { font-size: 1rem; }
+    .product-actions { grid-template-columns: 1fr; gap: 7px; }
+    .product-detail summary, .order-button { min-height: 44px; width: 100%; font-size: .9rem; }
+    .detail-copy { position: static; width: 100%; margin-top: 6px; box-shadow: none; font-size: .9rem; }
+    .seo-articles { padding: 34px 16px 42px; }
+    .article-grid { grid-template-columns: 1fr; gap: 14px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 20px; padding: 32px 18px 26px; }
+    .floating-whatsapp { right: 10px; bottom: 10px; min-height: 50px; max-width: calc(100vw - 20px); padding: 9px 12px; font-size: .88rem; }
   }
 
-  .hero-carousel-col {
-    width: 100%;
-    min-width: 0;
-  }
-
-  /* Di Mobile: Sembunyikan kolom artikel */
-  .hero-articles-col {
-    display: none;
-  }
-
-  @media (min-width: 640px) {
-    .promo-hero-wrap {
-      padding: 0.75rem 1rem 1rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .promo-hero-wrap {
-      padding: 1rem 1.25rem 1.25rem;
-    }
-
-    .hero-split-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.75fr) minmax(340px, 1fr);
-      gap: 1.15rem;
-      align-items: stretch;
-    }
-
-    .hero-carousel-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-width: 0;
-    }
-
-    /* Di Desktop: Tampilkan artikel di kanan berdampingan dengan promo banner */
-    .hero-articles-col {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      min-width: 0;
-      background: #ffffff;
-      border-radius: 18px;
-      border: 1px solid rgba(225, 218, 206, 0.88);
-      box-shadow:
-        0 8px 24px -6px rgba(45, 56, 46, 0.09),
-        0 2px 8px rgba(60, 50, 30, 0.04);
-      padding: 0.8rem 0.95rem;
-      box-sizing: border-box;
-      height: 100%;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .promo-hero-wrap {
-      padding: 1.1rem 1.75rem 1.5rem;
-    }
-
-    .hero-split-grid {
-      grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr);
-      gap: 1.25rem;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 </style>
