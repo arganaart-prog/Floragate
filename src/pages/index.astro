@@ -74,16 +74,10 @@ const catalog = categories.map((category) => {
   return {
     ...category,
     image: preferredThumb || category.image,
+    isArch: category.slug === 'standing-flower-malang' || category.slug === 'tanbulampot-malang',
     products: selected,
   };
 });
-
-const heroShowcase = [
-  { label: 'Wedding', image: catalog[0].image, href: '/kategori/bunga-papan-wedding-malang/' },
-  { label: 'Duka Cita', image: catalog[1].image, href: '/kategori/bunga-papan-duka-cita-malang/' },
-  { label: 'Congratulations', image: catalog[2].image, href: '/kategori/bunga-papan-congratulations-malang/' },
-  { label: 'Standing Flower', image: catalog[3].image, href: '/kategori/standing-flower-malang/' },
-];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -113,7 +107,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#163829" />
+    <meta name="theme-color" content="#1B4332" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://tokobungamurahmalang.web.id/" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -154,25 +148,45 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
         {catalog.map((category) => (
           <a href={`/kategori/${category.slug}/`}>{category.shortName}</a>
         ))}
-        <a href="#cara-pesan">Cara Pesan</a>
       </nav>
     </header>
 
     <main>
-      <!-- HERO BOTANICAL STOREFRONT (DISTINCT & HIGH-CONTRAST) -->
+      <!-- HERO: KEMBALI KE TATA LETAK TENGAH DENGAN LATAR & ORNAMEN BOTANICAL KANAN-KIRI -->
       <section class="hero" id="home">
+        <div class="hero-botanical hero-botanical-left" aria-hidden="true">
+          <svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 248C38 178 88 122 162 72" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/>
+            <path d="M46 196C16 176 12 138 36 116C62 128 68 166 46 196Z" fill="#B7E4C7" stroke="#2D6A4F" stroke-width="2.5"/>
+            <path d="M84 156C116 156 144 134 150 104C120 96 90 120 84 156Z" fill="#95D5B2" stroke="#2D6A4F" stroke-width="2.5"/>
+            <path d="M116 110C86 92 84 56 108 36C134 48 138 82 116 110Z" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="2.5"/>
+            <circle cx="170" cy="64" r="20" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+            <circle cx="170" cy="64" r="8" fill="#D97706"/>
+            <circle cx="52" cy="96" r="14" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/>
+            <circle cx="52" cy="96" r="5" fill="#BE185D"/>
+          </svg>
+        </div>
+
+        <div class="hero-botanical hero-botanical-right" aria-hidden="true">
+          <svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M202 248C182 178 132 122 58 72" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/>
+            <path d="M174 196C204 176 208 138 184 116C158 128 152 166 174 196Z" fill="#B7E4C7" stroke="#2D6A4F" stroke-width="2.5"/>
+            <path d="M136 156C104 156 76 134 70 104C100 96 130 120 136 156Z" fill="#95D5B2" stroke="#2D6A4F" stroke-width="2.5"/>
+            <path d="M104 110C134 92 136 56 112 36C86 48 82 82 104 110Z" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="2.5"/>
+            <circle cx="50" cy="64" r="20" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+            <circle cx="50" cy="64" r="8" fill="#D97706"/>
+            <circle cx="168" cy="96" r="14" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/>
+            <circle cx="168" cy="96" r="5" fill="#BE185D"/>
+          </svg>
+        </div>
+
         <div class="hero-inner">
-          <div class="hero-panel">
-            <span class="hero-tag">TOKO BUNGA ONLINE MALANG &bull; BUKA 24 JAM</span>
+          <div class="hero-top">
+            <span class="hero-tag">TOKO BUNGA ONLINE MALANG &bull; 24 JAM NONSTOP</span>
             <h1>Karangan Bunga &amp; Papan Bunga Malang Harga Jelas, Kirim Cepat</h1>
             <p class="hero-lead">
-              Pesan bunga papan Wedding, Duka Cita, Congratulations, Standing Flower, hingga Tabulampot langsung lewat WhatsApp tanpa ribet.
+              Pesan bunga papan Wedding, Duka Cita, Congratulations, Standing Flower, hingga Tabulampot langsung lewat WhatsApp. Gratis ongkir Kota Malang &amp; difoto sebelum dikirim.
             </p>
-            <ul class="hero-highlights">
-              <li>Gratis Ongkir Kota Malang</li>
-              <li>Difoto Sebelum Dikirim</li>
-              <li>Proses Cepat 2&ndash;4 Jam</li>
-            </ul>
             <div class="hero-buttons">
               <a
                 class="btn-primary"
@@ -183,39 +197,22 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 0 1 2.1 12a10 10 0 0 1 17.1-7.1 10 10 0 0 1-7.1 17.1Zm5.5-7.5c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5s-.7-1.6-1-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
                 Pesan Sekarang via WhatsApp
               </a>
-              <a class="btn-secondary" href="#katalog">Lihat Katalog</a>
+              <a class="btn-secondary" href="#katalog">Lihat Pilihan Produk</a>
             </div>
           </div>
 
-          <div class="hero-visual" aria-label="Galeri pilihan karangan bunga">
-            <div class="visual-grid">
-              {heroShowcase.map((item, idx) => (
-                <a class={`visual-card visual-card-${idx + 1}`} href={item.href}>
-                  <img src={item.image} alt={item.label} width="320" height="320" loading={idx < 2 ? 'eager' : 'lazy'} decoding="async" />
-                  <span class="visual-label">{item.label}</span>
+          <div class="hero-card-box">
+            <p class="box-title">Pilih Kategori Produk</p>
+            <div class="category-grid" aria-label="Pilih kategori produk">
+              {catalog.map((category, index) => (
+                <a class="category-tile" href={`/kategori/${category.slug}/`}>
+                  <div class="category-thumb">
+                    <img src={category.image} alt={category.name} width="400" height="400" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+                  </div>
+                  <span>{category.shortName}</span>
                 </a>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PILIH KATEGORI (SERAGAM DI DESKTOP, 3 KOLOM DI MOBILE) -->
-      <section class="category-strip" aria-label="Pilih kategori produk">
-        <div class="category-strip-inner">
-          <div class="strip-head">
-            <p class="box-title">Pilih Kategori Produk</p>
-            <span class="strip-sub">Klik kategori untuk melihat seluruh pilihan desain &amp; harga</span>
-          </div>
-          <div class="category-grid">
-            {catalog.map((category, index) => (
-              <a class="category-tile" href={`/kategori/${category.slug}/`}>
-                <div class="category-thumb">
-                  <img src={category.image} alt={category.name} width="400" height="400" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                </div>
-                <span>{category.shortName}</span>
-              </a>
-            ))}
           </div>
         </div>
       </section>
@@ -247,7 +244,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
         </div>
       </section>
 
-      <!-- KATALOG PRODUK -->
+      <!-- KATALOG PRODUK (STANDAR E-COMMERCE & ARCH UNTUK STANDING FLOWER / TABULAMPOT) -->
       <section class="catalog-section" id="katalog" aria-label="Daftar produk karangan bunga">
         {catalog.map((category) => (
           <section class="product-section" id={category.id} aria-labelledby={`${category.id}-heading`}>
@@ -270,7 +267,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
                 const productName = product.name.replace(' Malang', '');
                 const productUrl = `/produk/${product.slug}/`;
                 return (
-                  <article class="product-card">
+                  <article class={`product-card ${category.isArch ? 'is-arch' : ''}`}>
                     <a class="product-media" href={productUrl} aria-label={`Lihat detail ${productName}`}>
                       <img
                         class="product-image"
@@ -281,18 +278,12 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
                         loading="lazy"
                         decoding="async"
                       />
-                      <span class="product-badge">Siap Kirim</span>
                     </a>
                     <div class="product-info">
-                      <p class="product-cat-label">{category.name}</p>
                       <h3 title={productName}>
                         <a href={productUrl}>{productName}</a>
                       </h3>
                       <p class="product-price">{product.priceLabel}</p>
-                      <p class="product-meta">
-                        <span class="meta-pill">Gratis Ongkir Kota</span>
-                        <span class="meta-time">&#9201; {product.processingTime}</span>
-                      </p>
                       <div class="product-actions">
                         <a class="detail-link-btn" href={productUrl}>Detail</a>
                         <a
@@ -313,31 +304,33 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
         ))}
       </section>
 
-      <!-- TRUST & GUARANTEE STRIP (KONSEP BARU FLORAGATE) -->
-      <section class="trust-banner" aria-label="Jaminan pelayanan Toko Bunga Murah Malang">
-        <div class="trust-inner">
-          <div class="trust-lead">
-            <span class="trust-kicker">KOMITMEN LAYANAN FLORAGATE</span>
-            <h2>Ketepatan Waktu, Bunga Segar Pilihan, &amp; Harga Terjangkau</h2>
-          </div>
-          <div class="trust-pillars">
-            <div class="pillar-card">
-              <strong>Tepat Waktu 24 Jam</strong>
-              <p>Pesanan diproses cepat agar tiba sebelum acara dimulai, lengkap dengan laporan foto di lokasi.</p>
-            </div>
-            <div class="pillar-card">
-              <strong>Bunga Segar Lokal Batu &amp; Malang</strong>
-              <p>Menggunakan aster, krisan, mawar, dan lili segar sehingga warna tetap cerah dan tidak cepat layu.</p>
-            </div>
-            <div class="pillar-card">
-              <strong>Harga Transparan Tanpa Biaya Tersembunyi</strong>
-              <p>Nominal harga jelas sejak awal, gratis ongkos kirim untuk seluruh wilayah Kota Malang.</p>
-            </div>
-          </div>
+      <!-- BANNER JAMINAN PELAYANAN (QUOTE ELEGAN BOTANICAL, BUKAN KOMPETITOR) -->
+      <section class="guarantee-banner" aria-label="Jaminan pelayanan">
+        <div class="guarantee-accent guarantee-accent-left" aria-hidden="true">
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 122C36 86 68 56 118 32" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 94C22 80 24 58 42 46C58 56 60 78 40 94Z" fill="#B7E4C7" stroke="#2D6A4F" stroke-width="2"/>
+            <path d="M74 68C96 68 112 52 114 32C94 30 76 46 74 68Z" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="2"/>
+            <circle cx="116" cy="28" r="10" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="guarantee-accent guarantee-accent-right" aria-hidden="true">
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M122 122C104 86 72 56 22 32" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
+            <path d="M100 94C118 80 116 58 98 46C82 56 80 78 100 94Z" fill="#B7E4C7" stroke="#2D6A4F" stroke-width="2"/>
+            <path d="M66 68C44 68 28 52 26 32C46 30 64 46 66 68Z" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="2"/>
+            <circle cx="24" cy="28" r="10" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="guarantee-inner">
+          <span class="guarantee-kicker">JAMINAN PELAYANAN FLORAGATE</span>
+          <p class="guarantee-quote">
+            &ldquo;Ketepatan Waktu, Kualitas Hasil Rangkaian, &amp; Harga Terjangkau Merupakan Jaminan Pelayanan Kami Bagi Anda Semua&rdquo;
+          </p>
         </div>
       </section>
 
-      <!-- SEO COPYWRITING LENGKAP DENGAN INTERNAL LINK HIJAU EMERALD (BUKAN BIRU) -->
+      <!-- SEO COPYWRITING LENGKAP DENGAN INTERNAL LINK HIJAU EMERALD -->
       <section class="seo-articles" aria-labelledby="local-info-heading">
         <div class="seo-heading">
           <p class="eyebrow">Panduan Lengkap &amp; Informasi Produk</p>
@@ -349,7 +342,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
             <h3>Karangan Bunga Malang 24 Jam Terpercaya</h3>
             <p>
               <a href="/" class="seo-kw-link">Karangan Bunga Malang 24 Jam</a> merupakan layanan pemesanan bunga online dari{' '}
-              <a href="/" class="seo-kw-link">Toko Bunga Murah Malang</a> (Part of Floragate) yang melayani pengiriman cepat ke Kota Malang, Kota Batu, dan Kabupaten Malang. Anda tidak perlu keluar rumah karena seluruh proses pemilihan model, penulisan ucapan, hingga konfirmasi foto hasil jadi dilakukan langsung melalui WhatsApp atau telepon di <strong>{phoneLabel}</strong>.
+              <a href="/" class="seo-kw-link">Toko Bunga Murah Malang</a> (Part of Floragate) yang melayani pengiriman cepat ke Kota Malang, Kota Batu, dan Kabupaten Malang. Seluruh proses pemilihan model, penulisan ucapan, hingga konfirmasi foto hasil jadi dilakukan langsung melalui WhatsApp atau telepon di <strong>{phoneLabel}</strong>.
             </p>
             <p>
               Kami berfokus menyediakan lima produk unggulan yang paling banyak dibutuhkan masyarakat maupun perusahaan: <a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">bunga papan wedding Malang</a>, <a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">bunga papan duka cita Malang</a>, <a href="/kategori/bunga-papan-congratulations-malang/" class="seo-kw-link">bunga papan congratulations Malang</a>, <a href="/kategori/standing-flower-malang/" class="seo-kw-link">standing flower Malang</a>, dan <a href="/kategori/tanbulampot-malang/" class="seo-kw-link">tabulampot pohon ucapan</a>.
@@ -367,7 +360,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
 
             <h3>Daftar Harga Karangan Bunga Malang yang Jelas</h3>
             <p>
-              Harga <a href="/" class="seo-kw-link">bunga papan murah Malang</a> kami tampilkan secara terbuka. Untuk papan ucapan pernikahan (<a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">bunga papan wedding</a>) dan papan belasungkawa (<a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">karangan bunga duka cita</a>) tersedia mulai <strong>Rp 400.000-an</strong>. Untuk papan ucapan selamat &amp; sukses pembukaan usaha, pelantikan, maupun wisuda tersedia mulai <strong>Rp 450.000</strong>.
+              Harga <a href="/" class="seo-kw-link">bunga papan murah Malang</a> kami tampilkan secara terbuka. Untuk papan ucapan pernikahan (<a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">bunga papan wedding</a>) dan papan belasungkawa (<a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">karangan bunga duka cita</a>) tersedia mulai <strong>Rp 400.000-an</strong>. Untuk papan ucapan selamat &amp; sukses wisuda, peresmian usaha, atau desain custom tersedia mulai <strong>Rp 450.000</strong>.
             </p>
           </article>
 
@@ -399,6 +392,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
       </section>
     </main>
 
+    <!-- FOOTER LENGKAP -->
     <footer class="site-footer">
       <div class="footer-grid">
         <section>
@@ -406,32 +400,53 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
             <img src={storeLogo.src} alt="Logo Toko Bunga Murah Malang" width="56" height="56" loading="lazy" decoding="async" />
             <span><strong>Toko Bunga Murah Malang</strong><small>Part of Floragate</small></span>
           </a>
-          <p>Toko bunga online 24 jam di Malang Raya yang melayani pemesanan karangan bunga papan, standing flower, dan tabulampot dengan pengiriman cepat.</p>
-          <a class="floragate-link" href="https://floragate.web.id" target="_blank" rel="noopener noreferrer">Kunjungi floragate.web.id &rarr;</a>
+          <p>Toko bunga online 24 jam di Malang Raya yang melayani pemesanan karangan bunga papan, standing flower, dan tabulampot dengan pengiriman cepat serta foto bukti kirim.</p>
+          <p class="footer-legal">Terdaftar &amp; memiliki Nomor Induk Berusaha (NIB): <strong>0212260157666</strong></p>
+          <a class="floragate-link" href="https://floragate.id" target="_blank" rel="noopener noreferrer">Kunjungi Toko Utama: floragate.id &rarr;</a>
         </section>
 
         <section>
-          <h2>Metode Pembayaran</h2>
-          <p>Transfer Bank (BCA, Mandiri, BNI, BRI) dan QRIS.</p>
-          <p>Admin mengonfirmasi total tagihan serta rekening resmi melalui WhatsApp sebelum pesanan diproses.</p>
+          <h2>Kategori Produk</h2>
+          <ul class="footer-links">
+            {catalog.map((cat) => (
+              <li><a href={`/kategori/${cat.slug}/`}>{cat.name}</a></li>
+            ))}
+          </ul>
+          <h2 class="footer-subhead">Informasi &amp; Layanan</h2>
+          <ul class="footer-links">
+            <li><a href="/cara-pesan/">Cara Pemesanan</a></li>
+            <li><a href="/kerja-sama-perusahaan/">Kerja Sama Perusahaan (B2B)</a></li>
+            <li><a href="/syarat-ketentuan/">Syarat &amp; Ketentuan</a></li>
+            <li><a href="/kebijakan-privasi/">Kebijakan Privasi</a></li>
+            <li><a href="/faq/">Pertanyaan Umum (FAQ)</a></li>
+          </ul>
         </section>
 
         <section>
-          <h2>Jam &amp; Area Pengiriman</h2>
-          <p><strong>Buka 24 Jam Setiap Hari</strong></p>
-          <p>Gratis ongkir Kota Malang. Melayani Kabupaten Malang dan Kota Batu dengan ongkir menyesuaikan tujuan.</p>
+          <h2>Pembayaran &amp; Pengiriman</h2>
+          <p><strong>Metode Pembayaran:</strong> Transfer Bank (BCA, Mandiri, BNI, BRI) dan QRIS resmi atas nama pengelola Floragate.</p>
+          <p><strong>Jam Layanan:</strong> Buka 24 Jam Setiap Hari (termasuk hari libur).</p>
+          <p><strong>Area Layanan:</strong> Gratis ongkir Kota Malang (Lowokwaru, Klojen, Blimbing, Sukun, Kedungkandang). Melayani Kabupaten Malang &amp; Kota Batu dengan ongkir menyesuaikan jarak.</p>
         </section>
 
         <section>
-          <h2>Kontak Cepat</h2>
-          <p>WhatsApp / Telepon:</p>
+          <h2>Kontak Resmi 24 Jam</h2>
+          <p>Konsultasi desain, cek ketersediaan, &amp; pengiriman cepat:</p>
           <p><a class="footer-phone" href={`tel:+${WHATSAPP_NUMBER}`}>{phoneLabel}</a></p>
-          <p>Admin aktif melayani 24 jam untuk konsultasi ucapan &amp; pengiriman.</p>
+          <a
+            class="footer-wa-btn"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin pesan bunga.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Hubungi via WhatsApp
+          </a>
+          <p class="footer-note">Invoice &amp; kuitansi resmi tersedia untuk kebutuhan perusahaan maupun perorangan.</p>
         </section>
       </div>
 
       <div class="copyright">
-        &copy; {new Date().getFullYear()} Toko Bunga Murah Malang &bull; Part of Floragate
+        &copy; {new Date().getFullYear()} Toko Bunga Murah Malang &bull; Part of <a href="https://floragate.id" target="_blank" rel="noopener noreferrer">floragate.id</a>
       </div>
     </footer>
 
@@ -451,17 +466,16 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
 
 <style>
   :root {
-    --forest: #163829;
-    --forest-deep: #0f291e;
-    --green: #22543d;
-    --gold: #d97706;
-    --pale: #f4f7f5;
-    --ivory: #faf8f4;
-    --ink: #1b241f;
-    --muted: #4b5a51;
-    --border: #d5ded8;
-    --whatsapp: #22c55e;
-    --whatsapp-hover: #16a34a;
+    --forest: #1B4332;
+    --forest-deep: #143727;
+    --green: #2D6A4F;
+    --pale: #f5f7f6;
+    --ivory: #fafaf7;
+    --ink: #1f2421;
+    --muted: #4b554e;
+    --border: #d8e0db;
+    --whatsapp: #25D366;
+    --whatsapp-hover: #1EBE57;
     --link-accent: #146c43;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     color: var(--ink);
@@ -537,13 +551,13 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     padding: 8px 16px;
     border-radius: 7px;
     background: var(--whatsapp);
-    color: #092414;
+    color: #0b2215;
     font-weight: 800;
     font-size: .88rem;
     text-decoration: none;
     white-space: nowrap;
   }
-  .header-whatsapp:hover { background: var(--whatsapp-hover); color: #fff; }
+  .header-whatsapp:hover { background: var(--whatsapp-hover); }
 
   .main-nav {
     display: flex;
@@ -572,73 +586,69 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     text-underline-offset: 4px;
   }
 
-  /* HERO BOTANICAL SPLIT */
+  /* HERO DENGAN LATAR & ORNAMEN BOTANICAL KANAN-KIRI */
   .hero {
-    background: linear-gradient(180deg, var(--ivory) 0%, #ffffff 100%);
-    border-bottom: 1px solid #e2ebe5;
-    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 10% 18%, rgba(183, 228, 199, .55) 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(253, 230, 138, .42) 0%, transparent 40%),
+      linear-gradient(180deg, #eef6f0 0%, #f9fbf9 60%, #ffffff 100%);
+    border-bottom: 1px solid #dce6df;
   }
+  .hero-botanical {
+    position: absolute;
+    top: 12px;
+    width: 210px;
+    height: 245px;
+    pointer-events: none;
+    opacity: .88;
+  }
+  .hero-botanical-left { left: 8px; }
+  .hero-botanical-right { right: 8px; }
+  .hero-botanical svg { width: 100%; height: 100%; display: block; }
+
   .hero-inner {
+    position: relative;
+    z-index: 1;
     max-width: 1180px;
     margin: auto;
+    padding: 28px 20px 28px;
     display: grid;
-    grid-template-columns: 1.15fr .85fr;
     gap: 20px;
-    align-items: stretch;
   }
-  .hero-panel {
-    background: linear-gradient(135deg, #163829 0%, #1d4935 58%, #255c42 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 30px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-shadow: 0 10px 28px rgba(22, 56, 41, .18);
+  .hero-top {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
   }
   .hero-tag {
-    align-self: flex-start;
-    padding: 5px 12px;
+    display: inline-block;
+    padding: 5px 13px;
     border-radius: 999px;
-    background: rgba(254, 243, 199, .16);
-    border: 1px solid rgba(253, 230, 138, .45);
-    color: #fde68a;
-    font-size: .74rem;
+    background: #d8efe0;
+    border: 1px solid #b6dac3;
+    color: var(--forest);
+    font-size: .75rem;
     font-weight: 800;
     letter-spacing: .04em;
   }
   h1 {
-    margin: 12px 0 10px;
-    color: #fff;
-    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
-    line-height: 1.2;
+    margin: 10px 0 10px;
+    color: var(--forest);
+    font-size: clamp(1.55rem, 3vw, 2.3rem);
+    line-height: 1.18;
   }
   .hero-lead {
-    margin: 0 0 16px;
-    color: #e4efe8;
-    font-size: .96rem;
-    line-height: 1.55;
-  }
-  .hero-highlights {
-    margin: 0 0 20px;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .hero-highlights li {
-    padding: 5px 11px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, .12);
-    border: 1px solid rgba(255, 255, 255, .18);
-    font-size: .8rem;
-    font-weight: 700;
-    color: #fff;
+    margin: 0 auto 18px;
+    max-width: 660px;
+    color: #324037;
+    font-size: .98rem;
   }
   .hero-buttons {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
   }
   .btn-primary {
@@ -650,13 +660,13 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     padding: 10px 20px;
     border-radius: 8px;
     background: var(--whatsapp);
-    color: #092414;
-    font-size: .95rem;
+    color: #0b2215;
+    font-size: .96rem;
     font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 4px 12px rgba(34, 197, 94, .3);
+    box-shadow: 0 3px 10px rgba(37, 211, 102, .22);
   }
-  .btn-primary:hover { background: var(--whatsapp-hover); color: #fff; }
+  .btn-primary:hover { background: var(--whatsapp-hover); }
   .btn-primary svg { width: 19px; height: 19px; fill: currentColor; }
   .btn-secondary {
     min-height: 46px;
@@ -664,106 +674,54 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     align-items: center;
     justify-content: center;
     padding: 10px 18px;
-    border: 2px solid rgba(255, 255, 255, .6);
+    border: 2px solid var(--forest);
     border-radius: 8px;
-    background: transparent;
-    color: #fff;
+    background: #fff;
+    color: var(--forest);
     font-size: .94rem;
     font-weight: 800;
     text-decoration: none;
   }
-  .btn-secondary:hover { background: rgba(255, 255, 255, .14); }
+  .btn-secondary:hover { background: #eef4f0; }
 
-  .hero-visual { display: flex; }
-  .visual-grid {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .visual-card {
-    position: relative;
-    overflow: hidden;
+  .hero-card-box {
+    background: #fff;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    aspect-ratio: 1 / 1;
-    border: 2px solid #e1eae4;
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(22, 56, 41, .08);
-    text-decoration: none;
-  }
-  .visual-card img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-    transition: transform .3s ease;
-  }
-  .visual-card:hover img { transform: scale(1.05); }
-  .visual-label {
-    position: absolute;
-    left: 8px;
-    bottom: 8px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: rgba(22, 56, 41, .9);
-    color: #fff;
-    font-size: .76rem;
-    font-weight: 800;
-  }
-
-  /* CATEGORY STRIP (UNIFORM FRAMES ON DESKTOP, 3-COL ON MOBILE) */
-  .category-strip {
-    background: #fff;
-    padding: 22px 20px 26px;
-    border-bottom: 1px solid #e5ece7;
-  }
-  .category-strip-inner { max-width: 1180px; margin: auto; }
-  .strip-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(27, 67, 50, .06);
   }
   .box-title {
-    margin: 0;
-    font-size: .92rem;
+    margin: 0 0 10px;
+    font-size: .82rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: .04em;
     color: var(--forest);
   }
-  .strip-sub { font-size: .84rem; color: var(--muted); }
   .category-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
+    gap: 12px;
   }
   .category-tile {
     display: flex;
     flex-direction: column;
-    padding: 8px;
-    border: 1px solid #d5e0d9;
-    border-radius: 12px;
+    padding: 6px;
+    border: 1px solid #dce4df;
+    border-radius: 9px;
     background: var(--ivory);
     text-align: center;
     text-decoration: none;
     font-weight: 700;
-    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
   }
-  .category-tile:hover {
-    border-color: var(--forest);
-    box-shadow: 0 6px 16px rgba(22, 56, 41, .09);
-    transform: translateY(-2px);
-  }
+  .category-tile:hover { border-color: var(--green); }
   .category-thumb {
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 6px;
     background: #fff;
-    border: 1px solid #e6ece8;
   }
   .category-thumb img {
     display: block;
@@ -771,23 +729,21 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     height: 100%;
     object-fit: cover;
     object-position: center 22%;
-    transition: transform .25s ease;
   }
-  .category-tile:hover .category-thumb img { transform: scale(1.04); }
   .category-tile span {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 4px 4px;
-    font-size: .9rem;
+    padding: 8px 4px 3px;
+    font-size: .88rem;
     line-height: 1.25;
     color: var(--forest);
   }
 
   /* STEPS */
   .steps-bar {
-    background: var(--pale);
+    background: #fff;
     border-bottom: 1px solid #e3ebe6;
     padding: 16px 20px;
   }
@@ -803,9 +759,9 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     align-items: center;
     gap: 10px;
     padding: 10px 14px;
-    border: 1px solid #dce6df;
+    border: 1px solid #e2ebe5;
     border-radius: 9px;
-    background: #fff;
+    background: #f9fbf9;
   }
   .step-num {
     width: 30px;
@@ -823,9 +779,9 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
   .step-item strong { display: block; font-size: .92rem; color: var(--forest); }
   .step-item p { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
 
-  /* CATALOG */
+  /* CATALOG - CLEAN E-COMMERCE CARDS, SUBTLE HOVER, ARCH FOR STANDING FLOWER & TABULAMPOT */
   .catalog-section {
-    padding: 24px 20px 44px;
+    padding: 26px 20px 44px;
     background: var(--pale);
   }
   .product-section {
@@ -881,25 +837,23 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid #d5ded8;
-    border-radius: 10px;
+    border: 1px solid #dde3df;
+    border-radius: 8px;
     background: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
-    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+    transition: border-color .15s ease, box-shadow .15s ease;
   }
   .product-card:hover {
-    border-color: #9bb7a6;
-    box-shadow: 0 6px 18px rgba(22, 56, 41, .1);
-    transform: translateY(-2px);
+    border-color: #9ab3a3;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
   }
   .product-media {
-    position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    background: #edf1ee;
-    border-bottom: 1px solid #e7ece9;
+    background: #f2f4f3;
+    border-bottom: 1px solid #edf0ee;
   }
   .product-image {
     display: block;
@@ -907,38 +861,31 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
-    transition: transform .25s ease;
   }
-  .product-card:hover .product-image { transform: scale(1.03); }
-  .product-badge {
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    padding: 4px 9px;
-    border-radius: 4px;
-    background: rgba(22, 56, 41, .92);
-    color: #fff;
-    font-size: .72rem;
-    font-weight: 700;
+
+  /* KHUSUS STANDING FLOWER & TABULAMPOT: ARCH LENGKUNG */
+  .product-card.is-arch {
+    padding-top: 10px;
+    border-radius: 160px 160px 10px 10px;
   }
+  .product-card.is-arch .product-media {
+    width: calc(100% - 20px);
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 150px 150px 8px 8px;
+    border: 1px solid #e3e9e5;
+  }
+
   .product-info {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 12px 14px 14px;
-  }
-  .product-cat-label {
-    margin: 0 0 3px;
-    font-size: .7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    color: var(--green);
+    padding: 12px 13px 13px;
   }
   .product-info h3 {
     margin: 0;
-    color: #1a221d;
-    font-size: .95rem;
+    color: #212529;
+    font-size: .94rem;
     font-weight: 700;
     line-height: 1.38;
     min-height: 2.76em;
@@ -950,28 +897,11 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
   .product-info h3 a { text-decoration: none; }
   .product-info h3 a:hover { color: var(--forest); text-decoration: underline; }
   .product-price {
-    margin: 6px 0 6px;
-    color: #b91c1c;
-    font-size: 1.12rem;
+    margin: 7px 0 12px;
+    color: #c81e1e;
+    font-size: 1.08rem;
     font-weight: 800;
   }
-  .product-meta {
-    margin: 0 0 11px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    font-size: .74rem;
-    color: #435249;
-  }
-  .meta-pill {
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: #e8f5ee;
-    color: #155737;
-    font-weight: 700;
-  }
-  .meta-time { color: #526058; font-weight: 600; }
   .product-actions {
     margin-top: auto;
     display: grid;
@@ -979,7 +909,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     gap: 8px;
   }
   .detail-link-btn {
-    min-height: 42px;
+    min-height: 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -987,62 +917,72 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     border-radius: 6px;
     background: var(--forest);
     color: #fff;
-    font-size: .86rem;
+    font-size: .84rem;
     font-weight: 700;
     text-decoration: none;
   }
   .detail-link-btn:hover { background: var(--green); }
   .order-button {
-    min-height: 42px;
+    min-height: 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 8px 10px;
     border-radius: 6px;
     background: var(--whatsapp);
-    color: #092414;
-    font-size: .86rem;
+    color: #0b2215;
+    font-size: .84rem;
     font-weight: 800;
     text-align: center;
     text-decoration: none;
   }
-  .order-button:hover { background: var(--whatsapp-hover); color: #fff; }
+  .order-button:hover { background: var(--whatsapp-hover); }
 
-  /* TRUST BANNER */
-  .trust-banner {
-    background: var(--forest);
-    color: #fff;
-    padding: 42px 20px;
+  /* GUARANTEE BANNER (QUOTE BOTANICAL ELEGAN, BUKAN KOMPETITOR) */
+  .guarantee-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f3f7f0 0%, #fcf8ec 50%, #eef5ef 100%);
+    border-top: 2px solid #d5e2d8;
+    border-bottom: 2px solid #d5e2d8;
+    padding: 44px 20px;
+    text-align: center;
   }
-  .trust-inner { max-width: 1180px; margin: auto; }
-  .trust-lead { text-align: center; max-width: 780px; margin: 0 auto 24px; }
-  .trust-kicker {
+  .guarantee-accent {
+    position: absolute;
+    top: 50%;
+    width: 128px;
+    height: 128px;
+    transform: translateY(-50%);
+    opacity: .85;
+    pointer-events: none;
+  }
+  .guarantee-accent-left { left: 16px; }
+  .guarantee-accent-right { right: 16px; }
+  .guarantee-accent svg { width: 100%; height: 100%; display: block; }
+  .guarantee-inner { position: relative; z-index: 1; max-width: 820px; margin: auto; }
+  .guarantee-kicker {
     display: inline-block;
-    padding: 4px 12px;
+    margin-bottom: 8px;
+    padding: 3px 11px;
     border-radius: 999px;
-    background: rgba(254, 243, 199, .15);
-    color: #fde68a;
-    font-size: .74rem;
+    background: #e1efe5;
+    color: var(--forest);
+    font-size: .72rem;
     font-weight: 800;
     letter-spacing: .05em;
-    margin-bottom: 8px;
   }
-  .trust-lead h2 { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.75rem); color: #fff; }
-  .trust-pillars {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+  .guarantee-quote {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.2vw, 1.52rem);
+    line-height: 1.5;
+    color: var(--forest);
+    font-weight: 700;
   }
-  .pillar-card {
-    background: rgba(255, 255, 255, .08);
-    border: 1px solid rgba(255, 255, 255, .18);
-    border-radius: 12px;
-    padding: 18px 18px;
-  }
-  .pillar-card strong { display: block; font-size: 1rem; color: #fde68a; margin-bottom: 6px; }
-  .pillar-card p { margin: 0; font-size: .88rem; color: #e8f1eb; line-height: 1.55; }
 
-  /* SEO ARTICLES WITH EMERALD KEYWORD LINKS (NO BLUE) */
+  /* SEO ARTICLES */
   .seo-articles {
     padding: 44px 20px 54px;
     background: #fff;
@@ -1085,36 +1025,75 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     border-bottom-color: var(--forest-deep);
   }
 
-  /* FOOTER */
+  /* FOOTER LENGKAP */
   .site-footer {
-    background: var(--forest-deep);
+    background: var(--forest);
     color: #fff;
-    padding-bottom: 40px;
+    padding-bottom: 36px;
   }
   .footer-grid {
     max-width: 1180px;
     margin: auto;
-    padding: 36px 20px 26px;
+    padding: 40px 20px 28px;
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr .85fr;
-    gap: 24px;
+    grid-template-columns: 1.25fr 1fr 1.05fr .95fr;
+    gap: 26px;
   }
-  .footer-grid h2 { margin: 0 0 10px; color: #fff; font-size: 1.06rem; }
-  .footer-grid p { margin: 6px 0; color: #edf3ef; font-size: .9rem; }
+  .footer-grid h2 { margin: 0 0 10px; color: #fff; font-size: 1.02rem; }
+  .footer-subhead { margin-top: 18px !important; }
+  .footer-grid p { margin: 6px 0; color: #e6efe9; font-size: .88rem; line-height: 1.55; }
   .footer-brand { margin-bottom: 10px; }
   .footer-brand span { display: grid; line-height: 1.3; }
   .footer-brand strong { font-size: 1rem; }
   .footer-brand small { margin-top: 2px; color: #dce7e0; font-size: .82rem; }
-  .floragate-link, .footer-phone { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+  .footer-legal { color: #d8efe0 !important; font-size: .82rem !important; }
+  .floragate-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: #fde68a;
+    font-weight: 800;
+    font-size: .9rem;
+    text-underline-offset: 3px;
+  }
+  .footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .footer-links a {
+    color: #e6efe9;
+    font-size: .88rem;
+    text-decoration: none;
+  }
+  .footer-links a:hover { color: #fde68a; text-decoration: underline; }
+  .footer-phone { color: #fff; font-size: 1.05rem; font-weight: 800; text-underline-offset: 3px; }
+  .footer-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0 10px;
+    padding: 9px 15px;
+    border-radius: 7px;
+    background: var(--whatsapp);
+    color: #0b2215;
+    font-size: .86rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .footer-wa-btn:hover { background: var(--whatsapp-hover); }
+  .footer-note { font-size: .82rem !important; color: #cfe0d6 !important; }
   .copyright {
     padding: 14px 20px;
-    border-top: 1px solid rgba(255, 255, 255, .18);
+    border-top: 1px solid rgba(255, 255, 255, .2);
     color: #edf3ef;
-    font-size: .86rem;
+    font-size: .85rem;
     text-align: center;
   }
+  .copyright a { color: #fde68a; font-weight: 700; text-decoration: none; }
 
-  /* FLOATING WHATSAPP BULAT SIMPEL TANPA TEKS */
+  /* CTA BULAT SIMPEL TANPA TEKS */
   .floating-whatsapp {
     position: fixed;
     right: 18px;
@@ -1129,20 +1108,17 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     border-radius: 50%;
     background: var(--whatsapp);
     color: #fff;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .25);
     text-decoration: none;
-    transition: transform .15s ease, background .15s ease;
   }
-  .floating-whatsapp:hover { background: var(--whatsapp-hover); transform: scale(1.06); }
+  .floating-whatsapp:hover { background: var(--whatsapp-hover); }
   .floating-whatsapp svg { width: 28px; height: 28px; fill: currentColor; display: block; }
   a:focus-visible { outline: 3px solid #f4c95d; outline-offset: 3px; }
 
   @media (max-width: 960px) {
-    .hero-inner { grid-template-columns: 1fr; }
-    .visual-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hero-botanical, .guarantee-accent { display: none; }
     .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .trust-pillars { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
@@ -1159,27 +1135,20 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     .main-nav { justify-content: flex-start; gap: 6px; padding: 5px 10px; }
     .main-nav a { padding: 4px 9px; font-size: .8rem; }
 
-    .hero { padding: 14px 12px 16px; }
-    .hero-inner { gap: 12px; }
-    .hero-panel { padding: 20px 16px; border-radius: 12px; }
+    .hero-inner { padding: 16px 12px 18px; gap: 14px; }
     .hero-tag { font-size: .68rem; padding: 4px 10px; }
-    h1 { margin: 10px 0 8px; font-size: 1.38rem; line-height: 1.22; }
+    h1 { margin: 8px 0 8px; font-size: 1.4rem; line-height: 1.2; }
     .hero-lead { font-size: .88rem; margin-bottom: 12px; }
-    .hero-highlights { gap: 6px; margin-bottom: 14px; }
-    .hero-highlights li { font-size: .72rem; padding: 4px 8px; }
     .btn-primary { width: 100%; min-height: 44px; font-size: .92rem; padding: 10px 14px; }
     .btn-secondary { display: none; }
-    .visual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     /* MOBILE CATEGORY GRID: 3 KOLOM SEPERTI GAMBAR KE-2 */
-    .category-strip { padding: 14px 10px 18px; }
-    .strip-head { flex-direction: column; gap: 2px; margin-bottom: 10px; }
-    .box-title { font-size: .8rem; }
-    .strip-sub { font-size: .74rem; }
-    .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .category-tile { padding: 5px; border-radius: 9px; }
-    .category-thumb { border-radius: 6px; }
-    .category-tile span { font-size: .74rem; padding: 6px 2px 2px; }
+    .hero-card-box { padding: 10px; border-radius: 10px; }
+    .box-title { font-size: .76rem; margin-bottom: 8px; }
+    .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .category-tile { padding: 4px; border-radius: 8px; }
+    .category-thumb { border-radius: 5px; }
+    .category-tile span { font-size: .72rem; padding: 6px 2px 2px; }
 
     .steps-bar { padding: 12px; }
     .steps-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -1198,21 +1167,20 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
 
     .product-grid { gap: 8px; }
     .product-card { border-radius: 8px; }
-    .product-badge { left: 6px; top: 6px; padding: 2px 6px; font-size: .64rem; }
+    .product-card.is-arch { padding-top: 7px; border-radius: 120px 120px 8px 8px; }
+    .product-card.is-arch .product-media { width: calc(100% - 14px); border-radius: 110px 110px 6px 6px; }
     .product-info { padding: 9px; }
-    .product-cat-label { font-size: .64rem; }
     .product-info h3 { font-size: .84rem; line-height: 1.32; min-height: 2.64em; }
-    .product-price { font-size: .98rem; margin: 5px 0; }
-    .product-meta { font-size: .66rem; margin-bottom: 8px; gap: 4px; }
+    .product-price { font-size: .98rem; margin: 5px 0 8px; }
     .product-actions { grid-template-columns: 1fr; gap: 6px; }
     .detail-link-btn, .order-button { min-height: 36px; font-size: .78rem; padding: 6px 8px; }
 
-    .trust-banner { padding: 28px 14px; }
+    .guarantee-banner { padding: 28px 14px; }
     .seo-articles { padding: 26px 12px 32px; }
     .seo-heading h2 { font-size: 1.25rem; }
     .article-grid { grid-template-columns: 1fr; gap: 14px; }
     .article-grid p, .article-grid ul { font-size: .88rem; }
-    .footer-grid { grid-template-columns: 1fr; gap: 16px; padding: 26px 14px 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 18px; padding: 26px 14px 20px; }
     .site-footer { padding-bottom: 36px; }
     .floating-whatsapp { right: 14px; bottom: 14px; width: 52px; height: 52px; }
     .floating-whatsapp svg { width: 26px; height: 26px; }
