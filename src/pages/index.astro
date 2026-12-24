@@ -130,6 +130,13 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
             </a>
           ))}
         </div>
+
+        <ul class="trust-strip" aria-label="Jaminan belanja di Toko Bunga Murah Malang">
+          <li><strong>&#10003; Gratis Ongkir</strong> Kota Malang</li>
+          <li><strong>&#10003; Difoto Dulu</strong> Sebelum Dikirim</li>
+          <li><strong>&#10003; Cepat 3&ndash;4 Jam</strong> Siap Antar</li>
+          <li><strong>&#10003; Pesan Mudah</strong> Langsung via WA</li>
+        </ul>
       </section>
 
       <section class="catalog-section" aria-labelledby="catalog-heading">
@@ -153,26 +160,34 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
                 const productName = product.name.replace(' Malang', '');
                 return (
                   <article class="product-card">
-                    <img
-                      class="product-image"
-                      src={product.image}
-                      alt={productName}
-                      width={product.imageWidth}
-                      height={product.imageHeight}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <div class="product-media">
+                      <img
+                        class="product-image"
+                        src={product.image}
+                        alt={productName}
+                        width={product.imageWidth}
+                        height={product.imageHeight}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="product-badge">Siap Kirim</span>
+                    </div>
                     <div class="product-info">
-                      <h3>{productName}</h3>
+                      <p class="product-cat-label">{category.name}</p>
+                      <h3 title={productName}>{productName}</h3>
                       <p class="product-price">{product.priceLabel}</p>
+                      <p class="product-meta">
+                        <span class="meta-pill">Gratis Ongkir Kota</span>
+                        <span class="meta-time">&#9201; {product.processingTime}</span>
+                      </p>
                       <div class="product-actions">
-                        <a class="order-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">Pesan Via WA</a>
+                        <a class="order-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a>
                       </div>
                       <details class="product-detail">
-                        <summary>Lihat Detail Produk</summary>
+                        <summary>Info Produk</summary>
                         <div class="detail-copy">
                           <p>{product.description}</p>
-                          <p>Harga: <strong>{product.priceLabel}</strong>. Waktu pengerjaan dan ongkir dikonfirmasi sebelum pesanan diproses.</p>
+                          <p><strong>Harga:</strong> {product.priceLabel}. Foto hasil rangkaian dikirim sebelum kurir berangkat.</p>
                         </div>
                       </details>
                     </div>
@@ -284,6 +299,8 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
   .category-tile:hover { border-color: var(--green); transform: translateY(-2px); }
   .category-tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--pale); }
   .category-tile span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 8px; color: var(--forest); line-height: 1.3; }
+  .trust-strip { margin: 22px 0 0; padding: 14px 18px; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; border: 1px solid #d7e2db; border-radius: 9px; background: #f7faf8; text-align: center; font-size: .92rem; color: #24332a; }
+  .trust-strip strong { color: var(--forest); }
   .catalog-section { padding: 46px 24px 52px; background: var(--pale); }
   .section-heading, .product-section { max-width: 1152px; margin: 0 auto; }
   .section-heading { margin-bottom: 32px; text-align: center; }
@@ -295,22 +312,30 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
   .category-heading h2 { margin: 0; font-size: clamp(1.4rem, 2vw, 1.8rem); }
   .category-heading p { max-width: 720px; margin: 7px 0 0; color: var(--muted); }
   .starting-price { flex: 0 0 auto; padding: 7px 12px; border-radius: 5px; background: #e4eee8; color: var(--forest); font-weight: 700; }
-  .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
-  .product-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d9e1dc; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px #0000000a; }
-  .product-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #edf1ee; }
+  .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .product-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d5ded8; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .05); transition: box-shadow .15s ease, border-color .15s ease; }
+  .product-card:hover { border-color: #9cb8a7; box-shadow: 0 6px 18px rgba(27, 67, 50, .1); }
+  .product-media { position: relative; background: #edf1ee; border-bottom: 1px solid #e7ece9; }
+  .product-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .product-badge { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 4px; background: rgba(27, 67, 50, .92); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .02em; }
   .product-info { flex: 1; display: flex; flex-direction: column; padding: 14px; }
-  .product-info h3 { margin: 0; color: #202722; font-size: 1rem; line-height: 1.45; }
-  .product-price { margin: 8px 0 12px; color: var(--forest); font-size: 1.15rem; font-weight: 800; }
+  .product-cat-label { margin: 0 0 4px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--green); }
+  .product-info h3 { margin: 0; color: #1a221d; font-size: .98rem; font-weight: 700; line-height: 1.4; min-height: 2.8em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .product-price { margin: 8px 0 8px; color: #b91c1c; font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; }
+  .product-meta { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .78rem; color: #435249; }
+  .meta-pill { padding: 2px 7px; border-radius: 4px; background: #e8f5ee; color: #155737; font-weight: 700; }
+  .meta-time { color: #526058; font-weight: 600; }
   .product-actions { margin-top: auto; }
   .product-detail { margin-top: 8px; }
-  .product-detail summary { min-height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid #cfe0d6; border-radius: 5px; background: #f3f7f4; color: var(--forest); cursor: pointer; font-size: .9rem; font-weight: 700; list-style: none; }
+  .product-detail summary { min-height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #d2ddd6; border-radius: 6px; background: #f7faf8; color: var(--forest); cursor: pointer; font-size: .88rem; font-weight: 700; list-style: none; }
   .product-detail summary::-webkit-details-marker { display: none; }
   .product-detail summary::after { content: "+"; margin-left: 6px; font-size: 1.05rem; }
   .product-detail[open] summary::after { content: "−"; }
-  .detail-copy { margin-top: 8px; padding: 10px 12px; border: 1px solid #d9e1dc; border-radius: 6px; background: #fafcfb; color: var(--ink); font-size: .88rem; line-height: 1.5; }
+  .detail-copy { margin-top: 8px; padding: 10px 12px; border: 1px solid #d9e1dc; border-radius: 6px; background: #fafcfb; color: var(--ink); font-size: .86rem; line-height: 1.5; }
   .detail-copy p { margin: 0 0 6px; }
   .detail-copy p:last-child { margin-bottom: 0; }
-  .order-button { width: 100%; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 5px; background: var(--whatsapp); color: #10251a; font-size: .95rem; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; }
+  .order-button { width: 100%; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 9px 12px; border-radius: 6px; background: var(--whatsapp); color: #0c2317; font-size: .94rem; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; }
+  .order-button:hover { background: #1ec35b; }
   .seo-articles { padding: 48px 24px 54px; background: #fff; border-top: 1px solid #e5ebe7; }
   .seo-heading, .article-grid { max-width: 1152px; margin: auto; }
   .seo-heading { margin-bottom: 18px; }
@@ -336,6 +361,7 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
   @media (max-width: 900px) {
     .main-nav { justify-content: flex-start; gap: 8px; }
     .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -358,17 +384,22 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
     .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .category-tile:last-child { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
     .category-tile span { min-height: 50px; padding: 9px 6px; font-size: .92rem; line-height: 1.3; }
-    .catalog-section { padding: 32px 14px 38px; }
+    .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; font-size: .82rem; }
+    .catalog-section { padding: 32px 12px 38px; }
     .section-heading { margin-bottom: 20px; }
     .product-section { padding-top: 22px; }
     .category-heading { align-items: start; flex-direction: column; gap: 8px; }
     .starting-price { font-size: .92rem; }
     .product-grid { gap: 10px; }
+    .product-badge { left: 7px; top: 7px; padding: 3px 7px; font-size: .68rem; }
     .product-info { padding: 10px; }
-    .product-info h3 { font-size: .9rem; line-height: 1.4; }
-    .product-price { font-size: 1rem; }
-    .order-button, .product-detail summary { min-height: 42px; font-size: .86rem; }
-    .detail-copy { font-size: .84rem; }
+    .product-cat-label { font-size: .68rem; }
+    .product-info h3 { font-size: .88rem; line-height: 1.38; min-height: 2.76em; }
+    .product-price { margin: 6px 0; font-size: 1.05rem; }
+    .product-meta { margin-bottom: 10px; font-size: .72rem; gap: 4px; }
+    .order-button { min-height: 42px; font-size: .84rem; padding: 7px 8px; }
+    .product-detail summary { min-height: 38px; font-size: .82rem; }
+    .detail-copy { font-size: .82rem; padding: 8px 10px; }
     .seo-articles { padding: 34px 16px 42px; }
     .article-grid { grid-template-columns: 1fr; gap: 14px; }
     .footer-grid { grid-template-columns: 1fr; gap: 20px; padding: 32px 18px 26px; }
