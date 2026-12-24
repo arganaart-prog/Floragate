@@ -1186,20 +1186,26 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     .lead-mobile { display: inline; }
     .hero-buttons { display: none; }
 
-    /* MOBILE CATEGORY GRID: 1 BOX BENTUK T MENGIKUTI BATAS PRODUK BARIS BAWAH */
+    /* MOBILE CATEGORY GRID: BOX LUAR MENTOK KANAN-KIRI DENGAN GARIS ATAS-BAWAH + BOX T PUTIH DI DEPAN */
     .hero-card-box {
-      padding: 0;
-      border: none;
-      background: transparent;
+      width: calc(100% + 20px);
+      margin: 0 -10px;
+      padding: 12px 10px 14px;
+      border-top: 2px solid #b5cfc0;
+      border-bottom: 2px solid #b5cfc0;
+      border-left: none;
+      border-right: none;
+      border-radius: 0;
+      background: linear-gradient(180deg, #dcebe1 0%, #e9f2ec 100%);
       box-shadow: none;
     }
     .cat-top-shell {
       display: block;
       background: #fff;
-      border: 1px solid var(--border);
+      border: 1px solid #c3d8cb;
       border-radius: 10px;
       padding: 10px;
-      box-shadow: 0 2px 8px rgba(27, 67, 50, .05);
+      box-shadow: 0 2px 8px rgba(27, 67, 50, .06);
     }
     .box-title { font-size: .76rem; margin-bottom: 8px; text-align: center; }
     .category-grid {
