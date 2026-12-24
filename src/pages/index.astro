@@ -48,8 +48,6 @@ const categories = [
 
 const phoneLabel = '0815-8842-097';
 const productCountPerCategory = 4;
-const currency = (amount: number) =>
-  new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
 
 const catalog = categories.map((category) => ({
   ...category,
@@ -95,56 +93,126 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
+    <div class="top-promo">
+      GRATIS ONGKIR Kota Malang &bull; Buka 24 Jam &bull; Foto Hasil Dikirim Sebelum Diantar
+    </div>
+
     <header class="site-header">
       <div class="header-main">
         <a class="brand" href="#home" aria-label="Toko Bunga Murah Malang, beranda">
-          <img src={storeLogo.src} alt="" width="58" height="58" />
+          <img src={storeLogo.src} alt="Logo Toko Bunga Murah Malang" width="54" height="54" />
           <span class="brand-copy">
             <strong>Toko Bunga Murah Malang</strong>
             <span>Part of <b>Floragate</b></span>
           </span>
         </a>
-        <a class="header-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin bertanya tentang produk bunga.')}`} target="_blank" rel="noopener noreferrer">
-          Chat WhatsApp
-        </a>
+
+        <div class="header-actions">
+          <a class="header-phone" href={`tel:+${WHATSAPP_NUMBER}`}>{phoneLabel}</a>
+          <a
+            class="header-whatsapp"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin tanya dan pesan bunga.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat WhatsApp
+          </a>
+        </div>
       </div>
-      <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="#home">Home</a>
-        {catalog.map((category) => <a href={`#${category.id}`}>{category.name.replace('Bunga Papan ', '')}</a>)}
+
+      <nav class="main-nav" aria-label="Navigasi kategori">
+        <a href="#home">Beranda</a>
+        {catalog.map((category) => (
+          <a href={`#${category.id}`}>{category.name.replace('Bunga Papan ', '')}</a>
+        ))}
+        <a href="#cara-pesan">Cara Pesan</a>
       </nav>
     </header>
 
     <main>
+      <!-- HERO STOREFRONT -->
       <section class="hero" id="home">
-        <div class="hero-copy">
-          <p class="eyebrow">Melayani Malang Raya • Online 24 Jam</p>
-          <h1>Karangan Bunga &amp; Papan Bunga Malang 24 Jam</h1>
-          <p class="hero-subtitle">Gratis Ongkir Kota Malang <span aria-hidden="true">•</span> Pengerjaan Cepat <span aria-hidden="true">•</span> Mulai Rp 400.000</p>
-          <a class="hero-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin tanya dan pesan bunga.')}`} target="_blank" rel="noopener noreferrer">Tanya &amp; Pesan via WhatsApp</a>
-        </div>
-        <div class="category-grid" aria-label="Pilih kategori produk">
-          {catalog.map((category, index) => (
-            <a class="category-tile" href={`#${category.id}`}>
-              <img src={category.image} alt="" width="400" height="300" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-              <span>{category.name}</span>
-            </a>
-          ))}
-        </div>
+        <div class="hero-inner">
+          <div class="hero-banner">
+            <div class="hero-text">
+              <span class="hero-tag">TOKO BUNGA ONLINE MALANG &bull; 24 JAM</span>
+              <h1>Karangan Bunga &amp; Papan Bunga Malang Harga Jelas, Kirim Cepat</h1>
+              <p class="hero-lead">
+                Pesan bunga papan Wedding, Duka Cita, Congratulations, Standing Flower, hingga Tabulampot langsung lewat WhatsApp tanpa ribet.
+              </p>
 
-        <ul class="trust-strip" aria-label="Jaminan belanja di Toko Bunga Murah Malang">
-          <li><strong>&#10003; Gratis Ongkir</strong> Kota Malang</li>
-          <li><strong>&#10003; Difoto Dulu</strong> Sebelum Dikirim</li>
-          <li><strong>&#10003; Cepat 3&ndash;4 Jam</strong> Siap Antar</li>
-          <li><strong>&#10003; Pesan Mudah</strong> Langsung via WA</li>
-        </ul>
+              <ul class="hero-points">
+                <li><strong>&#10003; Harga Transparan:</strong> Mulai Rp 400.000-an</li>
+                <li><strong>&#10003; Gratis Ongkir:</strong> Wilayah Kota Malang</li>
+                <li><strong>&#10003; Jaminan Rapi:</strong> Difoto dulu sebelum dikirim ke lokasi</li>
+              </ul>
+
+              <div class="hero-buttons">
+                <a
+                  class="btn-primary"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya ingin pesan bunga.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 0 1 2.1 12a10 10 0 0 1 17.1-7.1 10 10 0 0 1-7.1 17.1Zm5.5-7.5c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5s-.7-1.6-1-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
+                  Pesan Sekarang via WhatsApp
+                </a>
+                <a class="btn-secondary" href="#katalog">Lihat Katalog Produk</a>
+              </div>
+            </div>
+
+            <div class="hero-card-box">
+              <p class="box-title">Pilih Kategori Cepat</p>
+              <div class="category-grid" aria-label="Pilih kategori produk">
+                {catalog.map((category, index) => (
+                  <a class="category-tile" href={`#${category.id}`}>
+                    <div class="category-thumb">
+                      <img src={category.image} alt={category.name} width="400" height="300" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                    </div>
+                    <span>{category.name}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="catalog-section" aria-labelledby="catalog-heading">
-        <div class="section-heading">
-          <p class="eyebrow">Katalog Pilihan</p>
-          <h2 id="catalog-heading">Pilih Bunga Sesuai Kebutuhan</h2>
-          <p>Harga produk ditampilkan langsung. Hubungi admin untuk memastikan ketersediaan, tulisan, dan jadwal pengiriman.</p>
+      <!-- 3 LANGKAH CARA PESAN -->
+      <section class="steps-bar" id="cara-pesan" aria-label="Cara pesan mudah">
+        <div class="steps-inner">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <strong>Pilih Model &amp; Harga</strong>
+              <p>Lihat foto dan harga pas di katalog bawah.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <strong>Klik Beli via WhatsApp</strong>
+              <p>Kirim teks ucapan, nama pengirim &amp; alamat tujuan.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <strong>Dirangkai, Difoto &amp; Diantar</strong>
+              <p>Kami kirim foto hasil jadi sebelum kurir berangkat.</p>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- KATALOG PRODUK MARKETPLACE -->
+      <section class="catalog-section" id="katalog" aria-labelledby="catalog-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Katalog Produk Resmi</p>
+          <h2 id="catalog-heading">Pilih Rangkaian Bunga Sesuai Kebutuhan</h2>
+          <p>Semua harga ditampilkan jelas. Klik <strong>Beli via WhatsApp</strong> pada produk yang Anda pilih untuk langsung terhubung ke admin.</p>
+        </div>
+
         {catalog.map((category) => (
           <section class="product-section" id={category.id} aria-labelledby={`${category.id}-heading`}>
             <div class="category-heading">
@@ -154,6 +222,7 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
               </div>
               {category.priceFrom && <span class="starting-price">Mulai {category.priceFrom}</span>}
             </div>
+
             <div class="product-grid">
               {category.products.map((product) => {
                 const message = `Halo Toko Bunga Murah Malang (Part of Floragate), saya mau pesan ${product.name} - ${product.priceLabel}`;
@@ -181,7 +250,14 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
                         <span class="meta-time">&#9201; {product.processingTime}</span>
                       </p>
                       <div class="product-actions">
-                        <a class="order-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a>
+                        <a
+                          class="order-button"
+                          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Beli via WhatsApp
+                        </a>
                       </div>
                       <details class="product-detail">
                         <summary>Info Produk</summary>
@@ -199,21 +275,22 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
         ))}
       </section>
 
+      <!-- INFORMASI LAYANAN & SEO -->
       <section class="seo-articles" aria-labelledby="local-info-heading">
         <div class="seo-heading">
           <p class="eyebrow">Informasi Layanan</p>
-          <h2 id="local-info-heading">Pesan Bunga untuk Malang Raya</h2>
+          <h2 id="local-info-heading">Layanan Toko Bunga Malang Raya 24 Jam</h2>
         </div>
         <div class="article-grid">
           <article>
             <h3>Karangan bunga Malang 24 jam</h3>
             <p>Pesanan karangan bunga Malang 24 jam dapat dikonsultasikan melalui WhatsApp, termasuk saat membutuhkan bunga papan wedding Malang untuk acara pernikahan, bunga papan duka cita Malang, atau bunga papan congratulations Malang. Pilih model dan sampaikan tulisan ucapan; admin akan membantu mengecek detail pesanan serta jadwal pengerjaan.</p>
-            <p>Tersedia juga standing flower Malang untuk acara dan tabulampot Malang sebagai hadiah tanaman. Harga setiap model tercantum di katalog. Ketersediaan bunga, waktu pengerjaan, dan detail kirim dikonfirmasi sebelum pembayaran.</p>
+            <p>Tersedia juga standing flower Malang untuk acara resmi dan tabulampot Malang sebagai hadiah tanaman hidup. Harga setiap model tercantum jelas di katalog.</p>
           </article>
           <article>
-            <h3>Pengiriman dan cara pemesanan</h3>
-            <p>Layanan mencakup Lowokwaru, Klojen, Blimbing, Sukun, dan Kedungkandang di Kota Malang dengan gratis ongkir. Pengiriman ke Kota Batu, Kepanjen, Singosari, Lawang, serta wilayah Kabupaten Malang dapat dilayani dengan ongkir yang disesuaikan lokasi.</p>
-            <p>Untuk memesan bunga papan murah Malang, pilih produk lalu tekan “Pesan Via WA”. Nama produk dan harga akan terisi otomatis. Admin akan mengonfirmasi ucapan, tujuan kirim, jadwal, dan pembayaran sebelum produksi.</p>
+            <h3>Area pengiriman dan konfirmasi cepat</h3>
+            <p>Layanan pengiriman mencakup Lowokwaru, Klojen, Blimbing, Sukun, dan Kedungkandang di Kota Malang dengan gratis ongkir. Pengiriman ke Kota Batu, Kepanjen, Singosari, Lawang, serta wilayah Kabupaten Malang dapat dilayani dengan ongkir yang disesuaikan lokasi tujuan.</p>
+            <p>Untuk memesan bunga papan murah Malang, pilih produk lalu tekan &ldquo;Beli via WhatsApp&rdquo;. Nama produk dan harga akan terisi otomatis agar lebih praktis.</p>
           </article>
         </div>
       </section>
@@ -223,35 +300,44 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
       <div class="footer-grid">
         <section>
           <a class="footer-brand" href="#home">
-            <img src={storeLogo.src} alt="" width="56" height="56" loading="lazy" decoding="async" />
+            <img src={storeLogo.src} alt="Logo Toko Bunga Murah Malang" width="56" height="56" loading="lazy" decoding="async" />
             <span><strong>Toko Bunga Murah Malang</strong><small>Part of Floragate</small></span>
           </a>
-          <p>Layanan pemesanan bunga online dengan mitra lokal di Malang Raya. Tidak ada toko fisik yang diklaim.</p>
-          <a class="floragate-link" href="https://floragate.web.id" target="_blank" rel="noopener noreferrer">Kunjungi floragate.web.id</a>
+          <p>Toko bunga online 24 jam di Malang Raya yang melayani pemesanan karangan bunga papan, standing flower, dan tabulampot dengan pengiriman cepat.</p>
+          <a class="floragate-link" href="https://floragate.web.id" target="_blank" rel="noopener noreferrer">Kunjungi floragate.web.id &rarr;</a>
         </section>
+
         <section>
           <h2>Metode Pembayaran</h2>
-          <p>QRIS, BCA, Mandiri, BNI, dan BRI.</p>
-          <p>DP minimal 75% sebelum produksi. Admin mengonfirmasi rincian pembayaran melalui WhatsApp.</p>
+          <p>Transfer Bank (BCA, Mandiri, BNI, BRI) dan QRIS.</p>
+          <p>Admin mengonfirmasi total tagihan serta rekening resmi melalui WhatsApp sebelum pesanan diproses.</p>
         </section>
+
         <section>
           <h2>Jam &amp; Area Pengiriman</h2>
-          <p><strong>24 Jam Nonstop</strong></p>
+          <p><strong>Buka 24 Jam Setiap Hari</strong></p>
           <p>Gratis ongkir Kota Malang. Melayani Kabupaten Malang dan Kota Batu dengan ongkir menyesuaikan tujuan.</p>
         </section>
+
         <section>
-          <h2>Kontak</h2>
-          <p>WhatsApp / Telepon</p>
+          <h2>Hubungi Kami</h2>
+          <p>WhatsApp &amp; Telepon Langsung:</p>
           <a class="footer-phone" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{phoneLabel}</a>
           <p><a class="footer-phone" href={`tel:+${WHATSAPP_NUMBER}`}>Telepon {phoneLabel}</a></p>
         </section>
       </div>
-      <div class="copyright">© 2026 Toko Bunga Murah Malang — Part of Floragate</div>
+      <div class="copyright">&copy; 2026 Toko Bunga Murah Malang &mdash; Part of Floragate</div>
     </footer>
 
-    <a class="floating-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya mau beli / tanya produk.')}`} target="_blank" rel="noopener noreferrer" aria-label="Saya mau beli atau tanya produk melalui WhatsApp">
+    <a
+      class="floating-whatsapp"
+      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Toko Bunga Murah Malang (Part of Floragate), saya mau beli / tanya produk.')}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat WhatsApp Toko Bunga Murah Malang"
+    >
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 0 1 2.1 12a10 10 0 0 1 17.1-7.1 10 10 0 0 1-7.1 17.1Zm5.5-7.5c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5s-.7-1.6-1-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
-      <span>Saya mau beli / tanya produk</span>
+      <span>Chat WA Sekarang</span>
     </a>
   </body>
 </html>
@@ -260,150 +346,613 @@ const description = 'Pesan karangan bunga dan papan bunga Malang 24 jam. Gratis 
   :root {
     color-scheme: light;
     --forest: #1B4332;
+    --forest-deep: #133124;
     --green: #2D6A4F;
     --whatsapp: #25D366;
-    --ink: #1A1A1A;
+    --whatsapp-hover: #1ec35b;
+    --ink: #1A1F1C;
     --muted: #4B5563;
-    --pale: #F4F6F5;
+    --pale: #F3F6F4;
+    --border: #D5DFD9;
     font-family: Arial, Helvetica, sans-serif;
     color: var(--ink);
     background: #fff;
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 145px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 136px; }
   body { margin: 0; min-width: 320px; background: #fff; }
   a { color: inherit; }
-  .site-header { position: sticky; top: 0; z-index: 20; background: var(--forest); color: #fff; box-shadow: 0 2px 8px #0002; }
-  .header-main { max-width: 1200px; min-height: 78px; margin: auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .brand, .footer-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .brand img, .footer-brand img { width: 58px; height: 58px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px; }
-  .brand-copy { display: grid; line-height: 1.25; }
-  .brand-copy strong { font-size: 1.1rem; }
-  .brand-copy span { margin-top: 4px; font-size: .88rem; color: #e6eee9; }
-  .header-whatsapp, .hero-cta { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 7px; color: #10251a; background: var(--whatsapp); text-decoration: none; font-weight: 700; }
-  .main-nav { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 16px; background: #143727; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+
+  .top-promo {
+    background: var(--forest-deep);
+    color: #e9f5ee;
+    text-align: center;
+    padding: 7px 14px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--forest);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .14);
+  }
+  .header-main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand, .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .brand img, .footer-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+    padding: 3px;
+  }
+  .brand-copy { display: grid; line-height: 1.2; }
+  .brand-copy strong { font-size: 1.08rem; }
+  .brand-copy span { margin-top: 3px; font-size: .84rem; color: #dbe9e1; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-phone {
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 7px;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+  }
+  .header-whatsapp {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    border-radius: 7px;
+    background: var(--whatsapp);
+    color: #0d2417;
+    font-weight: 800;
+    font-size: .92rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .header-whatsapp:hover { background: var(--whatsapp-hover); }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 7px 16px;
+    background: #143727;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
   .main-nav::-webkit-scrollbar { display: none; }
-  .main-nav a { flex: 0 0 auto; padding: 7px 14px; border-radius: 6px; color: #fff; font-size: .94rem; font-weight: 700; text-decoration: none; }
-  .main-nav a:hover, .main-nav a:focus-visible { background: rgba(255, 255, 255, .14); text-decoration: underline; text-underline-offset: 4px; }
-  .hero { max-width: 1200px; margin: auto; padding: 44px 24px 40px; }
-  .hero-copy { max-width: 850px; margin: 0 auto 30px; text-align: center; }
-  .eyebrow { margin: 0 0 8px; color: var(--green); font-size: .88rem; font-weight: 700; letter-spacing: .04em; }
-  h1 { margin: 0; color: var(--forest); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
-  .hero-subtitle { margin: 14px 0 22px; color: #303833; font-size: 1.1rem; font-weight: 600; }
-  .hero-cta { min-height: 52px; }
-  .category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-  .category-tile { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dfe5e1; border-radius: 9px; background: var(--pale); text-align: center; text-decoration: none; font-weight: 700; transition: border-color .15s ease, transform .15s ease; }
-  .category-tile:hover { border-color: var(--green); transform: translateY(-2px); }
-  .category-tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--pale); }
-  .category-tile span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 8px; color: var(--forest); line-height: 1.3; }
-  .trust-strip { margin: 22px 0 0; padding: 14px 18px; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; border: 1px solid #d7e2db; border-radius: 9px; background: #f7faf8; text-align: center; font-size: .92rem; color: #24332a; }
-  .trust-strip strong { color: var(--forest); }
-  .catalog-section { padding: 46px 24px 52px; background: var(--pale); }
-  .section-heading, .product-section { max-width: 1152px; margin: 0 auto; }
-  .section-heading { margin-bottom: 32px; text-align: center; }
+  .main-nav a {
+    flex: 0 0 auto;
+    padding: 6px 13px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .main-nav a:hover, .main-nav a:focus-visible {
+    background: rgba(255, 255, 255, .15);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, #f5f9f6 0%, #ffffff 100%);
+    border-bottom: 1px solid #e2ebe5;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 36px 24px 40px;
+  }
+  .hero-banner {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e2efe7;
+    color: var(--forest);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
+  h1 {
+    margin: 12px 0 12px;
+    color: var(--forest);
+    font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+    line-height: 1.18;
+  }
+  .hero-lead {
+    margin: 0 0 16px;
+    color: #36423b;
+    font-size: 1.02rem;
+  }
+  .hero-points {
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    font-size: .96rem;
+    color: #202b24;
+  }
+  .hero-points strong { color: var(--forest); }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn-primary {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: var(--whatsapp);
+    color: #0b2215;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(37, 211, 102, .25);
+  }
+  .btn-primary:hover { background: var(--whatsapp-hover); }
+  .btn-primary svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn-secondary {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 2px solid var(--forest);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--forest);
+    font-size: .96rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .btn-secondary:hover { background: #eef4f0; }
+
+  .hero-card-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(27, 67, 50, .06);
+  }
+  .box-title {
+    margin: 0 0 12px;
+    font-size: .88rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--forest);
+  }
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .category-tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #dfe6e1;
+    border-radius: 8px;
+    background: var(--pale);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .category-tile:hover { border-color: var(--green); }
+  .category-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e9efeb;
+  }
+  .category-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .category-tile span {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: .84rem;
+    line-height: 1.25;
+    color: var(--forest);
+  }
+
+  /* STEPS */
+  .steps-bar {
+    background: #fff;
+    border-bottom: 1px solid #e3ebe6;
+    padding: 20px 24px;
+  }
+  .steps-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e2ebe5;
+    border-radius: 9px;
+    background: #f9fbf9;
+  }
+  .step-num {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 999px;
+    background: var(--forest);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+  .step-item strong { display: block; font-size: .95rem; color: var(--forest); }
+  .step-item p { margin: 2px 0 0; font-size: .84rem; color: var(--muted); }
+
+  /* CATALOG */
+  .catalog-section {
+    padding: 40px 24px 52px;
+    background: var(--pale);
+  }
+  .section-heading, .product-section {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .section-heading {
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .eyebrow {
+    margin: 0 0 6px;
+    color: var(--green);
+    font-size: .84rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
   h2 { color: var(--forest); line-height: 1.25; }
-  .section-heading h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.2rem); }
-  .section-heading > p:last-child { margin: 10px auto 0; max-width: 700px; color: var(--muted); }
-  .product-section { padding: 28px 0 20px; scroll-margin-top: 145px; }
-  .category-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #dfe5e1; }
-  .category-heading h2 { margin: 0; font-size: clamp(1.4rem, 2vw, 1.8rem); }
-  .category-heading p { max-width: 720px; margin: 7px 0 0; color: var(--muted); }
-  .starting-price { flex: 0 0 auto; padding: 7px 12px; border-radius: 5px; background: #e4eee8; color: var(--forest); font-weight: 700; }
-  .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  .product-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d5ded8; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .05); transition: box-shadow .15s ease, border-color .15s ease; }
-  .product-card:hover { border-color: #9cb8a7; box-shadow: 0 6px 18px rgba(27, 67, 50, .1); }
-  .product-media { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #edf1ee; border-bottom: 1px solid #e7ece9; }
-  .product-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-  .product-badge { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 4px; background: rgba(27, 67, 50, .92); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .02em; }
-  .product-info { flex: 1; display: flex; flex-direction: column; padding: 12px 14px 14px; }
-  .product-cat-label { margin: 0 0 3px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--green); }
-  .product-info h3 { margin: 0; color: #1a221d; font-size: .95rem; font-weight: 700; line-height: 1.38; min-height: 2.76em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .product-price { margin: 6px 0 6px; color: #b91c1c; font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; }
-  .product-meta { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .76rem; color: #435249; }
-  .meta-pill { padding: 2px 7px; border-radius: 4px; background: #e8f5ee; color: #155737; font-weight: 700; }
+  .section-heading h2 { margin: 0; font-size: clamp(1.55rem, 2.8vw, 2.1rem); }
+  .section-heading > p:last-child { margin: 8px auto 0; max-width: 680px; color: var(--muted); }
+
+  .product-section {
+    padding: 26px 0 18px;
+    scroll-margin-top: 136px;
+  }
+  .category-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #d9e3dd;
+  }
+  .category-heading h2 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.65rem); }
+  .category-heading p { max-width: 720px; margin: 5px 0 0; color: var(--muted); font-size: .95rem; }
+  .starting-price {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #dff0e5;
+    color: var(--forest);
+    font-size: .9rem;
+    font-weight: 800;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #d5ded8;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    transition: box-shadow .15s ease, border-color .15s ease;
+  }
+  .product-card:hover {
+    border-color: #9bb7a6;
+    box-shadow: 0 6px 18px rgba(27, 67, 50, .1);
+  }
+  .product-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #edf1ee;
+    border-bottom: 1px solid #e7ece9;
+  }
+  .product-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .product-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(27, 67, 50, .92);
+    color: #fff;
+    font-size: .74rem;
+    font-weight: 700;
+  }
+  .product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px 14px;
+  }
+  .product-cat-label {
+    margin: 0 0 3px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--green);
+  }
+  .product-info h3 {
+    margin: 0;
+    color: #1a221d;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.38;
+    min-height: 2.76em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-price {
+    margin: 7px 0 6px;
+    color: #b91c1c;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .product-meta {
+    margin: 0 0 11px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: .76rem;
+    color: #435249;
+  }
+  .meta-pill {
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #e8f5ee;
+    color: #155737;
+    font-weight: 700;
+  }
   .meta-time { color: #526058; font-weight: 600; }
   .product-actions { margin-top: auto; }
+  .order-button {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: var(--whatsapp);
+    color: #0b2215;
+    font-size: .92rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+  }
+  .order-button:hover { background: var(--whatsapp-hover); }
   .product-detail { margin-top: 8px; }
-  .product-detail summary { min-height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #d2ddd6; border-radius: 6px; background: #f7faf8; color: var(--forest); cursor: pointer; font-size: .88rem; font-weight: 700; list-style: none; }
+  .product-detail summary {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d2ddd6;
+    border-radius: 6px;
+    background: #f7faf8;
+    color: var(--forest);
+    cursor: pointer;
+    font-size: .86rem;
+    font-weight: 700;
+    list-style: none;
+  }
   .product-detail summary::-webkit-details-marker { display: none; }
-  .product-detail summary::after { content: "+"; margin-left: 6px; font-size: 1.05rem; }
+  .product-detail summary::after { content: "+"; margin-left: 6px; font-size: 1rem; }
   .product-detail[open] summary::after { content: "−"; }
-  .detail-copy { margin-top: 8px; padding: 10px 12px; border: 1px solid #d9e1dc; border-radius: 6px; background: #fafcfb; color: var(--ink); font-size: .86rem; line-height: 1.5; }
+  .detail-copy {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid #d9e1dc;
+    border-radius: 6px;
+    background: #fafcfb;
+    font-size: .84rem;
+    line-height: 1.5;
+  }
   .detail-copy p { margin: 0 0 6px; }
   .detail-copy p:last-child { margin-bottom: 0; }
-  .order-button { width: 100%; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 9px 12px; border-radius: 6px; background: var(--whatsapp); color: #0c2317; font-size: .94rem; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; }
-  .order-button:hover { background: #1ec35b; }
-  .seo-articles { padding: 48px 24px 54px; background: #fff; border-top: 1px solid #e5ebe7; }
-  .seo-heading, .article-grid { max-width: 1152px; margin: auto; }
-  .seo-heading { margin-bottom: 18px; }
-  .seo-heading h2 { margin: 0; font-size: 1.8rem; }
-  .article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-  .article-grid h3 { margin: 0 0 8px; color: var(--forest); font-size: 1.2rem; }
-  .article-grid p { margin: 0 0 12px; color: #333c36; }
-  .site-footer { background: var(--forest); color: #fff; padding-bottom: 72px; }
-  .footer-grid { max-width: 1200px; margin: auto; padding: 42px 24px 32px; display: grid; grid-template-columns: 1.25fr 1fr 1fr .8fr; gap: 28px; }
-  .footer-grid h2 { margin: 0 0 12px; color: #fff; font-size: 1.15rem; }
-  .footer-grid p { margin: 8px 0; color: #edf3ef; }
+
+  /* SEO ARTICLES */
+  .seo-articles {
+    padding: 44px 24px 50px;
+    background: #fff;
+    border-top: 1px solid #e5ebe7;
+  }
+  .seo-heading, .article-grid { max-width: 1180px; margin: auto; }
+  .seo-heading { margin-bottom: 16px; }
+  .seo-heading h2 { margin: 0; font-size: 1.65rem; }
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .article-grid h3 { margin: 0 0 8px; color: var(--forest); font-size: 1.12rem; }
+  .article-grid p { margin: 0 0 10px; color: #333c36; font-size: .95rem; }
+
+  /* FOOTER */
+  .site-footer {
+    background: var(--forest);
+    color: #fff;
+    padding-bottom: 72px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 24px 30px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr .85fr;
+    gap: 28px;
+  }
+  .footer-grid h2 { margin: 0 0 10px; color: #fff; font-size: 1.1rem; }
+  .footer-grid p { margin: 6px 0; color: #edf3ef; font-size: .92rem; }
   .footer-brand { margin-bottom: 12px; }
-  .footer-brand img { width: 56px; height: 56px; }
-  .footer-brand span { display: grid; line-height: 1.35; }
+  .footer-brand span { display: grid; line-height: 1.3; }
   .footer-brand strong { font-size: 1rem; }
-  .footer-brand small { margin-top: 3px; color: #e3ebe6; font-size: .88rem; }
+  .footer-brand small { margin-top: 3px; color: #dce7e0; font-size: .84rem; }
   .floragate-link, .footer-phone { color: #fff; font-weight: 700; text-underline-offset: 3px; }
-  .copyright { padding: 15px 20px; border-top: 1px solid #ffffff36; color: #edf3ef; font-size: .9rem; text-align: center; }
-  .floating-whatsapp { position: fixed; right: 18px; bottom: 18px; z-index: 30; min-height: 54px; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border: 2px solid #fff; border-radius: 999px; background: var(--whatsapp); color: #10251a; box-shadow: 0 3px 14px #0004; font-weight: 800; text-decoration: none; }
-  .floating-whatsapp svg { width: 25px; height: 25px; fill: currentColor; flex: 0 0 auto; }
+  .copyright {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .2);
+    color: #edf3ef;
+    font-size: .88rem;
+    text-align: center;
+  }
+
+  .floating-whatsapp {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 40;
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: var(--whatsapp);
+    color: #0b2215;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    font-weight: 800;
+    font-size: .92rem;
+    text-decoration: none;
+  }
+  .floating-whatsapp svg { width: 22px; height: 22px; fill: currentColor; flex: 0 0 auto; }
   a:focus-visible, summary:focus-visible { outline: 3px solid #f4c95d; outline-offset: 3px; }
 
-  @media (max-width: 900px) {
-    .main-nav { justify-content: flex-start; gap: 8px; }
-    .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 960px) {
+    .hero-banner { grid-template-columns: 1fr; }
+    .category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .steps-inner { grid-template-columns: 1fr; gap: 10px; }
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 560px) {
-    :root { font-size: 16px; }
-    html { scroll-padding-top: 135px; }
-    .header-main { min-height: 70px; padding: 8px 12px; gap: 8px; }
+
+  @media (max-width: 600px) {
+    html { scroll-padding-top: 125px; }
+    .top-promo { font-size: .74rem; padding: 6px 10px; }
+    .header-main { padding: 8px 12px; gap: 8px; }
     .brand { gap: 8px; }
-    .brand img { width: 46px; height: 46px; }
-    .brand-copy strong { max-width: 190px; font-size: .95rem; line-height: 1.2; }
-    .brand-copy span { font-size: .8rem; }
-    .header-whatsapp { min-height: 44px; padding: 8px 11px; font-size: .85rem; white-space: nowrap; }
-    .main-nav { min-height: 44px; gap: 6px; padding: 5px 12px; }
-    .main-nav a { padding: 6px 10px; font-size: .88rem; }
-    .hero { padding: 28px 14px 28px; }
-    .hero-copy { margin-bottom: 22px; }
-    h1 { font-size: 1.85rem; }
-    .hero-subtitle { font-size: 1rem; line-height: 1.5; }
-    .hero-subtitle span { white-space: nowrap; }
-    .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .category-tile:last-child { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
-    .category-tile span { min-height: 50px; padding: 9px 6px; font-size: .92rem; line-height: 1.3; }
-    .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; font-size: .82rem; }
-    .catalog-section { padding: 32px 12px 38px; }
-    .section-heading { margin-bottom: 20px; }
-    .product-section { padding-top: 22px; }
-    .category-heading { align-items: start; flex-direction: column; gap: 8px; }
-    .starting-price { font-size: .92rem; }
+    .brand img { width: 44px; height: 44px; }
+    .brand-copy strong { font-size: .94rem; }
+    .brand-copy span { font-size: .76rem; }
+    .header-phone { display: none; }
+    .header-whatsapp { min-height: 40px; padding: 8px 12px; font-size: .82rem; }
+    .main-nav { justify-content: flex-start; gap: 6px; padding: 6px 12px; }
+    .main-nav a { padding: 5px 10px; font-size: .84rem; }
+    .hero-inner { padding: 20px 14px 24px; }
+    h1 { font-size: 1.55rem; }
+    .hero-lead { font-size: .94rem; }
+    .hero-points { font-size: .9rem; }
+    .hero-buttons { flex-direction: column; }
+    .btn-primary, .btn-secondary { width: 100%; }
+    .hero-card-box { padding: 12px; }
+    .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .category-tile:last-child { grid-column: 1 / -1; width: calc(50% - 4px); justify-self: center; }
+    .category-tile span { font-size: .82rem; padding: 7px 6px; }
+    .steps-bar { padding: 16px 14px; }
+    .catalog-section { padding: 28px 12px 34px; }
+    .category-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
     .product-grid { gap: 10px; }
     .product-badge { left: 7px; top: 7px; padding: 3px 7px; font-size: .68rem; }
     .product-info { padding: 10px; }
-    .product-cat-label { font-size: .68rem; }
-    .product-info h3 { font-size: .88rem; line-height: 1.38; min-height: 2.76em; }
-    .product-price { margin: 6px 0; font-size: 1.05rem; }
-    .product-meta { margin-bottom: 10px; font-size: .72rem; gap: 4px; }
-    .order-button { min-height: 42px; font-size: .84rem; padding: 7px 8px; }
-    .product-detail summary { min-height: 38px; font-size: .82rem; }
-    .detail-copy { font-size: .82rem; padding: 8px 10px; }
-    .seo-articles { padding: 34px 16px 42px; }
+    .product-cat-label { font-size: .66rem; }
+    .product-info h3 { font-size: .86rem; }
+    .product-price { font-size: 1.02rem; }
+    .product-meta { font-size: .7rem; margin-bottom: 9px; }
+    .order-button { min-height: 40px; font-size: .82rem; padding: 7px 8px; }
+    .product-detail summary { min-height: 36px; font-size: .8rem; }
+    .seo-articles { padding: 30px 14px 36px; }
     .article-grid { grid-template-columns: 1fr; gap: 14px; }
-    .footer-grid { grid-template-columns: 1fr; gap: 20px; padding: 32px 18px 26px; }
-    .floating-whatsapp { right: 10px; bottom: 10px; min-height: 50px; max-width: calc(100vw - 20px); padding: 9px 12px; font-size: .88rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 18px; padding: 30px 16px 24px; }
+    .floating-whatsapp { right: 10px; bottom: 10px; min-height: 46px; padding: 8px 13px; font-size: .84rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
