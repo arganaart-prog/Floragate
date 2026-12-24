@@ -1130,7 +1130,8 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     .main-nav { justify-content: flex-start; gap: 6px; padding: 5px 10px; }
     .main-nav a { padding: 4px 9px; font-size: .8rem; }
 
-    .hero-inner { padding: 14px 12px 16px; gap: 10px; }
+    .hero-inner { padding: 14px 10px 16px; gap: 10px; }
+    .hero-top { padding: 0 6px; }
     .hero-tag { font-size: .68rem; padding: 4px 10px; }
     h1 { margin: 8px 0 6px; font-size: 1.35rem; line-height: 1.2; }
     .hero-lead { font-size: .84rem; margin-bottom: 4px; }
@@ -1138,42 +1139,27 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     .lead-mobile { display: inline; }
     .hero-buttons { display: none; }
 
-    /* MOBILE CATEGORY GRID: TANPA BOX LUAR YANG MENGIKUTI ATAS, RATA TENGAH DENGAN AKSEN KANAN-KIRI */
+    /* MOBILE CATEGORY GRID: TETAP 1 BOX & SEJAJAR DENGAN BATAS KANAN-KIRI PRODUK DI BAWAH */
     .hero-card-box {
-      padding: 4px 0 0;
-      border: none;
-      background: transparent;
-      box-shadow: none;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, .06);
     }
     .box-title { font-size: .76rem; margin-bottom: 8px; text-align: center; }
     .category-grid {
-      position: relative;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
     }
-    .category-grid::before,
-    .category-grid::after {
-      content: "";
-      position: absolute;
-      bottom: 22px;
-      width: calc((100% - ((100% - 16px) / 3) * 2 - 24px) / 2);
-      height: 36px;
-      border-top: 2px dashed #b9d2c2;
-      border-bottom: 2px dashed #b9d2c2;
-      opacity: .75;
-      pointer-events: none;
-    }
-    .category-grid::before { left: 2px; border-radius: 6px 0 0 6px; }
-    .category-grid::after { right: 2px; border-radius: 0 6px 6px 0; }
     .category-tile {
       flex: 0 0 calc((100% - 16px) / 3);
       padding: 4px;
       border-radius: 8px;
-      background: #fff;
+      background: var(--ivory);
       border: 1px solid #d5e0d9;
-      box-shadow: 0 2px 6px rgba(27, 67, 50, .06);
     }
     .category-thumb { border-radius: 5px; }
     .category-tile span { font-size: .72rem; padding: 6px 2px 2px; }
