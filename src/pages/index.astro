@@ -35,7 +35,7 @@ const categories = [
 ] as const;
 
 const phoneLabel = '0815-8842-097';
-const productCountPerCategory = 4;
+const productCountPerCategory = 8;
 
 const catalog = categories.map((category) => {
   const selected = PRODUCTS.filter((product) => product.categorySlug === category.slug)
@@ -750,7 +750,7 @@ const description = 'Karangan Bunga Papan Malang 24 Jam di Toko Bunga Murah Mala
     background: var(--pale);
   }
   .product-section {
-    max-width: 1180px;
+    max-width: 1380px;
     margin: 0 auto;
     padding: 18px 0 18px;
     scroll-margin-top: 118px;
@@ -794,8 +794,8 @@ const description = 'Karangan Bunga Papan Malang 24 Jam di Toko Bunga Murah Mala
 
   .product-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
     align-items: stretch;
   }
   .product-card {
@@ -844,14 +844,14 @@ const description = 'Karangan Bunga Papan Malang 24 Jam di Toko Bunga Murah Mala
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 11px 12px 12px;
+    padding: 9px 9px 10px;
   }
   .product-info h3 {
     margin: 0;
     color: #212529;
-    font-size: .9rem;
+    font-size: .78rem;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.32;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -862,45 +862,45 @@ const description = 'Karangan Bunga Papan Malang 24 Jam di Toko Bunga Murah Mala
   .product-price {
     margin: 4px 0 2px;
     color: #c81e1e;
-    font-size: 1.05rem;
+    font-size: .92rem;
     font-weight: 800;
   }
   .product-store-meta {
-    margin: 0 0 10px;
-    font-size: .74rem;
+    margin: 0 0 8px;
+    font-size: .68rem;
     color: #647068;
   }
   .product-actions {
     margin-top: auto;
     display: grid;
-    grid-template-columns: .72fr 1.28fr;
-    gap: 7px;
+    grid-template-columns: 1fr;
+    gap: 5px;
   }
   .detail-link-btn {
-    min-height: 36px;
+    min-height: 30px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 8px;
+    padding: 4px 6px;
     border: 1px solid var(--forest);
     border-radius: 5px;
     background: #fff;
     color: var(--forest);
-    font-size: .82rem;
+    font-size: .74rem;
     font-weight: 700;
     text-decoration: none;
   }
   .detail-link-btn:hover { background: #f1f6f3; }
   .order-button {
-    min-height: 36px;
+    min-height: 32px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 10px;
+    padding: 4px 6px;
     border-radius: 5px;
     background: var(--whatsapp);
     color: #0b2215;
-    font-size: .82rem;
+    font-size: .74rem;
     font-weight: 800;
     text-align: center;
     text-decoration: none;
@@ -1076,6 +1076,10 @@ const description = 'Karangan Bunga Papan Malang 24 Jam di Toko Bunga Murah Mala
   .floating-whatsapp:hover { background: var(--whatsapp-hover); }
   .floating-whatsapp svg { width: 28px; height: 28px; fill: currentColor; display: block; }
   a:focus-visible { outline: 3px solid #f4c95d; outline-offset: 3px; }
+
+  @media (max-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  }
 
   @media (max-width: 1120px) {
     .hero-side, .guarantee-photo { display: none; }
