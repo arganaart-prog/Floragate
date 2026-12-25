@@ -2,7 +2,7 @@
 import storeLogo from '../../Hijau Tua di Latar Putih Untuk Header  Website.webp';
 import { PRODUCTS } from '../data/products';
 import { WHATSAPP_NUMBER } from '../data/constants';
-import { getProduct2Path, getShowcaseImage } from '../utils/showcaseImage';
+import { getShowcaseImage } from '../utils/showcaseImage';
 
 const categories = [
   {
@@ -31,24 +31,6 @@ const categories = [
     priceFrom: 'Rp 450.000-an',
     image: '/images/kategori/congratulations.webp',
     intro: 'Pilihan papan ucapan selamat untuk pembukaan usaha, acara, dan pencapaian.'
-  },
-  {
-    slug: 'standing-flower-malang',
-    id: 'standing-flower',
-    name: 'Standing Flower',
-    shortName: 'Standing Flower',
-    priceFrom: '',
-    image: '/images/kategori/standing-flower.webp',
-    intro: 'Rangkaian berdiri untuk resepsi, lobi, perayaan, dan rumah duka.'
-  },
-  {
-    slug: 'tanbulampot-malang',
-    id: 'tabulampot',
-    name: 'Tabulampot',
-    shortName: 'Tabulampot',
-    priceFrom: '',
-    image: '/images/kategori/tanbulampot.webp',
-    intro: 'Tanaman buah dalam pot sebagai hadiah ucapan yang dapat terus dirawat.'
   }
 ] as const;
 
@@ -56,25 +38,16 @@ const phoneLabel = '0815-8842-097';
 const productCountPerCategory = 4;
 
 const catalog = categories.map((category) => {
-  const allInCategory = PRODUCTS.filter((product) => product.categorySlug === category.slug);
-  const withProduct2 = allInCategory.filter((p) => getProduct2Path(p) !== null);
-  const withoutProduct2 = allInCategory.filter((p) => getProduct2Path(p) === null);
-  const selected = [...withProduct2, ...withoutProduct2]
+  const selected = PRODUCTS.filter((product) => product.categorySlug === category.slug)
     .slice(0, productCountPerCategory)
     .map((p) => ({
       ...p,
       showcaseImage: getShowcaseImage(p),
     }));
 
-  const preferredThumb =
-    category.id === 'duka-cita'
-      ? selected[1]?.showcaseImage || selected[0]?.showcaseImage
-      : selected[0]?.showcaseImage;
-
   return {
     ...category,
-    image: preferredThumb || category.image,
-    isArch: category.slug === 'standing-flower-malang' || category.slug === 'tanbulampot-malang',
+    image: selected[0]?.showcaseImage || category.image,
     products: selected,
   };
 });
@@ -98,7 +71,7 @@ const schema = {
 };
 
 const title = 'Karangan Bunga Malang 24 Jam | Toko Bunga Murah Malang';
-const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Part of Floragate). Pesan bunga papan wedding, duka cita, congratulations, standing flower, dan tabulampot gratis ongkir Kota Malang.';
+const description = 'Karangan Bunga Papan Malang 24 Jam di Toko Bunga Murah Malang (Part of Floragate). Pesan bunga papan wedding, duka cita, dan congratulations gratis ongkir Kota Malang.';
 ---
 
 <!doctype html>
@@ -159,7 +132,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
         </div>
 
         <div class="hero-side hero-side-right" aria-hidden="true">
-          <img src={catalog[3].image} alt="" width="240" height="300" loading="eager" decoding="async" />
+          <img src={catalog[2].image} alt="" width="240" height="300" loading="eager" decoding="async" />
         </div>
 
         <div class="hero-inner">
@@ -168,10 +141,10 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
             <h1>Karangan Bunga &amp; Papan Bunga Malang Sameday Delivery</h1>
             <p class="hero-lead">
               <span class="lead-desktop">
-                Pesan bunga papan Wedding, Duka Cita, Congratulations, Standing Flower, hingga Tabulampot langsung lewat WhatsApp. Gratis ongkir Kota Malang &amp; difoto sebelum dikirim.
+                Pesan bunga papan Wedding, Duka Cita, dan Congratulations langsung lewat WhatsApp. Gratis ongkir Kota Malang &amp; difoto sebelum dikirim.
               </span>
               <span class="lead-mobile">
-                Pesan cepat via WhatsApp &bull; Gratis ongkir Kota Malang.
+                Pesan bunga papan cepat via WhatsApp &bull; Gratis ongkir Kota Malang.
               </span>
             </p>
             <div class="hero-buttons">
@@ -189,47 +162,16 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
           </div>
 
           <div class="hero-card-box">
-            <div class="cat-top-shell">
-              <p class="box-title">Pilih Kategori Produk</p>
-              <div class="category-grid" aria-label="Pilih kategori produk">
-                <div class="cat-row-top">
-                  {catalog.slice(0, 3).map((category, index) => (
-                    <a class="category-tile" href={`/kategori/${category.slug}/`}>
-                      <div class="category-thumb">
-                        <img src={category.image} alt={category.name} width="400" height="400" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                      </div>
-                      <span>{category.shortName}</span>
-                    </a>
-                  ))}
-                </div>
-                <div class="cat-row-bottom-desktop">
-                  {catalog.slice(3, 5).map((category) => (
-                    <a class="category-tile" href={`/kategori/${category.slug}/`}>
-                      <div class="category-thumb">
-                        <img src={category.image} alt={category.name} width="400" height="400" loading="lazy" decoding="async" />
-                      </div>
-                      <span>{category.shortName}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div class="cat-bottom-wrap">
-              <div class="cat-side-lines cat-side-left" aria-hidden="true"></div>
-
-              <div class="cat-row-bottom" aria-label="Kategori lanjutan">
-                {catalog.slice(3, 5).map((category) => (
-                  <a class="category-tile" href={`/kategori/${category.slug}/`}>
-                    <div class="category-thumb">
-                      <img src={category.image} alt={category.name} width="400" height="400" loading="lazy" decoding="async" />
-                    </div>
-                    <span>{category.shortName}</span>
-                  </a>
-                ))}
-              </div>
-
-              <div class="cat-side-lines cat-side-right" aria-hidden="true"></div>
+            <p class="box-title">Pilih Kategori Bunga Papan</p>
+            <div class="category-grid" aria-label="Pilih kategori produk">
+              {catalog.map((category, index) => (
+                <a class="category-tile" href={`/kategori/${category.slug}/`}>
+                  <div class="category-thumb">
+                    <img src={category.image} alt={category.name} width="400" height="400" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+                  </div>
+                  <span>{category.shortName}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -285,7 +227,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
                 const productName = product.name.replace(' Malang', '');
                 const productUrl = `/produk/${product.slug}/`;
                 return (
-                  <article class={`product-card ${category.isArch ? 'is-arch' : ''}`}>
+                  <article class="product-card">
                     <a class="product-media" href={productUrl} aria-label={`Lihat detail ${productName}`}>
                       <img
                         class="product-image"
@@ -326,10 +268,10 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
       <!-- BANNER JAMINAN PELAYANAN (FOTO ASLI HALUS, BUKAN KARTUN) -->
       <section class="guarantee-banner" aria-label="Jaminan pelayanan">
         <div class="guarantee-photo guarantee-photo-left" aria-hidden="true">
-          <img src={catalog[2].image} alt="" width="180" height="180" loading="lazy" decoding="async" />
+          <img src={catalog[1].image} alt="" width="180" height="180" loading="lazy" decoding="async" />
         </div>
         <div class="guarantee-photo guarantee-photo-right" aria-hidden="true">
-          <img src={catalog[4].image} alt="" width="180" height="180" loading="lazy" decoding="async" />
+          <img src={catalog[2].image} alt="" width="180" height="180" loading="lazy" decoding="async" />
         </div>
         <div class="guarantee-inner">
           <p class="guarantee-quote">
@@ -353,7 +295,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
               <a href="/" class="seo-kw-link">Toko Bunga Murah Malang</a> (Part of Floragate) yang melayani pengiriman cepat ke Kota Malang, Kota Batu, dan Kabupaten Malang. Seluruh proses pemilihan model, penulisan ucapan, hingga konfirmasi foto hasil jadi dilakukan langsung melalui WhatsApp atau telepon di <strong>{phoneLabel}</strong>.
             </p>
             <p>
-              Kami berfokus menyediakan lima produk unggulan yang paling banyak dibutuhkan masyarakat maupun perusahaan: <a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">bunga papan wedding Malang</a>, <a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">bunga papan duka cita Malang</a>, <a href="/kategori/bunga-papan-congratulations-malang/" class="seo-kw-link">bunga papan congratulations Malang</a>, <a href="/kategori/standing-flower-malang/" class="seo-kw-link">standing flower Malang</a>, dan <a href="/kategori/tanbulampot-malang/" class="seo-kw-link">tabulampot pohon ucapan</a>.
+              Kami berfokus menyediakan tiga kategori bunga papan yang paling banyak dibutuhkan masyarakat maupun perusahaan: <a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">bunga papan wedding Malang</a>, <a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">bunga papan duka cita Malang</a>, dan <a href="/kategori/bunga-papan-congratulations-malang/" class="seo-kw-link">bunga papan congratulations Malang</a>.
             </p>
 
             <h3>Ukuran Standar Bunga Papan Malang yang Tersedia</h3>
@@ -379,7 +321,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
             </p>
             <ul>
               <li><strong>Bunga Aster &amp; Krisan (Seruni):</strong> Menjadi bunga utama pada <a href="/" class="seo-kw-link">bunga papan Malang</a> karena kelopaknya tebal, warnanya cerah (kuning, putih, oranye, ungu, merah), dan kuat bertahan di luar ruangan.</li>
-              <li><strong>Mawar Lokal Batu &amp; Baby Rose:</strong> Mawar dan <em>baby rose</em> (mawar floribunda berkelopak banyak dalam satu tangkai) memberi aroma harum lembut serta tampilan mewah pada <a href="/kategori/standing-flower-malang/" class="seo-kw-link">standing flower</a> dan papan kelas premium.</li>
+              <li><strong>Mawar Lokal Batu &amp; Baby Rose:</strong> Mawar dan <em>baby rose</em> (mawar floribunda berkelopak banyak dalam satu tangkai) memberi aroma harum lembut serta tampilan mewah pada bunga papan kelas premium.</li>
               <li><strong>Bunga Lili Casablanca &amp; Anggrek:</strong> Dipilih untuk rangkaian indoor dan tamu kehormatan karena kelopaknya besar, anggun, dan melambangkan ketulusan.</li>
               <li><strong>Gerbera (Herbras), Pikok, &amp; Daun Pakis/Ruskus:</strong> Berfungsi memperkaya tekstur, memberi kontras warna segar, dan menjaga rangkaian tetap rimbun serta simetris.</li>
             </ul>
@@ -392,8 +334,6 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
               <li><strong>Acara Pernikahan (<a href="/kategori/bunga-papan-wedding-malang/" class="seo-kw-link">Bunga Papan Wedding</a>):</strong> Menggunakan perpaduan merah, pink pastel, oranye cerah, dan putih yang melambangkan cinta, kebahagiaan, serta doa restu bagi kedua mempelai.</li>
               <li><strong>Belasungkawa (<a href="/kategori/bunga-papan-duka-cita-malang/" class="seo-kw-link">Bunga Papan Duka Cita</a>):</strong> Memakai warna teduh seperti putih, kuning lembut, biru muda, dan ungu sebagai simbol ketenangan, simpati mendalam, dan penghormatan terakhir.</li>
               <li><strong>Peresmian &amp; Prestasi (<a href="/kategori/bunga-papan-congratulations-malang/" class="seo-kw-link">Bunga Papan Congratulations</a>):</strong> Didominasi warna tegas seperti merah, emas, dan biru agar identitas pengirim mudah terbaca sekaligus mencerminkan optimisme serta kesuksesan.</li>
-              <li><strong>Ruang Indoor &amp; Lobi (<a href="/kategori/standing-flower-malang/" class="seo-kw-link">Standing Flower Malang</a>):</strong> Dipilih ketika papan besar tidak memungkinkan masuk ke dalam gedung hotel, gereja, masjid, atau ruang VVIP rumah duka.</li>
-              <li><strong>Hadiah Hidup Berkelanjutan (<a href="/kategori/tanbulampot-malang/" class="seo-kw-link">Tabulampot Malang</a>):</strong> Tanaman buah dalam pot dipilih oleh banyak instansi karena tidak layu dalam beberapa hari, ramah lingkungan, dan bisa terus dirawat hingga berbuah.</li>
             </ul>
           </article>
         </div>
@@ -408,7 +348,7 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
             <img src={storeLogo.src} alt="Logo Toko Bunga Murah Malang" width="56" height="56" loading="lazy" decoding="async" />
             <span><strong>Toko Bunga Murah Malang</strong><small>Part of Floragate</small></span>
           </a>
-          <p>Toko bunga online 24 jam di Malang Raya untuk pemesanan karangan bunga papan, standing flower, dan tabulampot dengan pengiriman cepat serta foto bukti kirim.</p>
+          <p>Toko bunga papan online 24 jam di Malang Raya dengan pengiriman cepat serta foto bukti kirim sebelum berangkat.</p>
           <a class="floragate-link" href="https://floragate.id" target="_blank" rel="noopener noreferrer">Kunjungi Toko Utama: floragate.id &rarr;</a>
         </section>
 
@@ -724,19 +664,9 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     letter-spacing: .04em;
     color: var(--forest);
   }
-  .cat-top-shell,
-  .cat-row-top,
-  .cat-row-bottom-desktop {
-    display: contents;
-  }
-  .cat-row-bottom,
-  .cat-bottom-wrap,
-  .cat-side-lines {
-    display: none;
-  }
   .category-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
   .category-tile {
@@ -1179,71 +1109,18 @@ const description = 'Karangan Bunga Malang 24 Jam di Toko Bunga Murah Malang (Pa
     .lead-mobile { display: inline; }
     .hero-buttons { display: none; }
 
-    /* MOBILE CATEGORY GRID: BOX LUAR MENTOK KANAN-KIRI DENGAN GARIS ATAS-BAWAH + BOX T PUTIH DI DEPAN */
     .hero-card-box {
-      width: calc(100% + 20px);
-      margin: 0 -10px;
-      padding: 12px 10px 14px;
-      border-top: 2px solid #b5cfc0;
-      border-bottom: 2px solid #b5cfc0;
-      border-left: none;
-      border-right: none;
-      border-radius: 0;
-      background: linear-gradient(180deg, #dcebe1 0%, #e9f2ec 100%);
-      box-shadow: none;
-    }
-    .cat-top-shell {
-      display: block;
-      background: #fff;
-      border: 1px solid #c3d8cb;
-      border-radius: 10px;
       padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
       box-shadow: 0 2px 8px rgba(27, 67, 50, .06);
     }
     .box-title { font-size: .76rem; margin-bottom: 8px; text-align: center; }
     .category-grid {
-      display: block;
-    }
-    .cat-row-top {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-    }
-    .cat-row-bottom-desktop {
-      display: none;
-    }
-    .cat-bottom-wrap {
-      display: block;
-      position: relative;
-    }
-    .cat-side-lines {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: calc((100% - (((100% - 36px) / 3) * 2 + 28px)) / 2 - 8px);
-      height: 36px;
-      display: block;
-      border-top: 2px dashed #9fc0ad;
-      border-bottom: 2px dashed #9fc0ad;
-      opacity: .85;
-      pointer-events: none;
-    }
-    .cat-side-left { left: 2px; border-radius: 6px 0 0 6px; }
-    .cat-side-right { right: 2px; border-radius: 0 6px 6px 0; }
-    .cat-row-bottom {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      width: calc(((100% - 36px) / 3) * 2 + 28px);
-      margin: -1px auto 0;
-      padding: 2px 10px 10px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      box-shadow: 0 4px 10px rgba(27, 67, 50, .05);
     }
     .category-tile {
       padding: 4px;

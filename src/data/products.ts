@@ -98,7 +98,7 @@ const RAW_CATEGORIES: Category[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [
+const ALL_PRODUCTS: Product[] = [
   // Bunga Papan Duka Cita
   {
     id: "BP-DC-03",
@@ -1178,6 +1178,10 @@ export const PRODUCTS: Product[] = [
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   }
 ];
+
+export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) =>
+  p.categorySlug.startsWith("bunga-papan-")
+);
 
 export const CATEGORIES: Category[] = RAW_CATEGORIES.filter(cat =>
   PRODUCTS.some(p => p.categorySlug === cat.slug)

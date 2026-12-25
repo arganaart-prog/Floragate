@@ -19,14 +19,11 @@ export async function getStaticPaths() {
 
 const { category, products } = Astro.props;
 const phoneLabel = '0815-8842-097';
-const isArch = category.slug === 'standing-flower-malang' || category.slug === 'tanbulampot-malang';
 
 const navCategories = [
   { slug: 'bunga-papan-wedding-malang', shortName: 'Wedding', name: 'Bunga Papan Wedding' },
   { slug: 'bunga-papan-duka-cita-malang', shortName: 'Duka Cita', name: 'Bunga Papan Duka Cita' },
   { slug: 'bunga-papan-congratulations-malang', shortName: 'Congratulations', name: 'Bunga Papan Congratulations' },
-  { slug: 'standing-flower-malang', shortName: 'Standing Flower', name: 'Standing Flower' },
-  { slug: 'tanbulampot-malang', shortName: 'Tabulampot', name: 'Tabulampot' },
 ];
 
 const seoCopyBySlug: Record<string, { leftTitle: string; leftHtml: string[]; rightTitle: string; rightHtml: string[] }> = {
@@ -199,7 +196,7 @@ const customCategorySchema = {
             const productName = product.name.replace(' Malang', '');
             const productUrl = `/produk/${product.slug}/`;
             return (
-              <article class={`product-card ${isArch ? 'is-arch' : ''}`}>
+              <article class="product-card">
                 <a class="product-media" href={productUrl} aria-label={`Lihat detail ${productName}`}>
                   <img
                     class="product-image"
@@ -238,10 +235,10 @@ const customCategorySchema = {
       <!-- BANNER JAMINAN PELAYANAN (FOTO ASLI HALUS) -->
       <section class="guarantee-banner" aria-label="Jaminan pelayanan">
         <div class="guarantee-photo guarantee-photo-left" aria-hidden="true">
-          <img src="/images/kategori/congratulations.webp" alt="" width="180" height="180" loading="lazy" decoding="async" />
+          <img src="/images/kategori/wedding.webp" alt="" width="180" height="180" loading="lazy" decoding="async" />
         </div>
         <div class="guarantee-photo guarantee-photo-right" aria-hidden="true">
-          <img src="/images/kategori/tanbulampot.webp" alt="" width="180" height="180" loading="lazy" decoding="async" />
+          <img src="/images/kategori/congratulations.webp" alt="" width="180" height="180" loading="lazy" decoding="async" />
         </div>
         <div class="guarantee-inner">
           <p class="guarantee-quote">
@@ -277,7 +274,7 @@ const customCategorySchema = {
             <img src={storeLogo.src} alt="Logo Toko Bunga Murah Malang" width="56" height="56" loading="lazy" decoding="async" />
             <span><strong>Toko Bunga Murah Malang</strong><small>Part of Floragate</small></span>
           </a>
-          <p>Toko bunga online 24 jam di Malang Raya untuk pemesanan karangan bunga papan, standing flower, dan tabulampot dengan pengiriman cepat serta foto bukti kirim.</p>
+          <p>Toko bunga papan online 24 jam di Malang Raya dengan pengiriman cepat serta foto bukti kirim sebelum berangkat.</p>
           <a class="floragate-link" href="https://floragate.id" target="_blank" rel="noopener noreferrer">Kunjungi Toko Utama: floragate.id &rarr;</a>
         </section>
 
